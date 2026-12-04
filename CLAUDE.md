@@ -67,8 +67,9 @@ first Act 1 hallway fight. The user wants it ON for now; set it to false before 
   hook), `Characters.cs` (the four characters + their card/relic/potion pools),
   `CharacterAnimations.cs` (code-driven idle/attack/cast/hit/death on a static PNG).
 - `GreasyBoysCode/Cards/StarterCards.cs` — per-character card base classes (`RickyCard`, …; the
-  `[Pool]` attribute is inherited), `Basics` helpers, Strike/Defend (borrow stock art:
-  Ricky→Ironclad, Julian→Regent, Bubbles→Defect, J-Roc→Necrobinder).
+  `[Pool]` attribute is inherited), `Basics` helpers, Strike/Defend (own MS Paint art from
+  `strike_<key>`/`defend_<key>` recipes in `mspaint_art.py`: plain colored stick figures with the
+  character's props; `Basics.Art` falls back to stock art if a file is missing).
 - `GreasyBoys/` — assets: `localization/eng/*.json`, `images/…`, `scenes/char_select_bg_<key>.tres`.
 - `tools/` — Python art tools (see below). `art_source/` — the user's original character images.
 

@@ -4,7 +4,7 @@ Usage: python tools/make_card_sheet.py ricky
 
 Writes docs/cards_<key>.png: every card in that character's pool (found in the C# source, same
 scan as gen_placeholder_art.py) with its in-game title underneath, in a grid. Strike/Defend are
-skipped because they borrow base-game art that isn't in this repo. Re-run whenever a character's
+included once they have their own art (otherwise they borrow base-game art that isn't in this repo). Re-run whenever a character's
 cards or card art change, and keep the README pointing at the file.
 """
 import json
@@ -29,7 +29,8 @@ def main():
     key = sys.argv[1]
     cards, _, _ = scan_code()
     titles = json.load(open(os.path.join(ASSETS, "localization", "eng", "cards.json"), encoding="utf-8-sig"))
-    ids = [c for c, char, _ in cards if char == key and not c.startswith(("strike_", "defend_"))]
+    has_art = lambda c: os.path.exists(os.path.join(ASSETS, "images", "card_portraits", c + ".png"))
+    ids = [c for c, char, _ in cards if char == key and (not c.startswith(("strike_", "defend_")) or has_art(c))]
     if not ids:
         sys.exit(f"no cards found for {key}")
 
