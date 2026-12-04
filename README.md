@@ -2,7 +2,8 @@
 
 A **Slay the Spire 2** character mod that adds four trailer-park misfits built for co-op:
 **Ricky**, **Julian**, **Bubbles** and **J-Roc**. Each has a signature mechanic, their own
-card, relic and potion pools, and hand-drawn MS Paint–style card art.
+card, relic and potion pools, and hand-drawn MS Paint–style card art. It also adds a new enemy,
+**Cyrus**, to Act 1.
 
 > Unofficial fan project for private play. Not affiliated with or endorsed by Mega Crit or the
 > owners of the characters it's inspired by.
@@ -24,6 +25,33 @@ Each character has their own page with their full kit, card list, card art and t
 - **[Julian](docs/julian.md)**: Calm planner. Holds his **Drink** for 50% more Block from Skills and an extra card a turn; unblocked damage spills it, and some cards down it on purpose for a payoff.
 - **[Bubbles](docs/bubbles.md)**: Kitty guardian. Adopts up to 7 **Kitties** that scratch random enemies at the end of every turn, and gets more whenever anyone on the team is hurt.
 - **[J-Roc](docs/jroc.md)**: Combo artist. Alternating Attacks and Skills builds **Flow** (the same type twice resets it), which **Mic Drop** finishers spend.
+
+---
+
+## Enemies
+
+<img src="GreasyBoys/images/monsters/cyrus.png" alt="Cyrus" align="right" width="200">
+
+### Cyrus
+
+> *All sunglasses and no plan. He talks a big game, waves his piece around, and folds the moment
+> anyone calls his bluff.*
+
+**Where:** Act 1, one of the easy hallway fights at the start of the act ·
+**HP:** 38–42 (42–46 at higher Ascension)
+
+He repeats the same three moves in order:
+
+| Move | Intent | Effect |
+|---|---|---|
+| **Cheap Shot** | Attack | Deals 7 damage (8 at higher Ascension). |
+| **Talks Tough** | Buff, Block | Gains 2 Strength and 6 Block. |
+| **Waves It Around** | Attack, Debuff | Deals 4 damage (5 at higher Ascension) and applies 1 Weak to every player. |
+
+**Tips:** he only gets scarier the longer the fight goes, since every Talks Tough adds Strength.
+Hit hard early, and save your Block for his attack turns.
+
+<br clear="right">
 
 ---
 
@@ -95,12 +123,13 @@ zip without publishing, or `-Draft` to publish as a draft.
 | `GreasyBoysCode/Character/` | Character definitions, pools, combat animations, art loading |
 | `GreasyBoysCode/Cards/` | Card base classes, Strike/Defend, each character's cards |
 | `GreasyBoysCode/Powers/`, `Relics/` | Each character's mechanic and relics |
+| `GreasyBoysCode/Monsters/` | Enemies, their encounters, and testing switches |
 | `GreasyBoys/localization/eng/` | All in-game text |
 | `GreasyBoys/images/` | Card art, character art, icons, select backgrounds |
 | `GreasyBoys/scenes/` | Character select background scenes |
 | `tools/` | Python art tools (below) |
 | `docs/` | Character pages and their card sheets |
-| `art_source/` | Original character illustrations |
+| `art_source/` | Original character and enemy illustrations |
 
 ### Art tools
 
@@ -120,6 +149,10 @@ The tools are Python scripts that need [Pillow](https://pypi.org/project/pillow/
   character select background. For the README, `python tools/make_card_sheet.py <name>` rebuilds
   `docs/cards_<name>.png`. In combat, the character gets idle, attack, cast, hurt and death
   animations automatically.
+- **Enemy art:** save an illustration on a plain white background as `art_source/<name>.png`
+  (either facing works), then run `python tools/cutout_character.py art_source/<name>.png <name> --monster`.
+  It's flipped to face left and saved to `GreasyBoys/images/monsters/<name>.png`.
+  `python tools/make_monster_placeholder.py <name>` draws an MS Paint stand-in until real art exists.
 
 ---
 
