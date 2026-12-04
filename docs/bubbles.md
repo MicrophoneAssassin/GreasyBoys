@@ -17,6 +17,8 @@ for the rest of the fight. Adopting past 7 does nothing. Some cards make them sc
 **The Shed** (starter relic): at the start of each combat, adopt 1 Kitty. Whenever you or another
 player takes unblocked damage from an enemy, adopt 1 Kitty.
 
+**Cat Shelter** (Touch of Orobas upgrade): as The Shed, but start each combat with 3 Kitties.
+
 **Starting deck (10):** 2× Strike, 2× Wake the Kitties, 2× Defend, 2× Litter Shield, Wrench Whack, Here Kitty.
 
 | Card | Cost | Type | Rarity | Effect | Upgrade |

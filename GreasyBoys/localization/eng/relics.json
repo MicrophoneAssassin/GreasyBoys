@@ -10,5 +10,17 @@
   "GREASYBOYS-THE_SHED.flavor": "Small, damp, and home to more cats than anyone has ever counted.",
   "GREASYBOYS-BOOMBOX.title": "Boombox",
   "GREASYBOYS-BOOMBOX.description": "Whenever you play an Attack after a Skill, or a Skill after an Attack, gain 1 [gold]Flow[/gold]. Playing the same type twice in a row resets your [gold]Flow[/gold] to 0.",
-  "GREASYBOYS-BOOMBOX.flavor": "Two working speakers out of four. Still the loudest thing in the park."
+  "GREASYBOYS-BOOMBOX.flavor": "Two working speakers out of four. Still the loudest thing in the park.",
+  "GREASYBOYS-ZIPPO.title": "Zippo",
+  "GREASYBOYS-ZIPPO.description": "Whenever you play an Attack, gain 1 [gold]Heat[/gold]. Whenever an enemy damages you, gain 3 [gold]Heat[/gold]. Start each combat with 3 [gold]Heat[/gold].",
+  "GREASYBOYS-ZIPPO.flavor": "A real lighter. Stolen, obviously.",
+  "GREASYBOYS-BOTTOMLESS_CUP.title": "Bottomless Cup",
+  "GREASYBOYS-BOTTOMLESS_CUP.description": "At the start of each combat, pour a [gold]Drink[/gold]. At the start of your turn, if you don't have a [gold]Drink[/gold], pour one.",
+  "GREASYBOYS-BOTTOMLESS_CUP.flavor": "Nobody has ever seen the bottom. Nobody has ever asked.",
+  "GREASYBOYS-CAT_SHELTER.title": "Cat Shelter",
+  "GREASYBOYS-CAT_SHELTER.description": "At the start of each combat, adopt 3 [gold]Kitties[/gold]. Whenever you or another player takes unblocked damage from an enemy, adopt 1 [gold]Kitty[/gold].",
+  "GREASYBOYS-CAT_SHELTER.flavor": "Bigger than the shed. Somehow still full.",
+  "GREASYBOYS-SOUND_SYSTEM.title": "Sound System",
+  "GREASYBOYS-SOUND_SYSTEM.description": "Start each combat with 2 [gold]Flow[/gold]. Whenever you play an Attack after a Skill, or a Skill after an Attack, gain 1 [gold]Flow[/gold]. Playing the same type twice in a row resets your [gold]Flow[/gold] to 0, except the first time each combat.",
+  "GREASYBOYS-SOUND_SYSTEM.flavor": "All four speakers work now. The neighbours have noticed."
 }

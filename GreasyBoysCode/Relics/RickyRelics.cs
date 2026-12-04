@@ -13,10 +13,18 @@ namespace GreasyBoys.GreasyBoysCode.Relics;
 [Pool(typeof(RickyRelicPool))]
 public abstract class RickyRelic : GreasyRelic;
 
-/// <summary>Starter relic: playing Attacks and getting hit build Heat.</summary>
-public sealed class CheapLighter : RickyRelic
+/// <summary>Shared lighter behavior: Attacks and getting hit build Heat. Upgrades tune the numbers.</summary>
+public abstract class LighterRelic : RickyRelic
 {
-    public override RelicRarity Rarity => RelicRarity.Starter;
+    protected virtual int HitHeat => 2;
+    protected virtual int StartHeat => 0;
+
+    public override async Task BeforeCombatStart()
+    {
+        if (StartHeat <= 0) return;
+        Flash();
+        await Heat.Gain(new ThrowingPlayerChoiceContext(), Owner.Creature, StartHeat, null);
+    }
 
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
@@ -29,6 +37,21 @@ public sealed class CheapLighter : RickyRelic
     {
         if (target != Owner.Creature || dealer == null || dealer == target || result.UnblockedDamage <= 0) return;
         Flash();
-        await Heat.Gain(choiceContext, target, 2, null);
+        await Heat.Gain(choiceContext, target, HitHeat, null);
     }
+}
+
+/// <summary>Starter relic: playing Attacks and getting hit build Heat.</summary>
+public sealed class CheapLighter : LighterRelic
+{
+    public override RelicRarity Rarity => RelicRarity.Starter;
+    public override RelicModel? GetUpgradeReplacement() => ModelDb.Relic<Zippo>();
+}
+
+/// <summary>Touch of Orobas upgrade: more Heat from hits, and every combat starts warm.</summary>
+public sealed class Zippo : LighterRelic
+{
+    public override RelicRarity Rarity => RelicRarity.Starter;
+    protected override int HitHeat => 3;
+    protected override int StartHeat => 3;
 }

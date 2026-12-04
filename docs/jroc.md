@@ -19,6 +19,8 @@ cards glow when there's Flow to spend).
 
 **Boombox** (starter relic): runs the chain above.
 
+**Sound System** (Touch of Orobas upgrade): runs the chain like the Boombox, starts each combat with 2 Flow, and ignores the first chain break each combat (only when you have Flow to lose).
+
 **Flow meter:** in combat, a row of small music notes above J-Roc lights up one per Flow (a "+" past 10). The notes and the caption under them show which type keeps the chain going: red for "next: attack", blue for "next: skill", purple for "next: either" (or "in the zone"). It swells when Flow goes up and flashes grey when the chain breaks.
 
 **Starting deck (10):** 2× Strike, 2× Freestyle, 2× Defend, 2× Rest Beat, Mic Drop, Hype Up.
