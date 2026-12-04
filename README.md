@@ -23,6 +23,8 @@ starter relic (Burning Blood) so far.
 
 ### Ricky: Hot Head
 
+<img src="GreasyBoys/images/characters/ricky.png" alt="Ricky" align="right" width="230">
+
 > *A self-taught criminal mastermind with big plans and a short fuse. His schemes almost never
 > work. Almost.*
 
@@ -61,6 +63,10 @@ damages you through your Block, gain 2 Heat.
 | Hot Streak | 2 | Power | Rare | At the start of your turn, gain 2 Heat. | 3 Heat |
 | The Big Score | 3 | Attack | Rare | Deal 24 damage. Freak Out. | 30 damage |
 
+**Card art**
+
+![Ricky's cards](docs/cards_ricky.png)
+
 **Tips**
 - Bank Heat with skills, then line up your biggest Attack right after a Freak Out.
 - About to Snap → any Attack (Cheap Lighter adds the last point) → Freak Out → The Big Score or
@@ -76,7 +82,7 @@ damages you through your Block, gain 2 Heat.
 
 **Color:** gold · **HP:** 80
 
-The calm planner and the team's anchor in co-op. *(Planned design; not built yet.)*
+The calm planner and the team's anchor in co-op. *(Planned design; not built yet. Character art coming.)*
 
 - He starts every fight **holding his Drink**.
 - While he has it, his skills give extra Block and he draws an extra card each turn.
@@ -92,7 +98,7 @@ The calm planner and the team's anchor in co-op. *(Planned design; not built yet
 
 **Color:** sky blue · **HP:** 70
 
-A slow build that gets scary late in a fight. *(Planned design; not built yet.)*
+A slow build that gets scary late in a fight. *(Planned design; not built yet. Character art coming.)*
 
 - His cards adopt **Kitties**, up to 7.
 - At the end of each turn, each kitty **scratches a random enemy**.
@@ -107,7 +113,7 @@ A slow build that gets scary late in a fight. *(Planned design; not built yet.)*
 
 **Color:** purple · **HP:** 68
 
-The combo character, all about rhythm. *(Planned design; not built yet.)*
+The combo character, all about rhythm. *(Planned design; not built yet. Character art coming.)*
 
 - Alternating card types (Attack, Skill, Attack…) builds **Flow**.
 - Playing the **same type twice in a row** breaks the chain.
@@ -164,6 +170,7 @@ dotnet build
 | `GreasyBoys/images/` | Card art, character art, icons, select backgrounds |
 | `GreasyBoys/scenes/` | Character select background scenes |
 | `tools/` | Python art tools (below) |
+| `docs/` | README images (card sheets) |
 | `art_source/` | Original character illustrations |
 
 ### Art tools
@@ -181,7 +188,8 @@ The tools are Python scripts that need [Pillow](https://pypi.org/project/pillow/
   python tools/make_select_bg.py art_source/<name>.png <name>
   ```
   This cuts out the background, builds the portrait icons and select tile, and makes the
-  character select background. In combat, the character gets idle, attack, cast, hurt and death
+  character select background. For the README, `python tools/make_card_sheet.py <name>` rebuilds
+  `docs/cards_<name>.png`. In combat, the character gets idle, attack, cast, hurt and death
   animations automatically.
 
 ---
