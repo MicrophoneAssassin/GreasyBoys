@@ -9,7 +9,7 @@ and for each character (always regenerated):
   images/charui/char_select_<c>.png, char_select_<c>_locked.png 132x195
   images/charui/big_energy_<c>.png 74x74, text_energy_<c>.png 24x24 (unless art_source/energy_<c>.png exists)
 
-Strike/Defend cards are skipped: they borrow the base game's starter art.
+Strike/Defend cards without a recipe in mspaint_art.py are skipped: they borrow the base game's art.
 Real art dropped in with the same file name is never overwritten (pass --force to redo cards).
 
 Usage: python tools/gen_placeholder_art.py [--force]
@@ -354,8 +354,8 @@ def main():
     cards, powers, relics = scan_code()
     made = 0
     for card, char, ctype in cards:
-        if card.startswith(("strike_", "defend_")):
-            continue  # starter basics borrow the base game's Strike/Defend art
+        if card.startswith(("strike_", "defend_")) and card not in mspaint_art.RECIPES:
+            continue  # basics without their own doodle borrow the base game's Strike/Defend art
         big_path = os.path.join(big_dir, card + ".png")
         if os.path.exists(big_path) and not force:
             continue

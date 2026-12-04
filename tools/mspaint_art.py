@@ -914,6 +914,91 @@ def in_the_zone(c):
     c.text(10, 160, "in the zone", WHITE, 20)
 
 
+# ---------------------------------------------------------------- Strike / Defend
+# Plain colored stick figures (guy) with each character's props, not the character doodles.
+
+def _ground(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+
+
+def strike_ricky(c):
+    _ground(c)
+    guy(c, 70, 165, RED)
+    c.line([(84, 129), (128, 108)], BLACK, 3)
+    fist(c, 136, 104, 1.3)
+    flame(c, 120, 96, 0.6)
+    c.enemy(190, 112, 1.1, scared=True)
+    c.slash(190, 108)
+    c.star(162, 84, 10)
+
+
+def defend_ricky(c):
+    _ground(c)
+    guy(c, 80, 165, RED)
+    c.shield(130, 112, 1.5)
+    flame(c, 130, 116, 0.55)
+    c.enemy(205, 120, 0.9)
+    c.line([(186, 118), (160, 114)], BLACK, 2)
+
+
+def strike_julian(c):
+    _ground(c)
+    guy(c, 70, 165, YELLOW)
+    drink(c, 46, 126, 0.8)
+    c.line([(84, 129), (128, 108)], BLACK, 3)
+    fist(c, 136, 104, 1.3)
+    c.enemy(190, 112, 1.1, scared=True)
+    c.slash(190, 108)
+
+
+def defend_julian(c):
+    _ground(c)
+    guy(c, 80, 165, YELLOW)
+    drink(c, 108, 128, 0.8)
+    c.shield(140, 104, 1.3)
+    for k in range(3):
+        c.star(176 + k * 14, 70 + k * 12, 6)
+    c.enemy(210, 120, 0.9, scared=True)
+
+
+def strike_bubbles(c):
+    _ground(c)
+    guy(c, 60, 165, SKY)
+    kitty(c, 120, 150, 1.4, ORANGE, mad=True)
+    c.enemy(190, 112, 1.1, scared=True)
+    c.slash(184, 110, color=MAROON)
+    c.slash(196, 116, color=MAROON)
+
+
+def defend_bubbles(c):
+    _ground(c)
+    guy(c, 90, 165, SKY)
+    c.shield(140, 110, 1.4, color=TAN)
+    kitty(c, 62, 156, 1.0, ORANGE)
+    kitty(c, 40, 158, 0.9, SILVER)
+    kitty(c, 116, 158, 0.9, BLACK)
+
+
+def strike_j_roc(c):
+    _ground(c)
+    guy(c, 70, 165, PURPLE)
+    micro(c, 96, 128, 1.2)
+    notes(c, 120, 70)
+    c.line([(84, 129), (128, 108)], BLACK, 3)
+    fist(c, 136, 104, 1.3)
+    c.enemy(195, 112, 1.1, color=GREEN, scared=True)
+    c.slash(195, 108)
+
+
+def defend_j_roc(c):
+    _ground(c)
+    guy(c, 70, 165, PURPLE)
+    boombox(c, 140, 130, 1.3)
+    notes(c, 166, 60, n=3)
+    for r in (12, 22, 32):
+        c.line([(176 + r, 112), (182 + r, 130), (176 + r, 148)], PURPLE, 2)
+
+
 RECIPES = {f.__name__: f for f in (
     haymaker, big_plan, shove, flip_out, cool_down, fistfight, worked_up, trash_talk, blow_up, bad_idea,
     about_to_snap, seeing_red, grudge, total_meltdown, hot_streak, the_big_score,
@@ -922,7 +1007,9 @@ RECIPES = {f.__name__: f for f in (
     wrench_whack, here_kitty, rescue_mission, cat_nap, cart_crash, patch_job, spanner_tap, kitty_treats,
     sharp_claws, overprotective, catfight, hiss, sic_em, crazy_cat_man, full_house, stampede,
     mic_drop, hype_up, ad_lib, backup_dancer, double_time, diss_track, keep_it_moving, pump_it_up, on_beat,
-    hype_man, drop_the_beat, fade_out, the_hook, platinum_record, grand_finale, in_the_zone)}
+    hype_man, drop_the_beat, fade_out, the_hook, platinum_record, grand_finale, in_the_zone,
+    strike_ricky, defend_ricky, strike_julian, defend_julian, strike_bubbles, defend_bubbles,
+    strike_j_roc, defend_j_roc)}
 
 
 def generic(c, char, card_type):
