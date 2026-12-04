@@ -35,8 +35,8 @@ CHARS = {
     # used to crop portrait icons once images/characters/<key>.png exists.
     "ricky": {"name": "Ricky", "color": (192, 57, 43), "symbol": "flame", "face": (0.48, 0.13, 0.10)},
     "julian": {"name": "Julian", "color": (212, 160, 23), "symbol": "glass", "face": (0.69, 0.13, 0.09)},
-    "bubbles": {"name": "Bubbles", "color": (93, 173, 226), "symbol": "cat"},
-    "jroc": {"name": "J-Roc", "color": (142, 68, 173), "symbol": "mic"},
+    "bubbles": {"name": "Bubbles", "color": (93, 173, 226), "symbol": "cat", "face": (0.65, 0.14, 0.11)},
+    "jroc": {"name": "J-Roc", "color": (142, 68, 173), "symbol": "mic", "face": (0.65, 0.13, 0.11)},
 }
 
 SS = 2  # supersampling factor for smooth edges

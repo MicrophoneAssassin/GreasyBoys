@@ -573,11 +573,356 @@ def cool_head(c):
     c.text(10, 155, "stick to the plan", BLACK, 16)
 
 
+# ---- Bubbles ----
+
+def bubbles(c, x, y, s=1.0):
+    """Bubbles doodle: plaid blue shirt, blond hair, huge round glasses."""
+    guy(c, x, y, TEAL, s)
+    for k in (-8, 0, 8):
+        c.line([(x + k * s, y - 40 * s), (x + k * s, y - 12 * s)], NAVY, 1)
+    c.line([(x - 13 * s, y - 28 * s), (x + 12 * s, y - 28 * s)], NAVY, 1)
+    c.poly([(x - 11 * s, y - 57 * s), (x + 11 * s, y - 58 * s), (x + 10 * s, y - 64 * s), (x - 10 * s, y - 64 * s)],
+           fill=YELLOW, outline=ORANGE, w=1)
+    for dx in (-5, 5):
+        c.blob(x + dx * s, y - 52 * s, 5 * s, fill=WHITE, outline=BLACK, w=2, lumpy=0.05)
+        c.d.point((x + dx * s, y - 52 * s), fill=BLACK)
+
+
+def kitty(c, x, y, s=1.0, color=SILVER, mad=False):
+    c.blob(x, y, 11 * s, 8 * s, fill=color, outline=BLACK, w=1)
+    c.blob(x + 9 * s, y - 8 * s, 6 * s, fill=color, outline=BLACK, w=1)
+    c.poly([(x + 5 * s, y - 12 * s), (x + 6 * s, y - 18 * s), (x + 9 * s, y - 13 * s)], fill=color, outline=BLACK, w=1)
+    c.poly([(x + 10 * s, y - 13 * s), (x + 13 * s, y - 18 * s), (x + 14 * s, y - 11 * s)], fill=color, outline=BLACK, w=1)
+    c.line([(x - 11 * s, y - 2 * s), (x - 18 * s, y - 10 * s)], BLACK, 2)
+    c.d.point([(x + 7 * s, y - 9 * s), (x + 11 * s, y - 9 * s)], fill=RED if mad else BLACK)
+
+
+def wrench(c, x0, y0, x1, y1):
+    c.line([(x0, y0), (x1, y1)], GRAY, 5)
+    c.blob(x1, y1, 7, fill=GRAY, outline=BLACK, w=1)
+    c.blob(x1 + 3, y1 - 3, 3, fill=WHITE, outline=WHITE, w=1)
+
+
+def wrench_whack(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    bubbles(c, 70, 165)
+    wrench(c, 95, 130, 140, 90)
+    c.enemy(180, 115, 1.1, scared=True)
+    kitty(c, 40, 160, 0.9)
+    c.text(150, 20, "CLONK", GRAY, 26, outline=BLACK)
+
+
+def here_kitty(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    bubbles(c, 70, 165)
+    c.shield(70, 60, 0.7)
+    kitty(c, 170, 155, 1.2, ORANGE)
+    c.text(120, 20, "psss psss", NAVY, 20)
+
+
+def rescue_mission(c):
+    c.bucket(5, 5, SKY)
+    c.poly([(60, 60), (190, 60), (190, 150), (60, 150)], fill=BROWN)
+    c.line([(60, 60), (125, 25), (190, 60)], BLACK, 3)
+    kitty(c, 100, 140, 1.0, ORANGE)
+    kitty(c, 150, 140, 1.0, SILVER)
+    c.text(10, 160, "they're safe now", NAVY, 16)
+
+
+def cat_nap(c):
+    c.bucket(5, 5, NAVY)
+    c.moon(210, 35)
+    for i, x in enumerate((50, 95, 140, 185)):
+        kitty(c, x, 140, 1.0, (ORANGE, SILVER, BROWN, WHITE)[i])
+    c.shield(125, 80, 1.1)
+    c.text(10, 10, "zzz", WHITE, 26)
+
+
+def cart_crash(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    c.poly([(40, 100), (130, 100), (120, 140), (50, 140)], fill=SILVER, outline=GRAY)
+    for k in range(5):
+        c.line([(55 + k * 16, 102), (55 + k * 14, 138)], GRAY, 1)
+    c.blob(60, 152, 7, fill=BLACK)
+    c.blob(115, 152, 7, fill=BLACK)
+    kitty(c, 90, 95, 0.8, ORANGE)
+    c.enemy(185, 120, 1.1, scared=True)
+    c.star(150, 100, 12)
+    c.text(10, 15, "CRASH", RED, 28, outline=BLACK)
+
+
+def patch_job(c):
+    c.bucket(5, 5, TAN)
+    c.shield(125, 95, 2.0)
+    c.poly([(105, 70), (150, 75), (145, 95), (100, 90)], fill=WHITE, outline=GRAY)
+    c.line([(100, 80), (150, 85)], GRAY, 1)
+    wrench(c, 170, 160, 210, 120)
+    c.text(10, 10, "good as new", BLACK, 18)
+
+
+def spanner_tap(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    wrench(c, 60, 150, 140, 90)
+    c.enemy(180, 110, 1.0)
+    c.text(150, 30, "tink", GRAY, 20, outline=BLACK)
+
+
+def kitty_treats(c):
+    c.bucket(5, 5, PINK)
+    c.poly([(70, 40), (150, 40), (155, 120), (65, 120)], fill=YELLOW, outline=ORANGE)
+    c.text(78, 60, "TREATS", RED, 18)
+    for x, y in ((170, 120), (185, 130), (160, 140)):
+        c.blob(x, y, 4, fill=BROWN, outline=MAROON, w=1)
+    kitty(c, 200, 160, 1.0, ORANGE)
+
+
+def sharp_claws(c):
+    c.bucket(5, 5, MAROON)
+    for k in range(4):
+        c.line([(60 + k * 30, 30), (90 + k * 30, 160)], WHITE, 4)
+    kitty(c, 200, 150, 1.4, SILVER, mad=True)
+    c.text(10, 160, "+DMG", YELLOW, 22, outline=BLACK)
+
+
+def overprotective(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    guy(c, 60, 165, RED)
+    bubbles(c, 120, 165)
+    kitty(c, 170, 155, 1.0, ORANGE, mad=True)
+    kitty(c, 210, 155, 1.0, SILVER, mad=True)
+    c.text(10, 10, "back off!", RED, 22, outline=BLACK)
+
+
+def catfight(c):
+    c.cloud(125, 95, 2.0, SILVER)
+    for x, y in ((80, 70), (170, 75), (110, 120), (160, 125)):
+        kitty(c, x, y, 0.9, ORANGE, mad=True)
+    c.text(10, 160, "REOWWR", RED, 20, outline=BLACK)
+
+
+def hiss(c):
+    c.bucket(5, 5, YELLOW)
+    kitty(c, 80, 120, 2.2, SILVER, mad=True)
+    c.text(140, 40, "HSSSS", PURPLE, 28, outline=BLACK)
+    c.enemy(200, 140, 0.8, scared=True)
+
+
+def sic_em(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    bubbles(c, 50, 165)
+    for k, x in enumerate((110, 140, 170)):
+        kitty(c, x, 150 - k * 15, 0.8, ORANGE, mad=True)
+        c.arrow(x + 10, 140 - k * 15, x + 40, 110 - k * 15, RED, 2)
+    c.enemy(215, 80, 0.9, scared=True)
+    c.text(10, 10, "get 'em!", RED, 22, outline=BLACK)
+
+
+def crazy_cat_man(c):
+    c.line([(0, 170), (250, 168)], GREEN, 3)
+    bubbles(c, 125, 150)
+    for i, (x, y) in enumerate(((40, 165), (75, 160), (175, 160), (210, 165), (60, 60), (195, 60), (125, 40))):
+        kitty(c, x, y, 0.8, (ORANGE, SILVER, BROWN, WHITE)[i % 4])
+
+
+def full_house(c):
+    c.bucket(5, 5, TAN)
+    for i in range(7):
+        x, y = 35 + (i % 4) * 60, 80 + (i // 4) * 60
+        kitty(c, x, y, 0.9, (ORANGE, SILVER, BROWN, WHITE)[i % 4])
+    c.text(10, 10, "7/7", NAVY, 26, outline=WHITE)
+
+
+def stampede(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    for i in range(9):
+        kitty(c, 30 + i * 22, 150 - (i % 3) * 18, 0.8, (ORANGE, SILVER, BROWN)[i % 3], mad=True)
+    c.spray(125, 150, 60, BROWN, 120)
+    c.text(10, 10, "STAMPEDE", RED, 26, outline=BLACK)
+
+
+# ---- J-Roc ----
+
+def jroc(c, x, y, s=1.0, mic=True):
+    """J-Roc doodle: blue basketball jersey with a 30, camo cap on backwards, chain."""
+    guy(c, x, y, BLUE, s)
+    c.text(x - 8 * s, y - 37 * s, "30", WHITE, int(11 * s))
+    c.poly([(x - 11 * s, y - 58 * s), (x + 11 * s, y - 58 * s), (x + 9 * s, y - 66 * s), (x - 9 * s, y - 66 * s)],
+           fill=GREEN, outline=BLACK, w=1)
+    c.poly([(x - 11 * s, y - 59 * s), (x - 20 * s, y - 58 * s), (x - 18 * s, y - 62 * s), (x - 10 * s, y - 63 * s)],
+           fill=GREEN, outline=BLACK, w=1)
+    c.d.point([(x - 3 * s, y - 62 * s), (x + 4 * s, y - 64 * s)], fill=BROWN)
+    c.line([(x - 6 * s, y - 40 * s), (x, y - 32 * s), (x + 6 * s, y - 40 * s)], SILVER, 1)
+    if mic:
+        micro(c, x + 30 * s, y - 32 * s, 0.8 * s)
+
+
+def micro(c, x, y, s=1.0):
+    c.line([(x, y), (x + 8 * s, y - 12 * s)], BLACK, max(2, int(4 * s)))
+    c.blob(x + 10 * s, y - 16 * s, 6 * s, fill=SILVER, outline=BLACK, w=1)
+
+
+def boombox(c, x, y, s=1.0):
+    c.poly([(x - 30 * s, y - 16 * s), (x + 30 * s, y - 16 * s), (x + 30 * s, y + 16 * s), (x - 30 * s, y + 16 * s)],
+           fill=GRAY)
+    c.line([(x - 18 * s, y - 16 * s), (x - 14 * s, y - 26 * s), (x + 14 * s, y - 26 * s), (x + 18 * s, y - 16 * s)],
+           BLACK, 2)
+    for dx in (-17, 17):
+        c.blob(x + dx * s, y + 2 * s, 10 * s, fill=BLACK, outline=SILVER, w=2)
+    c.poly([(x - 6 * s, y - 8 * s), (x + 6 * s, y - 8 * s), (x + 6 * s, y + 4 * s), (x - 6 * s, y + 4 * s)], fill=SILVER)
+
+
+def notes(c, x, y, n=4, color=PURPLE):
+    for i in range(n):
+        nx, ny = x + i * 22 + c.j(4), y + (i % 2) * 12 + c.j(4)
+        c.blob(nx, ny, 5, 4, fill=color, outline=BLACK, w=1)
+        c.line([(nx + 4, ny), (nx + 4, ny - 16)], BLACK, 2)
+        c.line([(nx + 4, ny - 16), (nx + 11, ny - 12)], BLACK, 2)
+
+
+def mic_drop(c):
+    c.bucket(5, 5, PURPLE)
+    c.line([(0, 168), (250, 166)], BLACK, 3)
+    micro(c, 125, 140, 2.0)
+    for k in (-1, 1):
+        c.line([(125 + k * 20, 160), (125 + k * 40, 150)], YELLOW, 2)
+    c.text(10, 10, "MIC DROP", YELLOW, 28, outline=BLACK)
+
+
+def hype_up(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    jroc(c, 80, 165)
+    c.shield(170, 120, 1.0)
+    notes(c, 120, 50, 4)
+    c.text(10, 10, "yo yo", PURPLE, 22, outline=BLACK)
+
+
+def ad_lib(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    jroc(c, 70, 165)
+    c.blob(160, 60, 55, 25, fill=WHITE)
+    c.text(120, 48, "uh, yeah", PURPLE, 18)
+    c.enemy(195, 140, 0.8, scared=True)
+
+
+def backup_dancer(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    for x in (60, 125, 190):
+        guy(c, x, 165, PINK)
+        c.line([(x - 14, 130), (x - 26, 112)], BLACK, 3)
+    c.text(10, 10, "and a 5 6 7 8", BLACK, 16)
+
+
+def double_time(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    jroc(c, 60, 165, mic=False)
+    fist(c, 120, 100)
+    fist(c, 140, 125)
+    c.enemy(195, 115, 1.0, scared=True)
+    c.text(150, 20, "x2", RED, 30, outline=BLACK)
+
+
+def diss_track(c):
+    c.bucket(5, 5, BLACK)
+    boombox(c, 70, 120, 1.3)
+    c.text(120, 30, "#@%!", RED, 28, outline=WHITE)
+    c.enemy(195, 130, 1.0, scared=True)
+    c.drops(195, 112, 4, 8, SKY)
+
+
+def keep_it_moving(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    jroc(c, 90, 165)
+    c.arrow(30, 140, 60, 140, PURPLE)
+    c.arrow(130, 140, 220, 140, PURPLE)
+    c.shield(190, 90, 0.9)
+
+
+def pump_it_up(c):
+    c.bucket(5, 5, PURPLE)
+    boombox(c, 125, 120, 2.0)
+    for k in (-1, 1):
+        for r in (55, 70):
+            c.line([(125 + k * r, 90), (125 + k * (r + 8), 120), (125 + k * r, 150)], YELLOW, 2)
+    c.text(10, 10, "LOUDER", YELLOW, 26, outline=BLACK)
+
+
+def on_beat(c):
+    c.bucket(5, 5, SKY)
+    notes(c, 40, 70, 5, NAVY)
+    c.shield(190, 130, 1.0)
+    c.text(10, 150, "on beat", NAVY, 22)
+
+
+def hype_man(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    jroc(c, 60, 165)
+    guy(c, 125, 165, ORANGE)
+    c.line([(139, 129), (150, 110)], BLACK, 3)
+    c.enemy(205, 125, 0.9, scared=True)
+    c.text(100, 20, "YEAH!!", ORANGE, 26, outline=BLACK)
+
+
+def drop_the_beat(c):
+    c.bucket(5, 5, NAVY)
+    boombox(c, 125, 70, 1.6)
+    for r in (40, 65, 90):
+        c.blob(125, 70, r * 1.4, r * 0.7, fill=None, outline=PURPLE, w=2, lumpy=0.05)
+    for x in (45, 125, 205):
+        c.enemy(x, 160, 0.6, scared=True)
+
+
+def fade_out(c):
+    c.bucket(5, 5, PURPLE)
+    for i, col in enumerate((BLACK, GRAY, SILVER)):
+        guy(c, 60 + i * 55, 165, col)
+    c.shield(200, 80, 1.0)
+    c.text(10, 10, "peace out", WHITE, 22)
+
+
+def the_hook(c):
+    c.bucket(5, 5, TAN)
+    c.line([(125, 0), (125, 100)], GRAY, 3)
+    c.line([(125, 100), (125, 125), (105, 125), (102, 110)], GRAY, 4)
+    notes(c, 30, 140, 4, PURPLE)
+    c.card(200, 70, 1.6)
+    c.card(215, 85, 1.6)
+
+
+def platinum_record(c):
+    c.bucket(5, 5, MAROON)
+    c.blob(125, 95, 65, fill=SILVER, outline=BLACK, w=3, lumpy=0.03)
+    for r in (50, 35):
+        c.blob(125, 95, r, fill=None, outline=GRAY, w=1, lumpy=0.03)
+    c.blob(125, 95, 15, fill=PURPLE, outline=BLACK, w=2, lumpy=0.03)
+    c.text(10, 10, "PLATINUM", WHITE, 22, outline=BLACK)
+
+
+def grand_finale(c):
+    c.bucket(5, 5, BLACK)
+    jroc(c, 125, 165)
+    for x in (30, 70, 180, 220):
+        c.line([(x, 0), (125 + (x - 125) * 0.3, 165)], YELLOW, 2)
+    c.spray(125, 50, 60, YELLOW, 120)
+    c.text(10, 10, "ENCORE", YELLOW, 26, outline=RED)
+
+
+def in_the_zone(c):
+    c.bucket(5, 5, PURPLE)
+    jroc(c, 125, 150, mic=False)
+    c.poly([(105, 103), (145, 103), (145, 109), (105, 109)], fill=BLACK)
+    c.spiral(125, 95, 80, PINK, 2.5)
+    c.text(10, 160, "in the zone", WHITE, 20)
+
+
 RECIPES = {f.__name__: f for f in (
     haymaker, big_plan, shove, flip_out, cool_down, fistfight, worked_up, trash_talk, blow_up, bad_idea,
     about_to_snap, seeing_red, grudge, total_meltdown, hot_streak, the_big_score,
     chain_whip, pour_one, steady_hand, cool_customer, top_up, chain_sweep, body_check, got_your_back, mean_drunk,
-    down_it, chain_lash, planned_it_out, cheers, steady_pour, last_call, cool_head)}
+    down_it, chain_lash, planned_it_out, cheers, steady_pour, last_call, cool_head,
+    wrench_whack, here_kitty, rescue_mission, cat_nap, cart_crash, patch_job, spanner_tap, kitty_treats,
+    sharp_claws, overprotective, catfight, hiss, sic_em, crazy_cat_man, full_house, stampede,
+    mic_drop, hype_up, ad_lib, backup_dancer, double_time, diss_track, keep_it_moving, pump_it_up, on_beat,
+    hype_man, drop_the_beat, fade_out, the_hook, platinum_record, grand_finale, in_the_zone)}
 
 
 def generic(c, char, card_type):

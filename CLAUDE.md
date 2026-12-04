@@ -14,15 +14,16 @@ user supplies character art from Gemini.
 ## Status (as of 2026-12-04)
 
 **Releases:** 0.0.1, codename Little Gun (2026-12-04): Ricky playable. 0.0.2, codename Chicken Fingers
-(2026-12-04): Julian playable, readable cost orbs.
+(2026-12-04): Julian playable, readable cost orbs. 0.0.3, codename Porno Tape (2026-12-04): Bubbles
+and J-Roc playable.
 Each new release needs a new version and a codename from the user.
 
 | Character | State |
 |---|---|
 | **Ricky** | Done, awaiting the user's in-game test. Heat → Freak Out, Cheap Lighter relic, 16 cards, MS Paint card art, combat art + select background. |
 | **Julian** | Done (2026-12-04), awaiting the user's in-game test. Drink power (`Powers/JulianPowers.cs`), Plastic Cup relic, 16 cards (`Cards/JulianCards.cs`), MS Paint card art, combat art + select background. |
-| **Bubbles** | Shell only. No art yet. |
-| **J-Roc** | Shell only (class `JRoc`, id `GREASYBOYS-J_ROC`). No art yet. |
+| **Bubbles** | Done (2026-12-04), awaiting the user's in-game test. Kitties power (`Powers/BubblesPowers.cs`), The Shed relic, 16 cards (`Cards/BubblesCards.cs`), MS Paint card art, combat art + select background. |
+| **J-Roc** | Done (2026-12-04), awaiting the user's in-game test (class `JRoc`, id `GREASYBOYS-J_ROC`). Flow power + chain tracking (`Powers/JRocPowers.cs`, chain state in a `ConditionalWeakTable` reset by the Boombox relic each combat), 16 cards (`Cards/JRocCards.cs`; `JRocCard` in StarterCards glows when a card continues the chain), MS Paint card art, combat art + select background. |
 
 **Keep the docs current (user's standing request):** each character has a page,
 `docs/<key>.md` (`ricky`, `julian`, `bubbles`, `jroc`), linked from the README roster. Whenever a
@@ -32,17 +33,11 @@ and one-line blurb in `README.md`. Whenever art changes, update the images too: 
 (`../GreasyBoys/images/characters/<key>.png`, floated right at the top of their page) and rerun
 `tools/make_card_sheet.py <key>` for `docs/cards_<key>.png`. Commit and push docs with the work.
 
-**Next:** get the user's feedback on Ricky and Julian in game, fix, then build Bubbles. The user
-shipped Julian in 0.0.2.
+**Next:** all four characters are built and released in 0.0.3. Get the user's in-game feedback and balance.
 
-### Planned mechanics (approved by the user)
-- **Bubbles — Kitties:** cards adopt **Kitties** (counter, max 7). End of each turn, each kitty
-  scratches a random enemy (`CreatureCmd.Damage` + `Rng.CombatTargets.NextItem`). Cards feed/rile
-  kitties; when an ally is hurt, Bubbles gets dangerous.
-- **J-Roc — Flow:** alternating card types (Attack, Skill, Attack…) builds **Flow**; same type twice
-  breaks the chain (`AfterCardPlayed`). **Mic Drop** finishers spend Flow.
-- Ricky pattern to copy: `Powers/RickyPowers.cs` (resource power + static helper class owning all
-  changes), `Relics/RickyRelics.cs` (starter relic), `Cards/RickyCards.cs`.
+### Pattern for a character
+- `Powers/<Char>Powers.cs` (resource power + static helper class owning all changes),
+  `Relics/<Char>Relics.cs` (starter relic), `Cards/<Char>Cards.cs`.
 
 ## Build & install
 - `dotnet build` compiles, packs `GreasyBoys.pck`, and copies dll/json/pck into
@@ -92,7 +87,7 @@ shipped Julian in 0.0.2.
   `AfterPowerAmountChanged(PlayerChoiceContext, PowerModel, decimal amount, Creature? applier, CardModel?)`,
   `ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp, Creature? dealer, CardModel? cardSource, CardPlay?)`,
   `ModifyBlockMultiplicative(Creature target, decimal block, ValueProp, CardModel?, CardPlay?)`,
-  `ModifyHandDraw(Player, decimal count)`, `BeforeCombatStart()`. NOT `AfterSideTurnStart`.
+  `ModifyHandDraw(Player, decimal count)`, `BeforeCombatStart()`. NOT `AfterSideTurnStart`. In `AfterSideTurnEnd` compare `side != Owner.Side`.
 - Commands: `DamageCmd.Attack(n).FromCard(card, play).Targeting(t)/.TargetingAllOpponents(CombatState).WithHitFx(vfx).Execute(ctx)`;
   `CommonActions.CardAttack(card, play, target, dmg, ValueProp.Move, hits, vfx).Execute(ctx)`;
   `CreatureCmd.GainBlock(creature, amount, ValueProp, play)`;
@@ -129,5 +124,4 @@ Python with Pillow: system Python is externally managed, so use a venv
   (x, y, radius fractions) for that key in `CHARS` in `gen_placeholder_art.py` → run
   `gen_placeholder_art.py` (portrait icon, map marker, select tile) →
   `tools/make_select_bg.py art_source/<file> <key>` (select background PNG + `.tres` scene with
-  themed particles) → build. Gemini prompts for all four were given to the user; Ricky and Julian have
-  art so far.
+  themed particles) → build. Gemini prompts for all four were given to the user; all four have art.
