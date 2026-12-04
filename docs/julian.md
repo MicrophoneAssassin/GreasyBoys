@@ -20,6 +20,8 @@ one.
 
 **Plastic Cup** (starter relic): at the start of each combat, pour a Drink.
 
+**Bottomless Cup** (Touch of Orobas upgrade): as Plastic Cup, and at the start of your turn, if you have no Drink, pour one.
+
 **Starting deck (10):** 2× Strike, 2× Steady Strike, 2× Defend, 2× Keep It Level, Chain Whip, Pour One.
 
 | Card | Cost | Type | Rarity | Effect | Upgrade |

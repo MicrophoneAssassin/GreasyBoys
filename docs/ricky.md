@@ -19,6 +19,8 @@ While he's Freaking Out, his Attack cards glow gold.
 **Cheap Lighter** (starter relic): whenever you play an Attack, gain 1 Heat. Whenever an enemy
 damages you through your Block, gain 2 Heat.
 
+**Zippo** (Touch of Orobas upgrade): as Cheap Lighter, but getting hit gives 3 Heat and every combat starts with 3 Heat.
+
 **Starting deck (10):** 2× Strike, 2× Hothead Strike, 2× Defend, 2× Square Up, Haymaker, Big Plan.
 
 | Card | Cost | Type | Rarity | Effect | Upgrade |

@@ -47,16 +47,23 @@ public static class Flow
 
     public static void ResetChain(Creature creature) => Chains.GetOrCreateValue(creature).Last = null;
 
-    public static async Task OnCardPlayed(PlayerChoiceContext ctx, Creature creature, CardModel card)
+    /// <param name="forgiveBreak">Sound System: skip this break if it would cost Flow.</param>
+    /// <returns>True if a break was forgiven.</returns>
+    public static async Task<bool> OnCardPlayed(PlayerChoiceContext ctx, Creature creature, CardModel card,
+        bool forgiveBreak = false)
     {
-        if (!Counts(card.Type) || card is IFlowNeutral) return;
+        if (!Counts(card.Type) || card is IFlowNeutral) return false;
         var chain = Chains.GetOrCreateValue(creature);
         var prev = chain.Last;
         chain.Last = card.Type;
         if (prev == null || prev != card.Type)
+        {
             await Gain(ctx, creature, 1, null);
-        else
-            await Break(ctx, creature);
+            return false;
+        }
+        if (forgiveBreak && Get(creature) > 0 && !creature.HasPower<InTheZonePower>()) return true;
+        await Break(ctx, creature);
+        return false;
     }
 
     public static async Task Gain(PlayerChoiceContext ctx, Creature creature, int amount, CardModel? source)
