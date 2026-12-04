@@ -7,7 +7,7 @@ does not already have art:
 and for each character (always regenerated):
   images/charui/character_icon_<c>.png, map_marker_<c>.png   128x128
   images/charui/char_select_<c>.png, char_select_<c>_locked.png 132x195
-  images/charui/big_energy_<c>.png 74x74, text_energy_<c>.png 24x24
+  images/charui/big_energy_<c>.png 74x74, text_energy_<c>.png 24x24 (unless art_source/energy_<c>.png exists)
 
 Strike/Defend cards are skipped: they borrow the base game's starter art.
 Real art dropped in with the same file name is never overwritten (pass --force to redo cards).
@@ -389,8 +389,10 @@ def main():
         sel = char_select(c)
         sel.save(os.path.join(ui, f"char_select_{c}.png"))
         ImageOps.grayscale(sel).point(lambda v: v * 0.5).save(os.path.join(ui, f"char_select_{c}_locked.png"))
-        icon(c, 74, faint=True).save(os.path.join(ui, f"big_energy_{c}.png"))
-        icon(c, 24, ring=False).save(os.path.join(ui, f"text_energy_{c}.png"))
+        # Real orbs from tools/import_icon.py (art_source/energy_<c>.png) are kept.
+        if not os.path.exists(os.path.join(ROOT, "..", "art_source", f"energy_{c}.png")):
+            icon(c, 74, faint=True).save(os.path.join(ui, f"big_energy_{c}.png"))
+            icon(c, 24, ring=False).save(os.path.join(ui, f"text_energy_{c}.png"))
     print(f"found {len(cards)} cards, {len(powers)} powers, {len(relics)} relics; wrote {made} new images")
 
 

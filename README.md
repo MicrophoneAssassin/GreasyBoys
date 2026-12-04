@@ -149,6 +149,9 @@ The tools are Python scripts that need [Pillow](https://pypi.org/project/pillow/
   character select background. For the README, `python tools/make_card_sheet.py <name>` rebuilds
   `docs/cards_<name>.png`. In combat, the character gets idle, attack, cast, hurt and death
   animations automatically.
+- **Relic and energy orb art:** save icons on a plain white background as
+  `art_source/relic_<relic>.png` (e.g. `relic_cheap_lighter.png`) or `art_source/energy_<name>.png`,
+  then run `python tools/import_icon.py`. It makes every size the game needs.
 - **Enemy art:** save an illustration on a plain white background as `art_source/<name>.png`
   (either facing works), then run `python tools/cutout_character.py art_source/<name>.png <name> --monster`.
   It's flipped to face left and saved to `GreasyBoys/images/monsters/<name>.png`.
