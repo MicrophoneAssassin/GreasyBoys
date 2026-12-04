@@ -22,6 +22,9 @@ public sealed class FlowPower : GreasyPower
 /// card: an Attack after a Skill (or a Skill after an Attack) gains 1 Flow; the same type twice in a
 /// row breaks the chain and resets Flow to 0. Other card types don't touch the chain.
 /// </summary>
+/// <summary>Marks a card that neither continues nor breaks the Flow chain (Rest Beat).</summary>
+public interface IFlowNeutral;
+
 public static class Flow
 {
     private sealed class Chain { public CardType? Last; }
@@ -46,7 +49,7 @@ public static class Flow
 
     public static async Task OnCardPlayed(PlayerChoiceContext ctx, Creature creature, CardModel card)
     {
-        if (!Counts(card.Type)) return;
+        if (!Counts(card.Type) || card is IFlowNeutral) return;
         var chain = Chains.GetOrCreateValue(creature);
         var prev = chain.Last;
         chain.Last = card.Type;
