@@ -1061,6 +1061,28 @@ def strike_j_roc(c):
     c.slash(195, 108)
 
 
+def freestyle(c):
+    _ground(c)
+    guy(c, 70, 165, PURPLE)
+    micro(c, 96, 128, 1.2)
+    c.text(14, 16, "yo yo yo", PURPLE, 20)
+    c.line([(84, 129), (128, 108)], BLACK, 3)
+    fist(c, 136, 104, 1.3)
+    c.card(150, 60, 1.0)
+    c.arrow(150, 76, 110, 96, PURPLE, 2)
+    c.enemy(198, 114, 1.1, color=GREEN, scared=True)
+    c.slash(198, 110)
+
+
+def rest_beat(c):
+    _ground(c)
+    guy(c, 70, 165, PURPLE)
+    c.shield(130, 118, 1.2)
+    boombox(c, 196, 140, 1.0)
+    c.text(176, 92, "z z", GRAY, 22)
+    c.text(14, 16, "...pause.", PURPLE, 20)
+
+
 def defend_j_roc(c):
     _ground(c)
     guy(c, 70, 165, PURPLE)
@@ -1080,7 +1102,7 @@ RECIPES = {f.__name__: f for f in (
     mic_drop, hype_up, ad_lib, backup_dancer, double_time, diss_track, keep_it_moving, pump_it_up, on_beat,
     hype_man, drop_the_beat, fade_out, the_hook, platinum_record, grand_finale, in_the_zone,
     strike_ricky, defend_ricky, hothead_strike, square_up, strike_julian, defend_julian, steady_strike, keep_it_level, strike_bubbles, defend_bubbles, wake_the_kitties, litter_shield,
-    strike_j_roc, defend_j_roc)}
+    strike_j_roc, defend_j_roc, freestyle, rest_beat)}
 
 
 def generic(c, char, card_type):

@@ -108,10 +108,10 @@ public class JRoc : GreasyCharacterBase
     public override int StartingHp => 68;
 
     public override IEnumerable<CardModel> StartingDeck => [
-        ModelDb.Card<StrikeJRoc>(), ModelDb.Card<StrikeJRoc>(), ModelDb.Card<StrikeJRoc>(),
-        ModelDb.Card<StrikeJRoc>(),
-        ModelDb.Card<DefendJRoc>(), ModelDb.Card<DefendJRoc>(), ModelDb.Card<DefendJRoc>(),
-        ModelDb.Card<DefendJRoc>(),
+        ModelDb.Card<StrikeJRoc>(), ModelDb.Card<StrikeJRoc>(),
+        ModelDb.Card<Freestyle>(), ModelDb.Card<Freestyle>(),
+        ModelDb.Card<DefendJRoc>(), ModelDb.Card<DefendJRoc>(),
+        ModelDb.Card<RestBeat>(), ModelDb.Card<RestBeat>(),
         ModelDb.Card<MicDrop>(), ModelDb.Card<HypeUp>(),
     ];
 

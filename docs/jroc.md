@@ -19,12 +19,14 @@ cards glow when there's Flow to spend).
 
 **Boombox** (starter relic): runs the chain above.
 
-**Starting deck (10):** 4× Strike, 4× Defend, Mic Drop, Hype Up.
+**Starting deck (10):** 2× Strike, 2× Freestyle, 2× Defend, 2× Rest Beat, Mic Drop, Hype Up.
 
 | Card | Cost | Type | Rarity | Effect | Upgrade |
 |---|---|---|---|---|---|
 | Strike | 1 | Attack | Basic | Deal 6 damage. | 9 damage |
 | Defend | 1 | Skill | Basic | Gain 5 Block. | 8 Block |
+| **Freestyle** | 1 | Attack | Basic | Deal 5 damage. If this keeps the Flow chain going, draw 1 card. Counts as a Strike. | 8 damage |
+| **Rest Beat** | 1 | Skill | Basic | Gain 5 Block. Doesn't count for Flow: it neither continues nor breaks the chain. Counts as a Defend. | 8 Block |
 | **Mic Drop** | 1 | Attack | Basic | Mic Drop. Deal 4 damage, plus 3 for each Flow. Lose all Flow. | 4 per Flow |
 | **Hype Up** | 1 | Skill | Basic | Gain 5 Block. Gain 1 Flow. | 8 Block |
 | Ad-Lib | 0 | Attack | Common | Deal 3 damage. Draw 1 card. | 6 damage |
@@ -51,6 +53,7 @@ another Skill gains 2 Flow and then the chain breaks, resetting it to 0. Play it
 
 **Tips**
 - Follow the gold glow: alternating Strike, Defend, Strike, Defend already builds Flow.
+- Rest Beat is invisible to the chain: play it between two Attacks or two Skills without losing Flow. Freestyle draws a card when played after a Skill.
 - Ad-Lib and Backup Dancer cost 0, so they're easy ways to switch type and keep the chain alive.
 - A Mic Drop card is the same type as what you'd play next half the time; if it's an Attack after a
   Skill, it also starts the next chain at 1.
