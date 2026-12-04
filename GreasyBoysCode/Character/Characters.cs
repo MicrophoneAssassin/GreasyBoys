@@ -1,6 +1,7 @@
 using Godot;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
+using MegaCrit.Sts2.Core.Nodes.Combat;
 using GreasyBoys.GreasyBoysCode.Cards;
 using GreasyBoys.GreasyBoysCode.Relics;
 
@@ -119,6 +120,9 @@ public class JRoc : GreasyCharacterBase
     public override CardPoolModel CardPool => ModelDb.CardPool<JRocCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<JRocRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<JRocPotionPool>();
+
+    protected override void DecorateVisuals(NCreatureVisuals visuals, Vector2 artSize)
+        => FlowMeter.Attach(visuals, artSize);
 }
 
 public class JRocCardPool : GreasyCardPoolBase

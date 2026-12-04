@@ -69,6 +69,8 @@ first Act 1 hallway fight. The user wants it ON for now (0.0.4 shipped with it o
 - `GreasyBoysCode/Character/` — `GreasyCharacterBase` (art loading, select bg, `DecorateVisuals`
   hook), `Characters.cs` (the four characters + their card/relic/potion pools),
   `CharacterAnimations.cs` (code-driven idle/attack/cast/hit/death on a static PNG).
+  `FlowMeter.cs`: J-Roc's note-pip Flow indicator above his head (stock nodes + Timer, attached in
+  `JRoc.DecorateVisuals`; position not yet checked in-game).
 - `GreasyBoysCode/Cards/StarterCards.cs` — per-character card base classes (`RickyCard`, …; the
   `[Pool]` attribute is inherited), `Basics` helpers, Strike/Defend (own MS Paint art from
   `strike_<key>`/`defend_<key>` recipes in `mspaint_art.py`: plain colored stick figures with the
