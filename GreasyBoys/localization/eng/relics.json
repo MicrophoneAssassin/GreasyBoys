@@ -4,5 +4,11 @@
   "GREASYBOYS-CHEAP_LIGHTER.flavor": "Works about half the time. Just like the plans.",
   "GREASYBOYS-PLASTIC_CUP.title": "Plastic Cup",
   "GREASYBOYS-PLASTIC_CUP.description": "At the start of each combat, pour a [gold]Drink[/gold].",
-  "GREASYBOYS-PLASTIC_CUP.flavor": "Never seen empty. Never seen refilled either."
+  "GREASYBOYS-PLASTIC_CUP.flavor": "Never seen empty. Never seen refilled either.",
+  "GREASYBOYS-THE_SHED.title": "The Shed",
+  "GREASYBOYS-THE_SHED.description": "At the start of each combat, adopt 1 [gold]Kitty[/gold]. Whenever you or another player takes unblocked damage from an enemy, adopt 1 [gold]Kitty[/gold].",
+  "GREASYBOYS-THE_SHED.flavor": "Small, damp, and home to more cats than anyone has ever counted.",
+  "GREASYBOYS-BOOMBOX.title": "Boombox",
+  "GREASYBOYS-BOOMBOX.description": "Whenever you play an Attack after a Skill, or a Skill after an Attack, gain 1 [gold]Flow[/gold]. Playing the same type twice in a row resets your [gold]Flow[/gold] to 0.",
+  "GREASYBOYS-BOOMBOX.flavor": "Two working speakers out of four. Still the loudest thing in the park."
 }

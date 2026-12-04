@@ -25,9 +25,14 @@ public abstract class JulianCard(int cost, CardType type, CardRarity rarity, Tar
 public abstract class BubblesCard(int cost, CardType type, CardRarity rarity, TargetType target)
     : GreasyCard(cost, type, rarity, target);
 
+/// <summary>J-Roc's cards glow gold when playing them would keep his Flow chain going.</summary>
 [Pool(typeof(JRocCardPool))]
 public abstract class JRocCard(int cost, CardType type, CardRarity rarity, TargetType target)
-    : GreasyCard(cost, type, rarity, target);
+    : GreasyCard(cost, type, rarity, target)
+{
+    protected override bool ShouldGlowGoldInternal =>
+        CombatState != null && Owner?.Creature != null && GreasyBoys.GreasyBoysCode.Powers.Flow.ContinuesChain(Owner.Creature, Type);
+}
 
 /// <summary>Shared Strike/Defend behavior so each character's basics stay identical.</summary>
 internal static class Basics

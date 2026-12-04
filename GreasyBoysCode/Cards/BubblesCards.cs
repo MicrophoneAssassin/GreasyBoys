@@ -1,0 +1,216 @@
+using BaseLib.Extensions;
+using BaseLib.Utils;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.HoverTips;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.ValueProps;
+using GreasyBoys.GreasyBoysCode.Powers;
+
+namespace GreasyBoys.GreasyBoysCode.Cards;
+
+// Bubbles: adopts Kitties (max 7). At the end of his turn each Kitty scratches a random enemy for
+// 2 damage. The Shed gives him one each combat and another whenever anyone on the team takes
+// unblocked damage. Rules live in Powers/BubblesPowers.cs.
+
+internal static class BubblesCardHelpers
+{
+    public static Task Hit(GreasyCard card, PlayerChoiceContext ctx, CardPlay play, decimal damage, int hits = 1,
+        string vfx = "vfx/vfx_attack_blunt")
+        => CommonActions.CardAttack(card, play, play.Target, damage, ValueProp.Move, hits, vfx).Execute(ctx);
+
+    public static Task HitAll(GreasyCard card, PlayerChoiceContext ctx, CardPlay play, decimal damage)
+        => DamageCmd.Attack(damage).FromCard(card, play).TargetingAllOpponents(card.CombatState!)
+            .WithHitFx("vfx/vfx_attack_slash").Execute(ctx);
+
+    public static int Var(GreasyCard card, string name) => (int)card.DynamicVars[name].BaseValue;
+
+    public static int KittyCount(GreasyCard card)
+        => card.CombatState != null && card.Owner?.Creature != null ? Kitties.Get(card.Owner.Creature) : 0;
+}
+
+/// <summary>A Bubbles card that mentions Kitties: shows their tooltip.</summary>
+public abstract class BubblesKittyCard(int cost, CardType type, CardRarity rarity, TargetType target)
+    : BubblesCard(cost, type, rarity, target)
+{
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<KittiesPower>()];
+}
+
+// ---------------------------------------------------------------- Basic (starting deck)
+
+/// <summary>Deal damage, plus more for each Kitty.</summary>
+public class WrenchWhack() : BubblesKittyCard(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new("PerKitty", 1)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => BubblesCardHelpers.Hit(this, ctx, play,
+            DynamicVars.Damage.BaseValue + Kitties.Get(Owner.Creature) * BubblesCardHelpers.Var(this, "PerKitty"));
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Gain Block. Adopt a Kitty.</summary>
+public class HereKitty() : BubblesKittyCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move), new("Kitties", 1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await Kitties.Adopt(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Kitties"), this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+// ---------------------------------------------------------------- Common
+
+/// <summary>Adopt Kitties.</summary>
+public class RescueMission() : BubblesKittyCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Kitties", 2)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => Kitties.Adopt(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Kitties"), this);
+    protected override void OnUpgrade() => DynamicVars["Kitties"].UpgradeValueBy(1);
+}
+
+/// <summary>Gain Block, plus more for each Kitty.</summary>
+public class CatNap() : BubblesKittyCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move), new("PerKitty", 1)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => CreatureCmd.GainBlock(Owner.Creature,
+            DynamicVars.Block.BaseValue + Kitties.Get(Owner.Creature) * BubblesCardHelpers.Var(this, "PerKitty"),
+            ValueProp.Move, play);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>Ram them with a shopping cart. Adopt a Kitty that was riding in it.</summary>
+public class CartCrash() : BubblesKittyCard(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(12, ValueProp.Move), new("Kitties", 1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await BubblesCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+        await Kitties.Adopt(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Kitties"), this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4);
+}
+
+/// <summary>Plain Block.</summary>
+public class PatchJob() : BubblesCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(8, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>A cheap tap with the wrench.</summary>
+public class SpannerTap() : BubblesCard(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => BubblesCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Free: adopt a Kitty and draw a card.</summary>
+public class KittyTreats() : BubblesKittyCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Kitties", 1), new CardsVar(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await Kitties.Adopt(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Kitties"), this);
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars["Kitties"].UpgradeValueBy(1);
+}
+
+// ---------------------------------------------------------------- Uncommon
+
+/// <summary>Power: Kitties deal extra damage.</summary>
+public class SharpClaws() : BubblesKittyCard(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<SharpClawsPower>(1)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => PowerCmd.Apply<SharpClawsPower>(ctx, Owner.Creature, DynamicVars.Power<SharpClawsPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => DynamicVars.Power<SharpClawsPower>().UpgradeValueBy(1);
+}
+
+/// <summary>Power: whenever you or another player takes unblocked damage from an enemy, your Kitties scratch.</summary>
+public class Overprotective() : BubblesKittyCard(2, CardType.Power, CardRarity.Uncommon, TargetType.None)
+{
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => PowerCmd.Apply<OverprotectivePower>(ctx, Owner.Creature, 1, Owner.Creature, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Deal damage to ALL enemies for each Kitty.</summary>
+public class Catfight() : BubblesKittyCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("PerKitty", 2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var dmg = Kitties.Get(Owner.Creature) * BubblesCardHelpers.Var(this, "PerKitty");
+        if (dmg > 0) await BubblesCardHelpers.HitAll(this, ctx, play, dmg);
+    }
+    protected override void OnUpgrade() => DynamicVars["PerKitty"].UpgradeValueBy(1);
+}
+
+/// <summary>Apply Weak to ALL enemies. Gain Block.</summary>
+public class Hiss() : BubblesCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AllEnemies)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WeakPower>(1), new BlockVar(5, ValueProp.Move)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        foreach (var enemy in CombatState!.HittableEnemies.ToList())
+            await PowerCmd.Apply<WeakPower>(ctx, enemy, DynamicVars.Power<WeakPower>().BaseValue, Owner.Creature, this);
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+    }
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Power<WeakPower>().UpgradeValueBy(1);
+        DynamicVars.Block.UpgradeValueBy(3);
+    }
+}
+
+/// <summary>Your Kitties scratch right now.</summary>
+public class SicEm() : BubblesKittyCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override bool ShouldGlowGoldInternal => BubblesCardHelpers.KittyCount(this) > 0;
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play) => Kitties.Scratch(ctx, Owner.Creature, 1);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+// ---------------------------------------------------------------- Rare
+
+/// <summary>Power: at the start of your turn, adopt a Kitty.</summary>
+public class CrazyCatMan() : BubblesKittyCard(2, CardType.Power, CardRarity.Rare, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<CrazyCatManPower>(1)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => PowerCmd.Apply<CrazyCatManPower>(ctx, Owner.Creature, DynamicVars.Power<CrazyCatManPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Adopt Kitties until you have 7. Exhaust.</summary>
+public class FullHouse() : BubblesKittyCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => Kitties.Adopt(ctx, Owner.Creature, Kitties.Max, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Hit ALL enemies, then the Kitties scratch twice. Exhaust.</summary>
+public class Stampede() : BubblesKittyCard(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(10, ValueProp.Move)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await BubblesCardHelpers.HitAll(this, ctx, play, DynamicVars.Damage.BaseValue);
+        await Kitties.Scratch(ctx, Owner.Creature, 2);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4);
+}

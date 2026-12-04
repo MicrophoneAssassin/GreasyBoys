@@ -6,7 +6,6 @@ using GreasyBoys.GreasyBoysCode.Relics;
 
 namespace GreasyBoys.GreasyBoysCode.Character;
 
-// Starter relics are Burning Blood placeholders until each character's own relic is designed.
 
 // ---------------- Ricky ----------------
 public class Ricky : GreasyCharacterBase
@@ -79,12 +78,13 @@ public class Bubbles : GreasyCharacterBase
 
     public override IEnumerable<CardModel> StartingDeck => [
         ModelDb.Card<StrikeBubbles>(), ModelDb.Card<StrikeBubbles>(), ModelDb.Card<StrikeBubbles>(),
-        ModelDb.Card<StrikeBubbles>(), ModelDb.Card<StrikeBubbles>(),
+        ModelDb.Card<StrikeBubbles>(),
         ModelDb.Card<DefendBubbles>(), ModelDb.Card<DefendBubbles>(), ModelDb.Card<DefendBubbles>(),
-        ModelDb.Card<DefendBubbles>(), ModelDb.Card<DefendBubbles>(),
+        ModelDb.Card<DefendBubbles>(),
+        ModelDb.Card<WrenchWhack>(), ModelDb.Card<HereKitty>(),
     ];
 
-    public override IReadOnlyList<RelicModel> StartingRelics => [ModelDb.Relic<BurningBlood>()];
+    public override IReadOnlyList<RelicModel> StartingRelics => [ModelDb.Relic<TheShed>()];
     public override CardPoolModel CardPool => ModelDb.CardPool<BubblesCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<BubblesRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<BubblesPotionPool>();
@@ -109,12 +109,13 @@ public class JRoc : GreasyCharacterBase
 
     public override IEnumerable<CardModel> StartingDeck => [
         ModelDb.Card<StrikeJRoc>(), ModelDb.Card<StrikeJRoc>(), ModelDb.Card<StrikeJRoc>(),
-        ModelDb.Card<StrikeJRoc>(), ModelDb.Card<StrikeJRoc>(),
+        ModelDb.Card<StrikeJRoc>(),
         ModelDb.Card<DefendJRoc>(), ModelDb.Card<DefendJRoc>(), ModelDb.Card<DefendJRoc>(),
-        ModelDb.Card<DefendJRoc>(), ModelDb.Card<DefendJRoc>(),
+        ModelDb.Card<DefendJRoc>(),
+        ModelDb.Card<MicDrop>(), ModelDb.Card<HypeUp>(),
     ];
 
-    public override IReadOnlyList<RelicModel> StartingRelics => [ModelDb.Relic<BurningBlood>()];
+    public override IReadOnlyList<RelicModel> StartingRelics => [ModelDb.Relic<Boombox>()];
     public override CardPoolModel CardPool => ModelDb.CardPool<JRocCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<JRocRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<JRocPotionPool>();

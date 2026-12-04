@@ -1,13 +1,58 @@
 # J-Roc: Flow
 
-[← Back to the README](../README.md) · **Status:** 🚧 Planned (not built yet)
+[← Back to the README](../README.md) · **Status:** ✅ Playable
+
+<img src="../GreasyBoys/images/characters/jroc.png" alt="J-Roc" align="right" width="230">
 
 > *Self-proclaimed rap legend of the park. Everything he does has to have flow.*
 
-**Color:** purple · **HP:** 68
+**Color:** purple · **HP:** 68 · **Starter relic:** Boombox
 
-The combo character, all about rhythm. *(Planned design. Character art coming.)*
+The combo character, all about rhythm.
 
-- Alternating card types (Attack, Skill, Attack…) builds **Flow**.
-- Playing the **same type twice in a row** breaks the chain.
-- **Mic Drop** finishers spend Flow for big effects.
+**Flow.** Play an Attack after a Skill, or a Skill after an Attack, and J-Roc gains **1 Flow**.
+Play the **same type twice in a row** and the chain breaks: Flow resets to 0. Powers and other card
+types don't count either way. The first Attack or Skill of a fight starts the chain (+1 Flow). The
+chain carries over between turns. Flow does nothing on its own; **Mic Drop** cards spend all of it
+for a big effect. J-Roc's cards **glow gold** when playing them would keep the chain going (Mic Drop
+cards glow when there's Flow to spend).
+
+**Boombox** (starter relic): runs the chain above.
+
+**Starting deck (10):** 4× Strike, 4× Defend, Mic Drop, Hype Up.
+
+| Card | Cost | Type | Rarity | Effect | Upgrade |
+|---|---|---|---|---|---|
+| Strike | 1 | Attack | Basic | Deal 6 damage. | 9 damage |
+| Defend | 1 | Skill | Basic | Gain 5 Block. | 8 Block |
+| **Mic Drop** | 1 | Attack | Basic | Mic Drop. Deal 4 damage, plus 3 for each Flow. Lose all Flow. | 4 per Flow |
+| **Hype Up** | 1 | Skill | Basic | Gain 5 Block. Gain 1 Flow. | 8 Block |
+| Ad-Lib | 0 | Attack | Common | Deal 3 damage. Draw 1 card. | 6 damage |
+| Backup Dancer | 0 | Skill | Common | Gain 3 Block. Draw 1 card. | 6 Block |
+| Double Time | 1 | Attack | Common | Deal 5 damage twice. | 7 × 2 |
+| Diss Track | 1 | Attack | Common | Deal 8 damage. Apply 1 Vulnerable. | 10 damage, 2 Vulnerable |
+| Keep It Moving | 1 | Skill | Common | Gain 7 Block. If the last card you played was an Attack, gain 1 more Flow. | 10 Block |
+| Pump It Up | 1 | Skill | Common | Gain 2 Flow. | 3 Flow |
+| On Beat | 1 | Power | Uncommon | Whenever you gain Flow, gain 2 Block for each. | 3 Block |
+| Hype Man | 1 | Power | Uncommon | Whenever you gain Flow, deal 2 damage to a random enemy for each. | 3 damage |
+| Drop the Beat | 2 | Attack | Uncommon | Mic Drop. Deal 4 damage to ALL enemies, plus 2 for each Flow. Lose all Flow. | 3 per Flow |
+| Fade Out | 1 | Skill | Uncommon | Mic Drop. Gain 4 Block, plus 3 for each Flow. Lose all Flow. | 4 per Flow |
+| The Hook | 1 | Skill | Uncommon | Gain 1 Flow. Draw 2 cards. | Draw 3 |
+| Platinum Record | 2 | Power | Rare | At the start of your turn, gain 2 Flow. | 3 Flow |
+| Grand Finale | 2 | Attack | Rare | Mic Drop. Deal 10 damage, plus 5 for each Flow. Lose all Flow. Exhaust. | 7 per Flow |
+| In the Zone | 2 | Power | Rare | Playing the same card type twice in a row no longer resets your Flow. | Costs 1 |
+
+Note: a card's own Flow gain happens first, then the chain check. So Pump It Up played right after
+another Skill gains 2 Flow and then the chain breaks, resetting it to 0. Play it after an Attack.
+
+**Card art**
+
+![J-Roc's cards](cards_jroc.png)
+
+**Tips**
+- Follow the gold glow: alternating Strike, Defend, Strike, Defend already builds Flow.
+- Ad-Lib and Backup Dancer cost 0, so they're easy ways to switch type and keep the chain alive.
+- A Mic Drop card is the same type as what you'd play next half the time; if it's an Attack after a
+  Skill, it also starts the next chain at 1.
+- In the Zone frees you from the rhythm; then every Flow gain from Pump It Up, The Hook and
+  Platinum Record just piles up for Grand Finale.
