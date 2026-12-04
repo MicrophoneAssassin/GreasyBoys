@@ -77,10 +77,10 @@ public class Bubbles : GreasyCharacterBase
     public override int StartingHp => 70;
 
     public override IEnumerable<CardModel> StartingDeck => [
-        ModelDb.Card<StrikeBubbles>(), ModelDb.Card<StrikeBubbles>(), ModelDb.Card<StrikeBubbles>(),
-        ModelDb.Card<StrikeBubbles>(),
-        ModelDb.Card<DefendBubbles>(), ModelDb.Card<DefendBubbles>(), ModelDb.Card<DefendBubbles>(),
-        ModelDb.Card<DefendBubbles>(),
+        ModelDb.Card<StrikeBubbles>(), ModelDb.Card<StrikeBubbles>(),
+        ModelDb.Card<WakeTheKitties>(), ModelDb.Card<WakeTheKitties>(),
+        ModelDb.Card<DefendBubbles>(), ModelDb.Card<DefendBubbles>(),
+        ModelDb.Card<LitterShield>(), ModelDb.Card<LitterShield>(),
         ModelDb.Card<WrenchWhack>(), ModelDb.Card<HereKitty>(),
     ];
 

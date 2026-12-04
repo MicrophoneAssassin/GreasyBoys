@@ -1019,6 +1019,28 @@ def strike_bubbles(c):
     c.slash(196, 116, color=MAROON)
 
 
+def wake_the_kitties(c):
+    _ground(c)
+    guy(c, 60, 165, SKY)
+    c.line([(74, 129), (118, 106)], BLACK, 3)
+    fist(c, 124, 104, 1.2)
+    c.enemy(192, 112, 1.1, scared=True)
+    c.slash(192, 108)
+    kitty(c, 30, 158, 0.9, ORANGE)
+    c.text(14, 104, "!", RED, 24)
+    c.text(110, 16, "meow?", BLACK, 20)
+
+
+def litter_shield(c):
+    _ground(c)
+    guy(c, 70, 165, SKY)
+    c.shield(140, 108, 1.4, color=TAN)
+    kitty(c, 140, 76, 0.8, BLACK)
+    kitty(c, 186, 156, 0.9, ORANGE)
+    kitty(c, 214, 158, 0.8, SILVER)
+    kitty(c, 30, 158, 0.8, WHITE)
+
+
 def defend_bubbles(c):
     _ground(c)
     guy(c, 90, 165, SKY)
@@ -1057,7 +1079,7 @@ RECIPES = {f.__name__: f for f in (
     sharp_claws, overprotective, catfight, hiss, sic_em, crazy_cat_man, full_house, stampede,
     mic_drop, hype_up, ad_lib, backup_dancer, double_time, diss_track, keep_it_moving, pump_it_up, on_beat,
     hype_man, drop_the_beat, fade_out, the_hook, platinum_record, grand_finale, in_the_zone,
-    strike_ricky, defend_ricky, hothead_strike, square_up, strike_julian, defend_julian, steady_strike, keep_it_level, strike_bubbles, defend_bubbles,
+    strike_ricky, defend_ricky, hothead_strike, square_up, strike_julian, defend_julian, steady_strike, keep_it_level, strike_bubbles, defend_bubbles, wake_the_kitties, litter_shield,
     strike_j_roc, defend_j_roc)}
 
 

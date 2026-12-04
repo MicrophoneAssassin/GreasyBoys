@@ -17,12 +17,14 @@ for the rest of the fight. Adopting past 7 does nothing. Some cards make them sc
 **The Shed** (starter relic): at the start of each combat, adopt 1 Kitty. Whenever you or another
 player takes unblocked damage from an enemy, adopt 1 Kitty.
 
-**Starting deck (10):** 4× Strike, 4× Defend, Wrench Whack, Here Kitty.
+**Starting deck (10):** 2× Strike, 2× Wake the Kitties, 2× Defend, 2× Litter Shield, Wrench Whack, Here Kitty.
 
 | Card | Cost | Type | Rarity | Effect | Upgrade |
 |---|---|---|---|---|---|
 | Strike | 1 | Attack | Basic | Deal 6 damage. | 9 damage |
 | Defend | 1 | Skill | Basic | Gain 5 Block. | 8 Block |
+| **Wake the Kitties** | 1 | Attack | Basic | Deal 5 damage. If you have fewer than 3 Kitties, adopt 1 Kitty. Counts as a Strike; glows below 3 Kitties. | 8 damage |
+| **Litter Shield** | 1 | Skill | Basic | Gain 3 Block, plus 1 for each Kitty. Counts as a Defend. | 6 + 1 per Kitty |
 | **Wrench Whack** | 1 | Attack | Basic | Deal 6 damage, plus 1 for each Kitty. | 9 + 1 per Kitty |
 | **Here Kitty** | 1 | Skill | Basic | Gain 5 Block. Adopt 1 Kitty. | 8 Block |
 | Rescue Mission | 1 | Skill | Common | Adopt 2 Kitties. | 3 Kitties |
@@ -45,6 +47,7 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 ![Bubbles' cards](cards_bubbles.png)
 
 **Tips**
+- Wake the Kitties gets the litter going early; once you have 3, Litter Shield starts beating a plain Defend.
 - Get Kitties out early: every one adopted on turn 1 scratches every turn for the rest of the
   fight.
 - Seven Kitties with Sharp Claws is 21+ damage a turn without playing a card.
