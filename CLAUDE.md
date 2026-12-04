@@ -13,7 +13,8 @@ user supplies character art from Gemini.
 
 ## Status (as of 2026-12-04)
 
-**Releases:** 0.0.1, codename Little Gun (2026-12-04): Ricky playable, others starter decks only.
+**Releases:** 0.0.1, codename Little Gun (2026-12-04): Ricky playable. 0.0.2, codename Chicken Fingers
+(2026-12-04): Julian playable, readable cost orbs.
 Each new release needs a new version and a codename from the user.
 
 | Character | State |
@@ -32,7 +33,7 @@ and one-line blurb in `README.md`. Whenever art changes, update the images too: 
 `tools/make_card_sheet.py <key>` for `docs/cards_<key>.png`. Commit and push docs with the work.
 
 **Next:** get the user's feedback on Ricky and Julian in game, fix, then build Bubbles. The user
-wants Julian in the next release (needs a version + codename from them).
+shipped Julian in 0.0.2.
 
 ### Planned mechanics (approved by the user)
 - **Bubbles — Kitties:** cards adopt **Kitties** (counter, max 7). End of each turn, each kitty
