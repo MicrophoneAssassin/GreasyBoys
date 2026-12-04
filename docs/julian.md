@@ -1,16 +1,60 @@
 # Julian: Rum & Coke
 
-[← Back to the README](../README.md) · **Status:** 🚧 Planned (not built yet)
+[← Back to the README](../README.md) · **Status:** ✅ Playable
+
+<img src="../GreasyBoys/images/characters/julian.png" alt="Julian" align="right" width="230">
 
 > *Calm, collected and never without a drink in hand. Every job is planned down to the last
 > detail.*
 
-**Color:** gold · **HP:** 80
+**Color:** gold · **HP:** 80 · **Starter relic:** Plastic Cup
 
-The calm planner and the team's anchor in co-op. *(Planned design. Character art coming.)*
+Julian is the calm planner and the team's anchor in co-op: big Block, steady card draw, and cards
+that cover his partner.
 
-- He starts every fight **holding his Drink**.
-- While he has it, his skills give extra Block and he draws an extra card each turn.
-- Taking unblocked damage **spills** the Drink. Some cards pour a fresh one.
-- He has cards that **stay in your hand** between turns, and cards that give **Block to your co-op
-  partner**.
+**Drink.** While Julian holds his **Drink**, his Skills give **50% more Block** and he **draws 1
+extra card** each turn. Unblocked damage from an enemy **spills** it. Some cards pour a fresh
+one (pouring while you already have one does nothing), and a few let him **down it on purpose**
+for a payoff. Downing it counts as spilling it. Cards with a Drink bonus glow gold while he has
+one.
+
+**Plastic Cup** (starter relic): at the start of each combat, pour a Drink.
+
+**Starting deck (10):** 4× Strike, 4× Defend, Chain Whip, Pour One.
+
+| Card | Cost | Type | Rarity | Effect | Upgrade |
+|---|---|---|---|---|---|
+| Strike | 1 | Attack | Basic | Deal 6 damage. | 9 damage |
+| Defend | 1 | Skill | Basic | Gain 5 Block. | 8 Block |
+| **Chain Whip** | 1 | Attack | Basic | Deal 7 damage. If you hold your Drink, deal 3 more. | 9 + 5 |
+| **Pour One** | 1 | Skill | Basic | Pour a Drink. Gain 4 Block. | 7 Block |
+| Steady Hand | 1 | Skill | Common | Gain 6 Block. If you hold your Drink, draw 1 card. | 9 Block |
+| Cool Customer | 1 | Skill | Common | Retain. Gain 8 Block. | 11 Block |
+| Top Up | 0 | Skill | Common | Pour a Drink. Gain 2 Block. | 4 Block |
+| Chain Sweep | 2 | Attack | Common | Deal 11 damage to ALL enemies. | 15 damage |
+| Body Check | 1 | Attack | Common | Deal 6 damage. Gain 5 Block. | 8 / 7 |
+| Got Your Back | 1 | Skill | Common | Gain 6 Block. Every other player gains 5 Block. | 8 / 8 |
+| Mean Drunk | 1 | Power | Uncommon | Whenever your Drink spills, gain 2 Strength. | 3 Strength |
+| Down It | 0 | Skill | Uncommon | If you hold your Drink, spill it: gain 2 Energy and draw 2 cards. Exhaust. | Draw 3 |
+| Chain Lash | 1 | Attack | Uncommon | Deal 7 damage. Apply 2 Weak. | 10 damage, 3 Weak |
+| Planned It Out | 1 | Skill | Uncommon | Retain. Gain 6 Block. Next turn, gain 6 Block. | 8 / 8 |
+| Cheers | 1 | Skill | Uncommon | Pour a Drink. Gain 5 Block. Every other player gains 5 Block. | 8 / 8 |
+| Steady Pour | 2 | Power | Rare | At the start of your turn, pour a Drink if you don't have one. | Costs 1 |
+| Last Call | 2 | Attack | Rare | Deal 15 damage. If you hold your Drink, spill it and deal 15 more. Exhaust. | 20 + 20 |
+| Cool Head | 1 | Skill | Rare | Double your Block. Exhaust. | No Exhaust |
+
+The Drink's 50% bonus applies to the Block Julian's own Skills give him, not to Block he gives
+teammates, Body Check (an Attack) or the extra Block from Cool Head.
+
+**Card art**
+
+![Julian's cards](cards_julian.png)
+
+**Tips**
+- Block every hit fully and the Drink keeps paying out: half again on every Skill, plus a card a
+  turn.
+- If a big hit is coming that you can't block, cash the Drink in first with Down It or Last Call.
+  With Mean Drunk out, every spill also makes you stronger.
+- Keep Top Up or Pour One handy to get the Drink back after a spill; Steady Pour does it for you.
+- Retain Cool Customer and Planned It Out for the turn the boss winds up, then finish with Cool
+  Head.

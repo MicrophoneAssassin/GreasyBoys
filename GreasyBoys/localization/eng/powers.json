@@ -13,5 +13,14 @@
   "GREASYBOYS-GRUDGE_POWER.smartDescription": "Whenever an enemy attack damages you, deal [blue]{Amount}[/blue] damage back to it.",
   "GREASYBOYS-HOT_STREAK_POWER.title": "Hot Streak",
   "GREASYBOYS-HOT_STREAK_POWER.description": "At the start of your turn, gain [gold]Heat[/gold].",
-  "GREASYBOYS-HOT_STREAK_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Heat[/gold]."
+  "GREASYBOYS-HOT_STREAK_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Heat[/gold].",
+  "GREASYBOYS-DRINK_POWER.title": "Drink",
+  "GREASYBOYS-DRINK_POWER.description": "While you hold your [gold]Drink[/gold], your Skills give 50% more [gold]Block[/gold] and you draw 1 extra card each turn. Unblocked damage from an enemy spills it.",
+  "GREASYBOYS-DRINK_POWER.smartDescription": "Your Skills give 50% more [gold]Block[/gold] and you draw 1 extra card each turn. Unblocked damage from an enemy spills it.",
+  "GREASYBOYS-MEAN_DRUNK_POWER.title": "Mean Drunk",
+  "GREASYBOYS-MEAN_DRUNK_POWER.description": "Whenever your [gold]Drink[/gold] spills, gain [gold]Strength[/gold].",
+  "GREASYBOYS-MEAN_DRUNK_POWER.smartDescription": "Whenever your [gold]Drink[/gold] spills, gain [blue]{Amount}[/blue] [gold]Strength[/gold].",
+  "GREASYBOYS-STEADY_POUR_POWER.title": "Steady Pour",
+  "GREASYBOYS-STEADY_POUR_POWER.description": "At the start of your turn, pour a [gold]Drink[/gold] if you don't have one.",
+  "GREASYBOYS-STEADY_POUR_POWER.smartDescription": "At the start of your turn, pour a [gold]Drink[/gold] if you don't have one."
 }

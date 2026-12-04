@@ -391,9 +391,193 @@ def the_big_score(c):
     c.text(10, 10, "BIG SCORE", GREEN, 24, outline=BLACK)
 
 
+# ---- Julian ----
+
+def julian(c, x, y, s=1.0, cup=True):
+    """Julian doodle: black t-shirt, gold chain, slicked black hair, goatee, rum & coke in hand."""
+    guy(c, x, y, BLACK, s)
+    c.poly([(x - 11 * s, y - 56 * s), (x + 11 * s, y - 58 * s), (x + 10 * s, y - 66 * s), (x - 9 * s, y - 64 * s)],
+           fill=BLACK)
+    c.blob(x + 1 * s, y - 44 * s, 5 * s, 4 * s, fill=BLACK, outline=BLACK, w=1)
+    c.line([(x - 8 * s, y - 39 * s), (x, y - 30 * s), (x + 8 * s, y - 39 * s)], YELLOW, 2)
+    if cup:
+        drink(c, x + 31 * s, y - 34 * s, 0.7 * s)
+
+
+def drink(c, x, y, s=1.0, spilled=False):
+    """A clear plastic cup of rum & coke with ice."""
+    if spilled:
+        c.poly([(x - 12 * s, y + 6 * s), (x + 12 * s, y - 2 * s), (x + 14 * s, y + 6 * s), (x - 10 * s, y + 14 * s)],
+               fill=WHITE)
+        c.blob(x + 28 * s, y + 14 * s, 22 * s, 5 * s, fill=BROWN, outline=MAROON, lumpy=0.3)
+        return
+    c.poly([(x - 11 * s, y - 14 * s), (x + 11 * s, y - 14 * s), (x + 8 * s, y + 14 * s), (x - 8 * s, y + 14 * s)],
+           fill=WHITE)
+    c.poly([(x - 9 * s, y - 6 * s), (x + 9 * s, y - 6 * s), (x + 7 * s, y + 12 * s), (x - 7 * s, y + 12 * s)],
+           fill=BROWN, outline=MAROON, w=1)
+    for dx, dy in ((-4, -3), (3, 1)):
+        c.poly([(x + (dx - 3) * s, y + (dy - 3) * s), (x + (dx + 3) * s, y + (dy - 3) * s),
+                (x + (dx + 3) * s, y + (dy + 3) * s), (x + (dx - 3) * s, y + (dy + 3) * s)], fill=SKY, outline=WHITE, w=1)
+
+
+def chain(c, x0, y0, x1, y1, links=7):
+    for i in range(links):
+        t = i / max(1, links - 1)
+        cx, cy = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t + math.sin(t * math.pi) * 10
+        if i % 2:
+            c.blob(cx, cy, 6, 4, fill=None, outline=GRAY, w=2)
+        else:
+            c.blob(cx, cy, 4, 6, fill=None, outline=SILVER, w=2)
+
+
+def chain_whip(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    julian(c, 60, 165)
+    chain(c, 75, 128, 175, 95, 9)
+    c.enemy(195, 115, 1.1, scared=True)
+    c.text(140, 20, "SNAP", GRAY, 28, outline=BLACK)
+
+
+def pour_one(c):
+    c.bucket(5, 5, TAN)
+    c.poly([(100, 25), (130, 25), (128, 60), (102, 60)], fill=BROWN, outline=BLACK)
+    c.poly([(108, 10), (122, 10), (122, 25), (108, 25)], fill=BROWN, outline=BLACK)
+    c.line([(125, 62), (128, 105)], MAROON, 4)
+    drink(c, 128, 130, 1.8)
+    c.text(10, 150, "pour one", MAROON, 22, outline=BLACK)
+
+
+def steady_hand(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    julian(c, 70, 165, cup=False)
+    drink(c, 120, 100, 1.4)
+    c.shield(190, 120, 1.0)
+    c.text(10, 15, "not a drop", BLACK, 18)
+
+
+def cool_customer(c):
+    c.bucket(5, 5, SKY)
+    c.line([(0, 168), (250, 166)], BLUE, 3)
+    julian(c, 90, 165)
+    c.poly([(78, 107), (102, 107), (102, 113), (78, 113)], fill=BLACK)
+    c.shield(185, 120, 1.1, SILVER)
+    c.text(10, 10, "cool.", BLUE, 26, outline=BLACK)
+
+
+def top_up(c):
+    drink(c, 125, 110, 2.6)
+    c.arrow(60, 40, 105, 70, ORANGE)
+    c.text(150, 20, "+1", ORANGE, 30, outline=BLACK)
+    c.text(10, 150, "top up", BLACK, 20)
+
+
+def chain_sweep(c):
+    c.line([(0, 170), (250, 168)], GREEN, 3)
+    julian(c, 125, 165)
+    for a in range(0, 360, 30):
+        r = 70
+        x, y = 125 + math.cos(math.radians(a)) * r, 100 + math.sin(math.radians(a)) * r * 0.45
+        c.blob(x, y, 5, 4, fill=None, outline=GRAY, w=2)
+    for x in (30, 220):
+        c.enemy(x, 120, 0.7, scared=True)
+    c.text(10, 10, "WHOOSH", GRAY, 22, outline=BLACK)
+
+
+def body_check(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    julian(c, 100, 165)
+    c.enemy(170, 115, 1.0, scared=True)
+    c.star(140, 95, 12)
+    c.text(10, 15, "OOF", RED, 28, outline=BLACK)
+
+
+def got_your_back(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    guy(c, 170, 165, RED)
+    julian(c, 70, 165)
+    c.shield(170, 70, 0.9)
+    c.shield(70, 70, 0.9)
+    c.text(10, 10, "I got you", BLACK, 20)
+
+
+def mean_drunk(c):
+    c.bucket(5, 5, MAROON)
+    c.line([(0, 168), (250, 166)], BLACK, 3)
+    julian(c, 80, 165, cup=False)
+    drink(c, 120, 158, 1.0, spilled=True)
+    c.line([(73, 112), (78, 109)], RED, 2)
+    c.text(140, 30, "+STR", YELLOW, 28, outline=BLACK)
+
+
+def down_it(c):
+    c.bucket(5, 5, YELLOW)
+    c.blob(110, 90, 28, fill=PINK)
+    c.poly([(84, 70), (136, 68), (134, 58), (86, 60)], fill=BLACK)
+    c.poly([(125, 85), (165, 55), (175, 70), (135, 100)], fill=WHITE)
+    c.poly([(130, 88), (160, 66), (166, 74), (136, 96)], fill=BROWN, outline=MAROON, w=1)
+    c.bolt(190, 140, 1.3)
+    c.text(10, 145, "glug glug", MAROON, 20)
+
+
+def chain_lash(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    julian(c, 55, 165)
+    chain(c, 70, 128, 160, 70, 8)
+    c.enemy(190, 120, 1.1, scared=True)
+    c.drops(190, 100, 4, 10, SKY)
+    c.text(150, 20, "weak", PURPLE, 20, outline=BLACK)
+
+
+def planned_it_out(c):
+    c.poly([(30, 20), (220, 20), (220, 140), (30, 140)], fill=WHITE, outline=BLUE, w=3)
+    for y in range(40, 140, 16):
+        c.line([(35, y), (215, y)], SKY, 1)
+    c.text(45, 25, "THE PLAN", NAVY, 18)
+    c.text(45, 55, "1. block", BLACK, 14)
+    c.text(45, 75, "2. block again", BLACK, 14)
+    c.text(45, 95, "3. drink", MAROON, 14)
+    drink(c, 200, 160, 1.0)
+
+
+def cheers(c):
+    c.bucket(5, 5, TAN)
+    drink(c, 100, 90, 2.0)
+    drink(c, 150, 90, 2.0)
+    for x, y in ((125, 45), (110, 35), (140, 35)):
+        c.star(x, y, 7)
+    c.text(65, 145, "CHEERS", ORANGE, 26, outline=BLACK)
+
+
+def steady_pour(c):
+    c.bucket(5, 5, TAN)
+    for i, x in enumerate((50, 100, 150, 200)):
+        drink(c, x, 120, 1.3)
+    c.arrow(30, 60, 220, 60, MAROON)
+    c.text(10, 10, "never empty", MAROON, 20, outline=BLACK)
+
+
+def last_call(c):
+    c.bucket(5, 5, NAVY)
+    c.moon(200, 35)
+    c.poly([(30, 120), (220, 120), (220, 135), (30, 135)], fill=BROWN)
+    drink(c, 90, 100, 1.4)
+    fist(c, 160, 90, 1.8)
+    c.text(10, 145, "LAST CALL", YELLOW, 26, outline=BLACK)
+
+
+def cool_head(c):
+    c.bucket(5, 5, SKY)
+    c.shield(85, 95, 1.6)
+    c.shield(165, 95, 1.6)
+    c.text(112, 75, "x2", NAVY, 30, outline=WHITE)
+    c.text(10, 155, "stick to the plan", BLACK, 16)
+
+
 RECIPES = {f.__name__: f for f in (
     haymaker, big_plan, shove, flip_out, cool_down, fistfight, worked_up, trash_talk, blow_up, bad_idea,
-    about_to_snap, seeing_red, grudge, total_meltdown, hot_streak, the_big_score)}
+    about_to_snap, seeing_red, grudge, total_meltdown, hot_streak, the_big_score,
+    chain_whip, pour_one, steady_hand, cool_customer, top_up, chain_sweep, body_check, got_your_back, mean_drunk,
+    down_it, chain_lash, planned_it_out, cheers, steady_pour, last_call, cool_head)}
 
 
 def generic(c, char, card_type):

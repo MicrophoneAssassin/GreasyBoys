@@ -48,12 +48,13 @@ public class Julian : GreasyCharacterBase
 
     public override IEnumerable<CardModel> StartingDeck => [
         ModelDb.Card<StrikeJulian>(), ModelDb.Card<StrikeJulian>(), ModelDb.Card<StrikeJulian>(),
-        ModelDb.Card<StrikeJulian>(), ModelDb.Card<StrikeJulian>(),
+        ModelDb.Card<StrikeJulian>(),
         ModelDb.Card<DefendJulian>(), ModelDb.Card<DefendJulian>(), ModelDb.Card<DefendJulian>(),
-        ModelDb.Card<DefendJulian>(), ModelDb.Card<DefendJulian>(),
+        ModelDb.Card<DefendJulian>(),
+        ModelDb.Card<ChainWhip>(), ModelDb.Card<PourOne>(),
     ];
 
-    public override IReadOnlyList<RelicModel> StartingRelics => [ModelDb.Relic<BurningBlood>()];
+    public override IReadOnlyList<RelicModel> StartingRelics => [ModelDb.Relic<PlasticCup>()];
     public override CardPoolModel CardPool => ModelDb.CardPool<JulianCardPool>();
     public override RelicPoolModel RelicPool => ModelDb.RelicPool<JulianRelicPool>();
     public override PotionPoolModel PotionPool => ModelDb.PotionPool<JulianPotionPool>();
