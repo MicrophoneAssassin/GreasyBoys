@@ -106,7 +106,7 @@ if (git status --porcelain GreasyBoys.json) {
     git add GreasyBoys.json
     git commit -q -m "Release $tag $quoted"
 }
-$tagMsg = Join-Path $root "dist	ag-message.txt"
+$tagMsg = Join-Path $root "dist/tag-message.txt"
 [IO.File]::WriteAllText($tagMsg, $title, $utf8)
 git tag -a $tag -F $tagMsg
 if ($LASTEXITCODE -ne 0) { throw "git tag failed." }
@@ -129,7 +129,7 @@ $Notes
 
 Everyone in a co-op lobby needs the same version.
 "@
-$notesFile = Join-Path $root "distelease-notes.md"
+$notesFile = Join-Path $root "dist/release-notes.md"
 [IO.File]::WriteAllText($notesFile, $body, $utf8)
 $ghArgs = @("release", "create", $tag, $zip, "--title", $title, "--notes-file", $notesFile, "--verify-tag")
 if ($Draft) { $ghArgs += "--draft" }
