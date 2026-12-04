@@ -20,6 +20,13 @@ user supplies character art from Gemini.
 | **Bubbles** | Shell only. No art yet. |
 | **J-Roc** | Shell only (class `JRoc`, id `GREASYBOYS-J_ROC`). No art yet. |
 
+**Keep `README.md` current (user's standing request):** whenever a character is built or changed,
+update their README section (status in the roster table, mechanic, starter relic, starting deck,
+full card table with cost/type/rarity/effect/upgrade taken from the code, tips). Whenever art
+changes, update the images too: add/refresh their character art (`GreasyBoys/images/characters/<key>.png`,
+floated right under their heading) and rerun `tools/make_card_sheet.py <key>` for
+`docs/cards_<key>.png`. Commit and push README changes along with the work.
+
 **Next:** get the user's feedback on the Ricky test (Heat speed, Freak Out timing, card text, art
 position), fix, then build Julian.
 
