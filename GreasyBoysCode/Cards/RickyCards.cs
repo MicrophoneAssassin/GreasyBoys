@@ -56,6 +56,40 @@ public class BigPlan() : RickyCard(1, CardType.Skill, CardRarity.Basic, TargetTy
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
 }
 
+/// <summary>Ricky's Strike variant: hits harder once he's worked up (enough Heat).</summary>
+public class HotheadStrike() : RickyAttack(1, CardRarity.Basic, TargetType.AnyEnemy)
+{
+    protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DamageVar(6, ValueProp.Move), new("HotDamage", 9), new("HeatNeeded", 5)];
+    private bool IsHot => Heat.Get(Owner.Creature) >= RickyCardHelpers.Var(this, "HeatNeeded");
+    protected override bool ShouldGlowGoldInternal =>
+        base.ShouldGlowGoldInternal || (CombatState != null && Owner?.Creature != null && IsHot);
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var dmg = IsHot ? DynamicVars["HotDamage"].BaseValue : DynamicVars.Damage.BaseValue;
+        await RickyCardHelpers.Hit(this, ctx, play, dmg, vfx: "vfx/vfx_attack_slash");
+    }
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars["HotDamage"].UpgradeValueBy(3);
+    }
+}
+
+/// <summary>Ricky's Defend variant: Block, and getting ready to fight adds Heat.</summary>
+public class SquareUp() : RickyCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
+{
+    protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move), new("HeatGain", 1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await Heat.Gain(ctx, Owner.Creature, RickyCardHelpers.Var(this, "HeatGain"), this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
 // ---------------------------------------------------------------- Common
 
 /// <summary>A cheap jab.</summary>

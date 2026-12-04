@@ -15,10 +15,10 @@ public class Ricky : GreasyCharacterBase
     public override int StartingHp => 75;
 
     public override IEnumerable<CardModel> StartingDeck => [
-        ModelDb.Card<StrikeRicky>(), ModelDb.Card<StrikeRicky>(), ModelDb.Card<StrikeRicky>(),
-        ModelDb.Card<StrikeRicky>(),
-        ModelDb.Card<DefendRicky>(), ModelDb.Card<DefendRicky>(), ModelDb.Card<DefendRicky>(),
-        ModelDb.Card<DefendRicky>(),
+        ModelDb.Card<StrikeRicky>(), ModelDb.Card<StrikeRicky>(),
+        ModelDb.Card<HotheadStrike>(), ModelDb.Card<HotheadStrike>(),
+        ModelDb.Card<DefendRicky>(), ModelDb.Card<DefendRicky>(),
+        ModelDb.Card<SquareUp>(), ModelDb.Card<SquareUp>(),
         ModelDb.Card<Haymaker>(), ModelDb.Card<BigPlan>(),
     ];
 

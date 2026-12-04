@@ -19,12 +19,14 @@ While he's Freaking Out, his Attack cards glow gold.
 **Cheap Lighter** (starter relic): whenever you play an Attack, gain 1 Heat. Whenever an enemy
 damages you through your Block, gain 2 Heat.
 
-**Starting deck (10):** 4× Strike, 4× Defend, Haymaker, Big Plan.
+**Starting deck (10):** 2× Strike, 2× Hothead Strike, 2× Defend, 2× Square Up, Haymaker, Big Plan.
 
 | Card | Cost | Type | Rarity | Effect | Upgrade |
 |---|---|---|---|---|---|
 | Strike | 1 | Attack | Basic | Deal 6 damage. | 9 damage |
 | Defend | 1 | Skill | Basic | Gain 5 Block. | 8 Block |
+| **Hothead Strike** | 1 | Attack | Basic | Deal 6 damage. With 5 or more Heat, deal 9 instead. Counts as a Strike; glows at 5+ Heat. | 9 / 12 damage |
+| **Square Up** | 1 | Skill | Basic | Gain 5 Block. Gain 1 Heat. Counts as a Defend. | 8 Block |
 | **Haymaker** | 1 | Attack | Basic | Deal 9 damage. Gain 1 Heat. | 12 damage |
 | **Big Plan** | 1 | Skill | Basic | Gain 6 Block. Gain 2 Heat. | 9 Block |
 | Shove | 0 | Attack | Common | Deal 4 damage. | 6 damage |
@@ -50,4 +52,5 @@ damages you through your Block, gain 2 Heat.
 - Bank Heat with skills, then line up your biggest Attack right after a Freak Out.
 - About to Snap → any Attack (Cheap Lighter adds the last point) → Freak Out → The Big Score or
   Total Meltdown for a huge turn.
+- Hothead Strike glows once you have 5+ Heat: save it for then. Square Up is a cheap way to keep Heat climbing while you block.
 - Cool Down and Blow Up let you cash Heat in early when you need Block or area damage instead.

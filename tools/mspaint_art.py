@@ -941,6 +941,31 @@ def defend_ricky(c):
     c.line([(186, 118), (160, 114)], BLACK, 2)
 
 
+def hothead_strike(c):
+    _ground(c)
+    guy(c, 70, 165, RED)
+    flame(c, 62, 99, 0.6)
+    flame(c, 79, 97, 0.5)
+    c.line([(84, 129), (128, 108)], BLACK, 3)
+    fist(c, 138, 104, 1.5)
+    flame(c, 138, 92, 0.5)
+    c.enemy(195, 114, 1.1, scared=True)
+    c.slash(195, 110)
+    c.text(20, 18, "GRR!", RED, 26, outline=BLACK)
+
+
+def square_up(c):
+    _ground(c)
+    guy(c, 85, 165, RED)
+    c.line([(99, 129), (120, 120)], BLACK, 3)
+    fist(c, 124, 120, 0.9)
+    fist(c, 116, 106, 0.9)
+    c.shield(160, 112, 1.3)
+    flame(c, 85, 99, 0.45)
+    c.enemy(210, 124, 0.8)
+    c.text(26, 20, "C'MON!", RED, 22, outline=BLACK)
+
+
 def strike_julian(c):
     _ground(c)
     guy(c, 70, 165, YELLOW)
@@ -1008,7 +1033,7 @@ RECIPES = {f.__name__: f for f in (
     sharp_claws, overprotective, catfight, hiss, sic_em, crazy_cat_man, full_house, stampede,
     mic_drop, hype_up, ad_lib, backup_dancer, double_time, diss_track, keep_it_moving, pump_it_up, on_beat,
     hype_man, drop_the_beat, fade_out, the_hook, platinum_record, grand_finale, in_the_zone,
-    strike_ricky, defend_ricky, strike_julian, defend_julian, strike_bubbles, defend_bubbles,
+    strike_ricky, defend_ricky, hothead_strike, square_up, strike_julian, defend_julian, strike_bubbles, defend_bubbles,
     strike_j_roc, defend_j_roc)}
 
 
