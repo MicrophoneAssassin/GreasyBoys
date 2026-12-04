@@ -15,7 +15,8 @@ user supplies character art from Gemini.
 
 **Releases:** 0.0.1, codename Little Gun (2026-12-04): Ricky playable. 0.0.2, codename Chicken Fingers
 (2026-12-04): Julian playable, readable cost orbs. 0.0.3, codename Porno Tape (2026-12-04): Bubbles
-and J-Roc playable.
+and J-Roc playable. 0.0.4, codename Caveman Begins (2026-12-04): Cyrus enemy (shipped with the
+Cyrus test switch ON, by the user's choice), Gemini relic/orb art, own Strike/Defend art.
 Each new release needs a new version and a codename from the user.
 
 | Character | State |
@@ -39,7 +40,7 @@ Around 4 + 1 Weak; 38–42 HP) and `CyrusEncounter` (weak/early Act 1, Overgrowt
 Seen working in-game with the user's art. Text in `localization/eng/monsters.json` and `encounters.json`
 (`.name`, `.moves.<ID>.title`; encounter `.title`, `.loss`).
 **Testing switch:** `TestingFlags.ForceCyrusFirst` in `Monsters/TestingPatches.cs` makes Cyrus the
-first Act 1 hallway fight. The user wants it ON for now; set it to false before the next release.
+first Act 1 hallway fight. The user wants it ON for now (0.0.4 shipped with it on); ask before each release whether to turn it off.
 
 **Next:** all four characters are built and released in 0.0.3. Get the user's in-game feedback and balance.
 
