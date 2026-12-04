@@ -13,7 +13,7 @@ user supplies character art from Gemini.
 
 ## Status (as of 2026-12-04)
 
-**Releases:** v0.0.1 “Little Gun” (2026-12-04): Ricky playable, others starter decks only.
+**Releases:** 0.0.1, codename Little Gun (2026-12-04): Ricky playable, others starter decks only.
 Each new release needs a new version and a codename from the user.
 
 | Character | State |
@@ -56,10 +56,11 @@ position), fix, then build Julian.
   subscription (don't install a local copy — duplicates conflict).
 - Don't make ad-hoc zips for the user's friend unless asked. Players install from **GitHub
   Releases** instead: `tools/release.ps1 -Version X.Y.Z -Codename "Name" -Notes "..."` builds
-  Release, zips `GreasyBoys/` as `GreasyBoys-vX.Y.Z-<codename-slug>.zip`, tags `vX.Y.Z`, pushes,
-  and publishes the release titled `GreasyBoys vX.Y.Z "Codename"`. Every release needs a version
-  and a codename (user's request); `-DryRun` builds and zips only, `-Draft` publishes as draft.
-  The repo is private, so only collaborators can download releases.
+  Release, zips `GreasyBoys/` as `GreasyBoys-X.Y.Z.zip`, tags `X.Y.Z`, pushes, and publishes the
+  release titled `GreasyBoys X.Y.Z`. User's rules: **no "v" prefix on versions** (manifest, tags,
+  titles, zips), and the **codename appears only in the release notes** ("**Codename:** Name"),
+  nowhere else, but every release still needs one. `-DryRun` builds and zips only; `-Draft`
+  publishes as draft. The repo is private, so only collaborators can download releases.
 
 ## Layout
 - `GreasyBoysCode/Character/` — `GreasyCharacterBase` (art loading, select bg, `DecorateVisuals`
@@ -110,7 +111,8 @@ position), fix, then build Julian.
   `TargetType.None`. `DynamicVars.Power<T>()` needs `using BaseLib.Extensions;`.
 - Windows PowerShell 5.1 splits straight double quotes inside arguments to native programs
   (git, gh): pass text through files or avoid embedded `"`. When editing files via a Python
-  heredoc, `	`/`` in non-raw strings become real tab/CR characters.
+  heredoc, `	`/`
+` in non-raw strings become real tab/CR characters.
 - Godot C#: `CpuParticles2D` (not CPU…). Combat UI can be built from stock nodes + a `Timer`
   (no script registration); find the creature via `visuals.GetParent() is NCreature n → n.Entity`.
 

@@ -39,7 +39,8 @@ Each character has their own page with their full kit, card list, card art and t
 
 **Install**
 1. Go to the [**Releases**](https://github.com/MicrophoneAssassin/GreasyBoys/releases) page and
-   download the newest `GreasyBoys-v….zip`. You don't need to build anything.
+   download the newest `GreasyBoys-<version>.zip` (for example `GreasyBoys-0.0.1.zip`). You don't
+   need to build anything.
 2. Extract it into the game's `mods` folder so you end up with
    `...\steamapps\common\Slay the Spire 2\mods\GreasyBoys\`. Create `mods` if it doesn't exist.
    To find the game folder, right-click the game in Steam → Manage → Browse local files.
@@ -49,8 +50,8 @@ Each character has their own page with their full kit, card list, card art and t
 
 **Co-op:** everyone in the lobby needs the **same release** of Greasy Boys and BaseLib.
 
-**Releases** are numbered and named, for example **v0.1.0 "Liquor Run"**. The version number
-says how big the change is, and the codename is just for fun.
+**Releases** are numbered, for example **0.1.0**. Each one also has a codename, just for fun,
+at the top of its release notes.
 
 **Saves:** the game keeps a separate save profile for modded play, so your unlocks don't carry
 over automatically. Your normal save is never touched.
@@ -85,9 +86,10 @@ can't be uploaded to GitHub. With the game closed, all changes committed, and th
 ```
 
 This sets the version in `GreasyBoys.json`, does a Release build, zips the `GreasyBoys` folder as
-`GreasyBoys-v0.1.0-liquor-run.zip`, tags `v0.1.0`, and publishes the GitHub release
-`GreasyBoys v0.1.0 “Liquor Run”` with install instructions in its notes. Every release needs a
-codename. Add `-DryRun` to build and zip without publishing, or `-Draft` to publish as a draft.
+`GreasyBoys-0.1.0.zip`, tags `0.1.0`, and publishes the GitHub release **GreasyBoys 0.1.0**.
+Versions have no `v` prefix. The codename appears only in the release notes ("**Codename:** Liquor
+Run"), above install instructions. Every release needs a codename. Add `-DryRun` to build and
+zip without publishing, or `-Draft` to publish as a draft.
 
 ### Project layout
 

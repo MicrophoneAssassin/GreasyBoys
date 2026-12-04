@@ -12,18 +12,20 @@
        players can extract it straight into their game's mods folder
     4. tags the commit, pushes, and creates the GitHub release with the zip attached
 
-  Every release has a version number and a codename:
-    title  GreasyBoys v0.1.0 "Liquor Run"
-    zip    GreasyBoys-v0.1.0-liquor-run.zip
-    tag    v0.1.0   (plain, so versions sort; the codename is in the tag message and notes)
+  Naming (versions have no "v" prefix; the codename appears ONLY in the release notes):
+    title  GreasyBoys 0.1.0
+    zip    GreasyBoys-0.1.0.zip
+    tag    0.1.0
+    notes  start with "**Codename:** <codename>"
 
-  Use -DryRun to build and zip without committing, tagging or publishing.
+  Every release needs a codename. Use -DryRun to build and zip without committing, tagging or
+  publishing.
 
 .EXAMPLE
   .\tools\release.ps1 -Version 0.1.0 -Codename "Liquor Run" -Notes "Ricky is playable."
 
 .EXAMPLE
-  .\tools\release.ps1 -Codename "Liquor Run" -DryRun
+  .\tools\release.ps1 -DryRun
 #>
 param(
     [string]$Version,
@@ -41,30 +43,30 @@ if (Get-Process SlayTheSpire2 -ErrorAction SilentlyContinue) {
     throw "Close Slay the Spire 2 first: it locks the mod files during the build."
 }
 
+# Text that contains quotes is passed to git/gh through files: Windows PowerShell 5.1 splits
+# straight double quotes inside arguments to native programs.
+$utf8 = New-Object System.Text.UTF8Encoding($false)  # no BOM
+$dist = Join-Path $root "dist"
+New-Item -ItemType Directory -Force $dist | Out-Null
+
 # ---- version
 $manifestPath = Join-Path $root "GreasyBoys.json"
-$utf8 = New-Object System.Text.UTF8Encoding($false)  # no BOM: keep the manifest byte-identical in style
 if ($Version) {
     $Version = $Version.TrimStart("v")
     $raw = [IO.File]::ReadAllText($manifestPath)
-    $raw = [regex]::Replace($raw, '"version"\s*:\s*"[^"]*"', "`"version`": `"v$Version`"")
+    $raw = [regex]::Replace($raw, '"version"\s*:\s*"[^"]*"', "`"version`": `"$Version`"")
     [IO.File]::WriteAllText($manifestPath, $raw, $utf8)
 }
 $manifest = [IO.File]::ReadAllText($manifestPath) | ConvertFrom-Json
-$tag = $manifest.version
-if ($tag -notmatch '^v\d+\.\d+\.\d+$') { throw "Version in GreasyBoys.json must look like v1.2.3 (got '$tag')." }
+$ver = $manifest.version
+if ($ver -notmatch '^\d+\.\d+\.\d+$') { throw "Version in GreasyBoys.json must look like 1.2.3 (got '$ver')." }
 if (-not $Codename -and -not $DryRun) { throw "Every release needs a codename: pass -Codename `"Something Fun`"." }
 $Codename = "$Codename".Trim()
-$slug = ($Codename.ToLower() -replace "[^a-z0-9]+", "-").Trim("-")
-# Curly quotes around the codename: Windows PowerShell 5.1 mangles straight double quotes inside
-# arguments passed to native programs (git, gh), splitting them apart.
-$lq = [char]0x201C; $rq = [char]0x201D
-$quoted = "$lq$Codename$rq"
-$title = if ($Codename) { "GreasyBoys $tag $quoted" } else { "GreasyBoys $tag" }
-Write-Host "Releasing $title" -ForegroundColor Cyan
+$title = "GreasyBoys $ver"
+Write-Host "Releasing $title (codename: $Codename)" -ForegroundColor Cyan
 
 if (-not $DryRun) {
-    if (git tag --list $tag) { throw "Tag $tag already exists. Pass a new -Version." }
+    if (git tag --list $ver) { throw "Tag $ver already exists. Pass a new -Version." }
     $dirty = git status --porcelain | Where-Object { $_ -notmatch 'GreasyBoys\.json$' }
     if ($dirty) { throw "Commit or stash your other changes first:`n$($dirty -join "`n")" }
 }
@@ -77,13 +79,13 @@ foreach ($f in "GreasyBoys.dll", "GreasyBoys.pck") {
     if (-not (Test-Path (Join-Path $out $f))) { throw "Build output missing: $f" }
 }
 
-# ---- package: GreasyBoys\{dll,json,pck}
-$stage = Join-Path $root "dist\stage"
+# ---- package: GreasyBoys/{dll,json,pck}
+$stage = Join-Path $dist "stage"
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 $modDir = New-Item -ItemType Directory -Force (Join-Path $stage "GreasyBoys")
 Copy-Item (Join-Path $out "GreasyBoys.dll"), (Join-Path $out "GreasyBoys.pck"), $manifestPath -Destination $modDir
-$zipName = if ($slug) { "GreasyBoys-$tag-$slug.zip" } else { "GreasyBoys-$tag.zip" }
-$zip = Join-Path $root "dist\$zipName"
+$zipName = "GreasyBoys-$ver.zip"
+$zip = Join-Path $dist $zipName
 if (Test-Path $zip) { Remove-Item $zip -Force }
 # Build the zip by hand so entry paths use "/" (Compress-Archive on Windows PowerShell writes "\",
 # which some unzip tools mishandle).
@@ -104,16 +106,15 @@ if ($DryRun) {
 # ---- commit version, tag, push, release
 if (git status --porcelain GreasyBoys.json) {
     git add GreasyBoys.json
-    git commit -q -m "Release $tag $quoted"
+    git commit -q -m "Release $ver"
+    if ($LASTEXITCODE -ne 0) { throw "git commit failed." }
 }
-$tagMsg = Join-Path $root "dist/tag-message.txt"
-[IO.File]::WriteAllText($tagMsg, $title, $utf8)
-git tag -a $tag -F $tagMsg
+git tag -a $ver -m "GreasyBoys $ver"
 if ($LASTEXITCODE -ne 0) { throw "git tag failed." }
 git push -q
 if ($LASTEXITCODE -ne 0) { throw "git push failed." }
-git push -q origin $tag
-if ($LASTEXITCODE -ne 0) { throw "Pushing tag $tag failed." }
+git push -q origin $ver
+if ($LASTEXITCODE -ne 0) { throw "Pushing tag $ver failed." }
 
 $baseLib = ($manifest.dependencies | Where-Object { $_.id -eq "BaseLib" }).min_version
 $body = @"
@@ -129,10 +130,10 @@ $Notes
 
 Everyone in a co-op lobby needs the same version.
 "@
-$notesFile = Join-Path $root "dist/release-notes.md"
+$notesFile = Join-Path $dist "release-notes.md"
 [IO.File]::WriteAllText($notesFile, $body, $utf8)
-$ghArgs = @("release", "create", $tag, $zip, "--title", $title, "--notes-file", $notesFile, "--verify-tag")
+$ghArgs = @("release", "create", $ver, $zip, "--title", $title, "--notes-file", $notesFile, "--verify-tag")
 if ($Draft) { $ghArgs += "--draft" }
 gh @ghArgs
 if ($LASTEXITCODE -ne 0) { throw "gh release create failed." }
-Write-Host "Published $tag" -ForegroundColor Green
+Write-Host "Published $title" -ForegroundColor Green
