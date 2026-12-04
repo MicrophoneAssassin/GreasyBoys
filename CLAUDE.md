@@ -1,0 +1,107 @@
+# GreasyBoys — Slay the Spire 2 character mod
+
+A private co-op fan mod (the user + a friend) adding four Trailer Park Boys–themed characters:
+**Ricky, Julian, Bubbles, J-Roc**. Forked on 2026-12-04 from the user's first mod, **OddCompany**
+(`C:\Users\casey\Documents\Mods\OddCompany` — leave it untouched unless asked).
+
+Write all game text originally (don't quote the show). Don't generate likenesses of the actors; the
+user supplies character art from Gemini.
+
+## Status (as of 2026-12-04)
+
+| Character | State |
+|---|---|
+| **Ricky** | Done, awaiting the user's in-game test. Heat → Freak Out, Cheap Lighter relic, 16 cards, MS Paint card art, combat art + select background. |
+| **Julian** | Shell only: Strike/Defend deck, Burning Blood placeholder relic. No art yet. |
+| **Bubbles** | Shell only. No art yet. |
+| **J-Roc** | Shell only (class `JRoc`, id `GREASYBOYS-J_ROC`). No art yet. |
+
+**Next:** get the user's feedback on the Ricky test (Heat speed, Freak Out timing, card text, art
+position), fix, then build Julian.
+
+### Planned mechanics (approved by the user)
+- **Julian — Rum & Coke:** starts each fight holding his **Drink** (power). While held: skills give
+  extra Block and he draws +1 card per turn (`ModifyBlockMultiplicative`, `ModifyHandDraw`). Taking
+  unblocked damage **spills** it (`AfterDamageReceived`, `result.UnblockedDamage`); some cards pour a
+  fresh one. Planner: Retain cards, cards that give Block to the co-op partner.
+- **Bubbles — Kitties:** cards adopt **Kitties** (counter, max 7). End of each turn, each kitty
+  scratches a random enemy (`CreatureCmd.Damage` + `Rng.CombatTargets.NextItem`). Cards feed/rile
+  kitties; when an ally is hurt, Bubbles gets dangerous.
+- **J-Roc — Flow:** alternating card types (Attack, Skill, Attack…) builds **Flow**; same type twice
+  breaks the chain (`AfterCardPlayed`). **Mic Drop** finishers spend Flow.
+- Ricky pattern to copy: `Powers/RickyPowers.cs` (resource power + static helper class owning all
+  changes), `Relics/RickyRelics.cs` (starter relic), `Cards/RickyCards.cs`.
+
+## Build & install
+- `dotnet build` compiles, packs `GreasyBoys.pck`, and copies dll/json/pck into
+  `D:\SteamLibrary\steamapps\common\Slay the Spire 2\mods\GreasyBoys\`.
+- **The game must be closed** — it locks the dll (MSB3027). If it's running, queue a background
+  job that waits for `SlayTheSpire2` to exit, then builds.
+- Game: beta branch v0.114.0, .NET 9. BaseLib 3.4.9 comes from the user's Steam Workshop
+  subscription (don't install a local copy — duplicates conflict).
+- Don't make zips for the user's friend unless asked.
+
+## Layout
+- `GreasyBoysCode/Character/` — `GreasyCharacterBase` (art loading, select bg, `DecorateVisuals`
+  hook), `Characters.cs` (the four characters + their card/relic/potion pools),
+  `CharacterAnimations.cs` (code-driven idle/attack/cast/hit/death on a static PNG).
+- `GreasyBoysCode/Cards/StarterCards.cs` — per-character card base classes (`RickyCard`, …; the
+  `[Pool]` attribute is inherited), `Basics` helpers, Strike/Defend (borrow stock art:
+  Ricky→Ironclad, Julian→Regent, Bubbles→Defect, J-Roc→Necrobinder).
+- `GreasyBoys/` — assets: `localization/eng/*.json`, `images/…`, `scenes/char_select_bg_<key>.tres`.
+- `tools/` — Python art tools (see below). `art_source/` — the user's original character images.
+
+## Gotchas (learned the hard way)
+- **Localization analyzer:** a missing text key is a build error (STS001) that names the exact keys.
+  Keys are `GREASYBOYS-<SNAKE_CLASS_NAME>.title/.description` (cards), `.smartDescription` (powers),
+  `.flavor` (relics). Text vars: `{Damage:diff()}`, `{Block:diff()}`, `{Energy:energyIcons()}`,
+  `{Cards:diff()} {Cards:plural:card|cards}`, custom `new("Name", n)` → `{Name:diff()}`,
+  `{IfUpgraded:show:text|}`, PowerVar → `{XPower:diff()}`.
+- **PCK packer skips the whole pack if any `.tscn` exists.** Save scenes as `.tres` with a
+  `[gd_scene …]` header; `GreasyCharacterBase.IsLoadableScene` falls back safely if loading fails.
+- **Decompiling sts2.dll was refused by the permission classifier — don't retry.** API reference:
+  BaseLib source (`git clone https://github.com/Alchyr/BaseLib-StS2`) and the open-source character
+  mod `https://github.com/LuoTianOrange/STS2_WineFox` (clone into the scratchpad and grep), plus
+  compiler errors.
+- Modded play uses a separate save profile; Steam Cloud overwrites local save edits unless the file in
+  `Steam\userdata\<your-steam-id>\2868840\remote\` is updated too with an identical timestamp.
+
+## Game API confirmed on the beta
+- Hooks: `AfterPlayerTurnStart(PlayerChoiceContext, Player)`,
+  `AfterSideTurnEnd(PlayerChoiceContext, CombatSide, IEnumerable<Creature>)`,
+  `AfterCardPlayed(PlayerChoiceContext, CardPlay)`,
+  `AfterDamageReceived(PlayerChoiceContext, Creature target, DamageResult result, ValueProp, Creature? dealer, CardModel? cardSource)`,
+  `AfterPowerAmountChanged(PlayerChoiceContext, PowerModel, decimal amount, Creature? applier, CardModel?)`,
+  `ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp, Creature? dealer, CardModel? cardSource, CardPlay?)`,
+  `ModifyBlockMultiplicative(Creature target, decimal block, ValueProp, CardModel?, CardPlay?)`,
+  `ModifyHandDraw(Player, decimal count)`, `BeforeCombatStart()`. NOT `AfterSideTurnStart`.
+- Commands: `DamageCmd.Attack(n).FromCard(card, play).Targeting(t)/.TargetingAllOpponents(CombatState).WithHitFx(vfx).Execute(ctx)`;
+  `CommonActions.CardAttack(card, play, target, dmg, ValueProp.Move, hits, vfx).Execute(ctx)`;
+  `CreatureCmd.GainBlock(creature, amount, ValueProp, play)`;
+  `CreatureCmd.Damage(ctx, target, amount, ValueProp.Unpowered, dealer, cardSource, null)`;
+  `PowerCmd.Apply<T>(ctx, target, amount, applier, card)` (negative amount reduces);
+  `PowerCmd.Remove(power)`; `CardPileCmd.Draw(ctx, n, player)`; `PlayerCmd.GainEnergy(n, player)`.
+- Queries: `creature.GetPowerAmount<T>()`, `creature.HasPower<T>()`, `props.IsPoweredAttack()`,
+  `combatState.RunState.Rng.CombatTargets.NextItem(combatState.HittableEnemies)`,
+  card `CombatState`, `Owner.Creature`, `IsUpgraded`. Base powers: `StrengthPower`,
+  `VulnerablePower`, `WeakPower`, `DexterityPower` (`MegaCrit.Sts2.Core.Models.Powers`).
+- Cards: `CanonicalVars`, `CanonicalKeywords => [CardKeyword.Exhaust]`, `CanonicalTags`,
+  `OnPlay`, `OnUpgrade`, `protected override bool ShouldGlowGoldInternal`. Power cards use
+  `TargetType.None`. `DynamicVars.Power<T>()` needs `using BaseLib.Extensions;`.
+- Godot C#: `CpuParticles2D` (not CPU…). Combat UI can be built from stock nodes + a `Timer`
+  (no script registration); find the creature via `visuals.GetParent() is NCreature n → n.Entity`.
+
+## Art pipeline
+Python with Pillow: system Python is externally managed, so use a venv
+(`python -m venv <dir>` then `<dir>/Scripts/python -m pip install Pillow`; run tools with `-I`).
+- **Card art (MS Paint style, user's choice):** `tools/mspaint_art.py` — add a recipe function named
+  after the card's snake_case id and list it in `RECIPES`; `ricky(c, x, y)` and `guy(...)` draw the
+  characters. `tools/gen_placeholder_art.py` scans the C# for cards (`: XCard(` / `: XAttack(`),
+  powers and relics and writes art only where missing (`--force` redraws).
+- **Character art:** user's Gemini image (white background, facing right) →
+  `art_source/<key>.png` → `tools/cutout_character.py art_source/<file> <key>` → set `"face"`
+  (x, y, radius fractions) for that key in `CHARS` in `gen_placeholder_art.py` → run
+  `gen_placeholder_art.py` (portrait icon, map marker, select tile) →
+  `tools/make_select_bg.py art_source/<file> <key>` (select background PNG + `.tres` scene with
+  themed particles) → build. Gemini prompts for all four were given to the user; only Ricky's art
+  exists so far.

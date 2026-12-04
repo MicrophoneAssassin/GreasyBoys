@@ -1,0 +1,123 @@
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Entities.Powers;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Powers;
+using MegaCrit.Sts2.Core.ValueProps;
+
+namespace GreasyBoys.GreasyBoysCode.Powers;
+
+/// <summary>Ricky's temper. Fills up to <see cref="Heat.Max"/>, then he Freaks Out.</summary>
+public sealed class HeatPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+}
+
+/// <summary>Freaking Out: Ricky's next Attack deals double damage.</summary>
+public sealed class FreakOutPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Single;
+
+    public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount, ValueProp props,
+        Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
+    {
+        if (dealer != Owner || cardSource == null || cardSource.Type != CardType.Attack || !props.IsPoweredAttack())
+            return 1m;
+        return 2m;
+    }
+
+    public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        if (cardPlay.Card.Type != CardType.Attack || cardPlay.Card.Owner?.Creature != Owner) return;
+        await PowerCmd.Remove(this);
+    }
+}
+
+/// <summary>All Heat changes go through here so hitting the cap always triggers a Freak Out.</summary>
+public static class Heat
+{
+    public const int Max = 10;
+
+    public static int Get(Creature creature) => (int)creature.GetPowerAmount<HeatPower>();
+    public static bool IsFreakingOut(Creature creature) => creature.HasPower<FreakOutPower>();
+
+    public static async Task Gain(PlayerChoiceContext ctx, Creature creature, int amount, CardModel? source)
+    {
+        if (amount <= 0) return;
+        var current = Get(creature);
+        if (current + amount < Max)
+        {
+            await PowerCmd.Apply<HeatPower>(ctx, creature, amount, creature, source, false);
+            return;
+        }
+        // Boiled over: empty the Heat and Freak Out.
+        if (current > 0)
+            await PowerCmd.Apply<HeatPower>(ctx, creature, -current, creature, source, false);
+        await FreakOut(ctx, creature, source);
+    }
+
+    public static async Task FreakOut(PlayerChoiceContext ctx, Creature creature, CardModel? source)
+    {
+        if (!IsFreakingOut(creature))
+            await PowerCmd.Apply<FreakOutPower>(ctx, creature, 1, creature, source, false);
+        var seeingRed = (int)creature.GetPowerAmount<SeeingRedPower>();
+        if (seeingRed > 0)
+            await PowerCmd.Apply<StrengthPower>(ctx, creature, seeingRed, creature, source, false);
+    }
+
+    public static async Task Lose(PlayerChoiceContext ctx, Creature creature, int amount, CardModel? source)
+    {
+        var change = Math.Min(amount, Get(creature));
+        if (change > 0)
+            await PowerCmd.Apply<HeatPower>(ctx, creature, -change, creature, source, false);
+    }
+
+    /// <summary>Removes all Heat and returns how much there was.</summary>
+    public static async Task<int> Dump(PlayerChoiceContext ctx, Creature creature, CardModel? source)
+    {
+        var had = Get(creature);
+        await Lose(ctx, creature, had, source);
+        return had;
+    }
+}
+
+/// <summary>Seeing Red: whenever you Freak Out, gain Strength.</summary>
+public sealed class SeeingRedPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+}
+
+/// <summary>Grudge: whenever an enemy attack damages you, deal damage back to it.</summary>
+public sealed class GrudgePower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result,
+        ValueProp props, Creature? dealer, CardModel? cardSource)
+    {
+        if (target != Owner || dealer == null || dealer == Owner || !props.IsPoweredAttack() || dealer.IsDead) return;
+        Flash();
+        await CreatureCmd.Damage(choiceContext, dealer, Amount, ValueProp.Unpowered, Owner, null, null);
+    }
+}
+
+/// <summary>Hot Streak: at the start of your turn, gain Heat.</summary>
+public sealed class HotStreakPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player.Creature != Owner) return;
+        Flash();
+        await Heat.Gain(choiceContext, Owner, (int)Amount, null);
+    }
+}
