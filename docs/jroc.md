@@ -13,7 +13,7 @@ The combo character, all about rhythm.
 **Flow.** Play an Attack after a Skill, or a Skill after an Attack, and J-Roc gains **1 Flow**.
 Play the **same type twice in a row** and the chain breaks: Flow resets to 0. Powers and other card
 types don't count either way. The first Attack or Skill of a fight starts the chain (+1 Flow). The
-chain carries over between turns. Flow does nothing on its own; **Mic Drop** cards spend all of it
+chain carries over between turns. A card played more than once by Replay counts as one play. Flow does nothing on its own; **Mic Drop** cards spend all of it
 for a big effect. J-Roc's cards **glow gold** when playing them would keep the chain going (Mic Drop
 cards glow when there's Flow to spend).
 

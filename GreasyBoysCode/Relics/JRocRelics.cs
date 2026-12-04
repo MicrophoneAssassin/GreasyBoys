@@ -27,6 +27,8 @@ public sealed class Boombox : JRocRelic
     public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
     {
         if (cardPlay.Card.Owner != Owner) return;
+        // Replay plays a card again as separate plays; count the series once so it doesn't break the chain.
+        if (!cardPlay.IsFirstInSeries) return;
         await Flow.OnCardPlayed(context, Owner.Creature, cardPlay.Card);
     }
 }
