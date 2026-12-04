@@ -1,6 +1,8 @@
 """Cut a character illustration out of a plain white background and size it for combat.
 
-Usage: python tools/cutout_character.py art_source/tidecaller.webp tidecaller [--height 460]
+Usage: python tools/cutout_character.py art_source/tidecaller.webp tidecaller [--height 460] [--monster]
+
+--monster: the art is an enemy; mirror it to face left and write images/monsters/<key>.png.
 
 Writes GreasyBoys/images/characters/<key>.png (transparent, cropped, facing as drawn).
 Background removal: flood-fills near-white, low-saturation pixels connected to the image
@@ -82,7 +84,10 @@ def main():
     art = cutout(os.path.join(ROOT, src))
     scale = height / art.height
     art = art.resize((round(art.width * scale), height), Image.LANCZOS)
-    out_dir = os.path.join(ROOT, "GreasyBoys", "images", "characters")
+    monster = "--monster" in sys.argv
+    if monster:
+        art = art.transpose(Image.FLIP_LEFT_RIGHT)
+    out_dir = os.path.join(ROOT, "GreasyBoys", "images", "monsters" if monster else "characters")
     os.makedirs(out_dir, exist_ok=True)
     out = os.path.join(out_dir, f"{key}.png")
     art.save(out)

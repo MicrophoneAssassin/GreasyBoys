@@ -33,6 +33,14 @@ and one-line blurb in `README.md`. Whenever art changes, update the images too: 
 (`../GreasyBoys/images/characters/<key>.png`, floated right at the top of their page) and rerun
 `tools/make_card_sheet.py <key>` for `docs/cards_<key>.png`. Commit and push docs with the work.
 
+**Enemies:** **Cyrus** (2026-12-04, on `main`, unreleased): hallway enemy in `Monsters/Cyrus.cs`
+(`CustomMonsterModel` + `MoveBuilder`; loops Cheap Shot 7 → Talks Tough +2 Str/6 Block → Waves It
+Around 4 + 1 Weak; 38–42 HP) and `CyrusEncounter` (weak/early Act 1, Overgrowth or Underdocks).
+Seen working in-game with the user's art. Text in `localization/eng/monsters.json` and `encounters.json`
+(`.name`, `.moves.<ID>.title`; encounter `.title`, `.loss`).
+**Testing switch:** `TestingFlags.ForceCyrusFirst` in `Monsters/TestingPatches.cs` makes Cyrus the
+first Act 1 hallway fight. The user wants it ON for now; set it to false before the next release.
+
 **Next:** all four characters are built and released in 0.0.3. Get the user's in-game feedback and balance.
 
 ### Pattern for a character
@@ -125,3 +133,10 @@ Python with Pillow: system Python is externally managed, so use a venv
   `gen_placeholder_art.py` (portrait icon, map marker, select tile) →
   `tools/make_select_bg.py art_source/<file> <key>` (select background PNG + `.tres` scene with
   themed particles) → build. Gemini prompts for all four were given to the user; all four have art.
+- **Monster art:** user's Gemini image (white background, any facing) → `art_source/<key>.png` →
+  `tools/cutout_character.py art_source/<file> <key> --monster` (mirrors to face left, writes
+  `images/monsters/<key>.png`). `tools/make_monster_placeholder.py` draws an MS Paint stand-in.
+  Monster visuals are built in code from the PNG (`CreateCustomVisuals` +
+  `CharacterAnimations.Attach(v, facingLeft: true)`); override `AssetPaths` so no scene is preloaded.
+- **Game type member names** (not code) can be listed with a tiny System.Reflection.Metadata console
+  app against `sts2.dll` (that's how `RoomSet.normalEncounters` was found).
