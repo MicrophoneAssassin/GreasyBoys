@@ -4,6 +4,10 @@ A private co-op fan mod (the user + a friend) adding four Trailer Park Boys–th
 **Ricky, Julian, Bubbles, J-Roc**. Forked on 2026-12-04 from the user's first mod, **OddCompany**
 (`C:\Users\casey\Documents\Mods\OddCompany` — leave it untouched unless asked).
 
+Repo: https://github.com/MicrophoneAssassin/GreasyBoys (private, branch `main`). Git identity is
+set per-repo to the GitHub no-reply address. Machine-specific `Directory.Build.props` is ignored;
+`Directory.Build.props.example` is the template.
+
 Write all game text originally (don't quote the show). Don't generate likenesses of the actors; the
 user supplies character art from Gemini.
 
