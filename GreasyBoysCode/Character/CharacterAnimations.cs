@@ -16,7 +16,8 @@ public static class CharacterAnimations
 {
     private const float AttackLunge = 60f;
 
-    public static void Attach(NCreatureVisuals visuals)
+    /// <param name="facingLeft">True for enemies: attacks lunge left and hits knock back right.</param>
+    public static void Attach(NCreatureVisuals visuals, bool facingLeft = false)
     {
         var sprite = visuals.GetChildren().OfType<Sprite2D>().FirstOrDefault();
         if (sprite?.Texture == null)
@@ -36,12 +37,13 @@ public static class CharacterAnimations
         player.RootNode = player.GetPathTo(visuals);
 
         var path = visuals.GetPathTo(sprite).ToString();
+        var dir = facingLeft ? -1f : 1f;
         var lib = new AnimationLibrary();
         lib.AddAnimation(CreatureAnimator.idleTrigger, Idle(path));
-        lib.AddAnimation(CreatureAnimator.attackTrigger, Attack(path));
+        lib.AddAnimation(CreatureAnimator.attackTrigger, Attack(path, dir));
         lib.AddAnimation(CreatureAnimator.castTrigger, Cast(path));
-        lib.AddAnimation(CreatureAnimator.hitTrigger, Hit(path));
-        lib.AddAnimation(CreatureAnimator.deathTrigger, Death(path));
+        lib.AddAnimation(CreatureAnimator.hitTrigger, Hit(path, dir));
+        lib.AddAnimation(CreatureAnimator.deathTrigger, Death(path, dir));
         lib.AddAnimation("revive", Reset(path));
         player.AddAnimationLibrary("", lib);
 
@@ -66,12 +68,12 @@ public static class CharacterAnimations
         return a;
     }
 
-    private static Animation Attack(string sprite)
+    private static Animation Attack(string sprite, float dir)
     {
         var a = New(0.5f);
-        Track(a, sprite, "position", (0f, V(0, 0)), (0.12f, V(-18, 2)), (0.22f, V(AttackLunge, -6)),
-            (0.32f, V(AttackLunge - 10, 0)), (0.5f, V(0, 0)));
-        Track(a, sprite, "rotation", (0f, 0f), (0.12f, -0.06f), (0.22f, 0.09f), (0.5f, 0f));
+        Track(a, sprite, "position", (0f, V(0, 0)), (0.12f, V(-18 * dir, 2)), (0.22f, V(AttackLunge * dir, -6)),
+            (0.32f, V((AttackLunge - 10) * dir, 0)), (0.5f, V(0, 0)));
+        Track(a, sprite, "rotation", (0f, 0f), (0.12f, -0.06f * dir), (0.22f, 0.09f * dir), (0.5f, 0f));
         Track(a, sprite, "scale", (0f, V(1, 1)), (0.12f, V(0.96f, 1.04f)), (0.22f, V(1.06f, 0.96f)), (0.5f, V(1, 1)));
         Track(a, sprite, "modulate", (0f, Colors.White));
         return a;
@@ -88,22 +90,22 @@ public static class CharacterAnimations
         return a;
     }
 
-    private static Animation Hit(string sprite)
+    private static Animation Hit(string sprite, float dir)
     {
         var a = New(0.45f);
         var hurt = new Color(1.7f, 0.55f, 0.55f);
-        Track(a, sprite, "position", (0f, V(0, 0)), (0.06f, V(-28, 0)), (0.14f, V(-20, 0)), (0.45f, V(0, 0)));
-        Track(a, sprite, "rotation", (0f, 0f), (0.06f, -0.08f), (0.45f, 0f));
+        Track(a, sprite, "position", (0f, V(0, 0)), (0.06f, V(-28 * dir, 0)), (0.14f, V(-20 * dir, 0)), (0.45f, V(0, 0)));
+        Track(a, sprite, "rotation", (0f, 0f), (0.06f, -0.08f * dir), (0.45f, 0f));
         Track(a, sprite, "modulate", (0f, hurt), (0.12f, hurt), (0.45f, Colors.White));
         Track(a, sprite, "scale", (0f, V(1, 1)));
         return a;
     }
 
-    private static Animation Death(string sprite)
+    private static Animation Death(string sprite, float dir)
     {
         var a = New(1.2f);
-        Track(a, sprite, "rotation", (0f, 0f), (0.5f, -0.35f), (1.2f, -0.4f));
-        Track(a, sprite, "position", (0f, V(0, 0)), (0.5f, V(-30, 10)), (1.2f, V(-40, 30)));
+        Track(a, sprite, "rotation", (0f, 0f), (0.5f, -0.35f * dir), (1.2f, -0.4f * dir));
+        Track(a, sprite, "position", (0f, V(0, 0)), (0.5f, V(-30 * dir, 10)), (1.2f, V(-40 * dir, 30)));
         Track(a, sprite, "modulate", (0f, new Color(1.6f, 0.6f, 0.6f)), (0.3f, Colors.White),
             (1.2f, new Color(1, 1, 1, 0)));
         Track(a, sprite, "scale", (0f, V(1, 1)), (1.2f, V(1.02f, 0.9f)));
