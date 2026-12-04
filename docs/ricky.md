@@ -1,0 +1,53 @@
+# Ricky: Hot Head
+
+[← Back to the README](../README.md) · **Status:** ✅ Playable
+
+<img src="../GreasyBoys/images/characters/ricky.png" alt="Ricky" align="right" width="230">
+
+> *A self-taught criminal mastermind with big plans and a short fuse. His schemes almost never
+> work. Almost.*
+
+**Color:** red · **HP:** 75 · **Starter relic:** Cheap Lighter
+
+Ricky is a brawler who gets stronger the angrier he gets.
+
+**Heat.** Ricky builds **Heat** up to 10. When it reaches 10, he **Freaks Out**: Heat resets to 0
+(any extra is lost) and his **next Attack deals double damage**. Multi-hit attacks double every
+hit. Freaking Out doesn't stack: hitting 10 again while already Freaking Out just resets Heat.
+While he's Freaking Out, his Attack cards glow gold.
+
+**Cheap Lighter** (starter relic): whenever you play an Attack, gain 1 Heat. Whenever an enemy
+damages you through your Block, gain 2 Heat.
+
+**Starting deck (10):** 4× Strike, 4× Defend, Haymaker, Big Plan.
+
+| Card | Cost | Type | Rarity | Effect | Upgrade |
+|---|---|---|---|---|---|
+| Strike | 1 | Attack | Basic | Deal 6 damage. | 9 damage |
+| Defend | 1 | Skill | Basic | Gain 5 Block. | 8 Block |
+| **Haymaker** | 1 | Attack | Basic | Deal 9 damage. Gain 1 Heat. | 12 damage |
+| **Big Plan** | 1 | Skill | Basic | Gain 6 Block. Gain 2 Heat. | 9 Block |
+| Shove | 0 | Attack | Common | Deal 4 damage. | 6 damage |
+| Flip Out | 1 | Attack | Common | Deal 5 damage twice. | 7 × 2 |
+| Cool Down | 1 | Skill | Common | Lose up to 4 Heat. Gain 4 Block, plus 3 for each Heat lost. | 4 per Heat |
+| Fistfight | 2 | Attack | Common | Deal 14 damage. Gain 2 Heat. | 18 damage |
+| Worked Up | 1 | Skill | Common | Lose 3 HP. Gain 4 Heat. | 6 Heat |
+| Trash Talk | 1 | Skill | Common | Apply 2 Vulnerable. Gain 2 Heat. | 3 Vulnerable |
+| Blow Up | 1 | Attack | Uncommon | Deal 2 damage to ALL enemies for each Heat you have. | 3 per Heat |
+| Bad Idea | 0 | Skill | Uncommon | Gain 2 Energy. Lose 4 HP. Exhaust. | Lose 2 HP |
+| About to Snap | 1 | Skill | Uncommon | Raise your Heat to 9. Exhaust. | Also gain 7 Block |
+| Seeing Red | 1 | Power | Uncommon | Whenever you Freak Out, gain 2 Strength. | 3 Strength |
+| Grudge | 1 | Power | Uncommon | Whenever an enemy attack damages you, deal 3 damage back to it. | 5 damage |
+| Total Meltdown | 2 | Attack | Rare | Lose all Heat. Deal 8 damage, plus 5 for each Heat lost. Exhaust. | 6 per Heat |
+| Hot Streak | 2 | Power | Rare | At the start of your turn, gain 2 Heat. | 3 Heat |
+| The Big Score | 3 | Attack | Rare | Deal 24 damage. Freak Out. | 30 damage |
+
+**Card art**
+
+![Ricky's cards](cards_ricky.png)
+
+**Tips**
+- Bank Heat with skills, then line up your biggest Attack right after a Freak Out.
+- About to Snap → any Attack (Cheap Lighter adds the last point) → Freak Out → The Big Score or
+  Total Meltdown for a huge turn.
+- Cool Down and Blow Up let you cash Heat in early when you need Block or area damage instead.
