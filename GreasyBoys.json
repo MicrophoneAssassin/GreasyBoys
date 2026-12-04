@@ -1,0 +1,17 @@
+{
+  "id": "GreasyBoys",
+  "name": "Greasy Boys",
+  "author": "Casey",
+  "description": "Four trailer park characters for co-op: Ricky, Julian, Bubbles and J-Roc.",
+  "version": "v0.0.1",
+  "min_game_version": "0.107.0",
+  "has_pck": true,
+  "has_dll": true,
+  "dependencies": [
+    {
+      "id": "BaseLib",
+      "min_version": "3.4.9"
+    }
+  ],
+  "affects_gameplay": true
+}

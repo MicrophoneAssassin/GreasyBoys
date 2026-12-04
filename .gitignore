@@ -1,0 +1,22 @@
+# Godot / .NET build output
+.godot/
+bin/
+obj/
+publish/
+packages/
+/android/
+Properties/
+
+# IDE
+.idea/
+.vs/
+*.user
+.editorconfig
+
+# Machine-specific build settings (copy Directory.Build.props.example to Directory.Build.props)
+Directory.Build.props
+
+# Local outputs
+dist/
+__pycache__/
+*_preview.png

@@ -1,0 +1,17 @@
+{
+  "GREASYBOYS-HEAT_POWER.title": "Heat",
+  "GREASYBOYS-HEAT_POWER.description": "At 10 [gold]Heat[/gold], you [gold]Freak Out[/gold]: your [gold]Heat[/gold] resets and your next Attack deals double damage.",
+  "GREASYBOYS-HEAT_POWER.smartDescription": "You have [blue]{Amount}[/blue] [gold]Heat[/gold]. At 10, you [gold]Freak Out[/gold]: your [gold]Heat[/gold] resets and your next Attack deals double damage.",
+  "GREASYBOYS-FREAK_OUT_POWER.title": "Freaking Out",
+  "GREASYBOYS-FREAK_OUT_POWER.description": "Your next Attack deals double damage.",
+  "GREASYBOYS-FREAK_OUT_POWER.smartDescription": "Your next Attack deals double damage.",
+  "GREASYBOYS-SEEING_RED_POWER.title": "Seeing Red",
+  "GREASYBOYS-SEEING_RED_POWER.description": "Whenever you [gold]Freak Out[/gold], gain [gold]Strength[/gold].",
+  "GREASYBOYS-SEEING_RED_POWER.smartDescription": "Whenever you [gold]Freak Out[/gold], gain [blue]{Amount}[/blue] [gold]Strength[/gold].",
+  "GREASYBOYS-GRUDGE_POWER.title": "Grudge",
+  "GREASYBOYS-GRUDGE_POWER.description": "Whenever an enemy attack damages you, deal damage back to it.",
+  "GREASYBOYS-GRUDGE_POWER.smartDescription": "Whenever an enemy attack damages you, deal [blue]{Amount}[/blue] damage back to it.",
+  "GREASYBOYS-HOT_STREAK_POWER.title": "Hot Streak",
+  "GREASYBOYS-HOT_STREAK_POWER.description": "At the start of your turn, gain [gold]Heat[/gold].",
+  "GREASYBOYS-HOT_STREAK_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Heat[/gold]."
+}
