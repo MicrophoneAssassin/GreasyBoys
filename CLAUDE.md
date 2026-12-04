@@ -19,7 +19,7 @@ Each new release needs a new version and a codename from the user.
 | Character | State |
 |---|---|
 | **Ricky** | Done, awaiting the user's in-game test. Heat → Freak Out, Cheap Lighter relic, 16 cards, MS Paint card art, combat art + select background. |
-| **Julian** | Shell only: Strike/Defend deck, Burning Blood placeholder relic. No art yet. |
+| **Julian** | Done (2026-12-04), awaiting the user's in-game test. Drink power (`Powers/JulianPowers.cs`), Plastic Cup relic, 16 cards (`Cards/JulianCards.cs`), MS Paint card art, combat art + select background. |
 | **Bubbles** | Shell only. No art yet. |
 | **J-Roc** | Shell only (class `JRoc`, id `GREASYBOYS-J_ROC`). No art yet. |
 
@@ -31,14 +31,10 @@ and one-line blurb in `README.md`. Whenever art changes, update the images too: 
 (`../GreasyBoys/images/characters/<key>.png`, floated right at the top of their page) and rerun
 `tools/make_card_sheet.py <key>` for `docs/cards_<key>.png`. Commit and push docs with the work.
 
-**Next:** get the user's feedback on the Ricky test (Heat speed, Freak Out timing, card text, art
-position), fix, then build Julian.
+**Next:** get the user's feedback on Ricky and Julian in game, fix, then build Bubbles. The user
+wants Julian in the next release (needs a version + codename from them).
 
 ### Planned mechanics (approved by the user)
-- **Julian — Rum & Coke:** starts each fight holding his **Drink** (power). While held: skills give
-  extra Block and he draws +1 card per turn (`ModifyBlockMultiplicative`, `ModifyHandDraw`). Taking
-  unblocked damage **spills** it (`AfterDamageReceived`, `result.UnblockedDamage`); some cards pour a
-  fresh one. Planner: Retain cards, cards that give Block to the co-op partner.
 - **Bubbles — Kitties:** cards adopt **Kitties** (counter, max 7). End of each turn, each kitty
   scratches a random enemy (`CreatureCmd.Damage` + `Rng.CombatTargets.NextItem`). Cards feed/rile
   kitties; when an ally is hurt, Bubbles gets dangerous.
@@ -101,7 +97,11 @@ position), fix, then build Julian.
   `CreatureCmd.GainBlock(creature, amount, ValueProp, play)`;
   `CreatureCmd.Damage(ctx, target, amount, ValueProp.Unpowered, dealer, cardSource, null)`;
   `PowerCmd.Apply<T>(ctx, target, amount, applier, card)` (negative amount reduces);
-  `PowerCmd.Remove(power)`; `CardPileCmd.Draw(ctx, n, player)`; `PlayerCmd.GainEnergy(n, player)`.
+  `PowerCmd.Remove(power)`; `creature.GetPower<T>()`; `combatState.GetTeammatesOf(creature)` (includes self:
+  filter `c != me`); `TargetType.AnyAlly/AllAllies`; `CardKeyword.Retain`; base `BlockNextTurnPower`;
+  `EnergyCost.UpgradeBy(-1)`, `RemoveKeyword(...)`; relic `BeforeCombatStart()` with
+  `new ThrowingPlayerChoiceContext()`; tooltips: `protected override IEnumerable<IHoverTip> ExtraHoverTips =>
+  [HoverTipFactory.FromPower<T>()]` (`MegaCrit.Sts2.Core.HoverTips`; not `AdditionalHoverTips`); `CardPileCmd.Draw(ctx, n, player)`; `PlayerCmd.GainEnergy(n, player)`.
 - Queries: `creature.GetPowerAmount<T>()`, `creature.HasPower<T>()`, `props.IsPoweredAttack()`,
   `combatState.RunState.Rng.CombatTargets.NextItem(combatState.HittableEnemies)`,
   card `CombatState`, `Owner.Creature`, `IsUpgraded`. Base powers: `StrengthPower`,
@@ -128,5 +128,5 @@ Python with Pillow: system Python is externally managed, so use a venv
   (x, y, radius fractions) for that key in `CHARS` in `gen_placeholder_art.py` → run
   `gen_placeholder_art.py` (portrait icon, map marker, select tile) →
   `tools/make_select_bg.py art_source/<file> <key>` (select background PNG + `.tres` scene with
-  themed particles) → build. Gemini prompts for all four were given to the user; only Ricky's art
-  exists so far.
+  themed particles) → build. Gemini prompts for all four were given to the user; Ricky and Julian have
+  art so far.

@@ -1,5 +1,8 @@
 {
   "GREASYBOYS-CHEAP_LIGHTER.title": "Cheap Lighter",
   "GREASYBOYS-CHEAP_LIGHTER.description": "Whenever you play an Attack, gain 1 [gold]Heat[/gold]. Whenever an enemy damages you, gain 2 [gold]Heat[/gold].",
-  "GREASYBOYS-CHEAP_LIGHTER.flavor": "Works about half the time. Just like the plans."
+  "GREASYBOYS-CHEAP_LIGHTER.flavor": "Works about half the time. Just like the plans.",
+  "GREASYBOYS-PLASTIC_CUP.title": "Plastic Cup",
+  "GREASYBOYS-PLASTIC_CUP.description": "At the start of each combat, pour a [gold]Drink[/gold].",
+  "GREASYBOYS-PLASTIC_CUP.flavor": "Never seen empty. Never seen refilled either."
 }

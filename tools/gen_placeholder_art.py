@@ -34,7 +34,7 @@ CHARS = {
     # "face": (x, y, radius) of the head in the combat art, as fractions of width/height/height,
     # used to crop portrait icons once images/characters/<key>.png exists.
     "ricky": {"name": "Ricky", "color": (192, 57, 43), "symbol": "flame", "face": (0.48, 0.13, 0.10)},
-    "julian": {"name": "Julian", "color": (212, 160, 23), "symbol": "glass"},
+    "julian": {"name": "Julian", "color": (212, 160, 23), "symbol": "glass", "face": (0.69, 0.13, 0.09)},
     "bubbles": {"name": "Bubbles", "color": (93, 173, 226), "symbol": "cat"},
     "jroc": {"name": "J-Roc", "color": (142, 68, 173), "symbol": "mic"},
 }
@@ -230,7 +230,9 @@ def card_art(card_id, char, card_type):
     return img.convert("RGB")
 
 
-def icon(char, size, ring=True):
+def icon(char, size, ring=True, faint=False):
+    """faint=True draws the symbol as a dark watermark so a white number on top stays readable
+    (card cost orbs)."""
     info = CHARS[char]
     s = size
     lay = layer((s * SS, s * SS))
@@ -239,8 +241,9 @@ def icon(char, size, ring=True):
     d.ellipse([m, m, s * SS - m, s * SS - m], fill=shade(info["color"], 0.45) + (255,),
               outline=(245, 240, 228, 255) if ring else None, width=int(s * SS * 0.05))
     out = lay.resize((s, s), Image.LANCZOS)
+    sym_color = shade(info["color"], 0.28) + (255,) if faint else (245, 240, 228, 255)
     out.alpha_composite(draw_symbol((s, s), info["symbol"], s / 2, s / 2, s * 0.28,
-                                    (245, 240, 228, 255), max(2, s * 0.045)))
+                                    sym_color, max(2, s * 0.045)))
     return out
 
 
@@ -324,10 +327,11 @@ def scan_code():
             if not f.endswith(".cs"):
                 continue
             src = open(os.path.join(dirpath, f), encoding="utf-8").read()
+            # any base class named after the character, e.g. `JulianCard(` or `JulianDrinkCard(`
             for name, base, ctype in re.findall(
-                    r"public class (\w+)\(\) : (\w+)Card\(\d+, CardType\.(\w+)", src):
-                char = base.lower()
-                if char in CHARS:
+                    r"public class (\w+)\(\) : (\w+)\(\d+, CardType\.(\w+)", src):
+                char = next((ch for ch in CHARS if base.lower().startswith(ch)), None)
+                if char:
                     cards.append((snake(name), char, ctype))
             # attack subclasses such as `RickyAttack(1, CardRarity.X, ...)`
             for name, base in re.findall(r"public class (\w+)\(\) : (\w+)Attack\(\d+, CardRarity", src):
@@ -385,7 +389,7 @@ def main():
         sel = char_select(c)
         sel.save(os.path.join(ui, f"char_select_{c}.png"))
         ImageOps.grayscale(sel).point(lambda v: v * 0.5).save(os.path.join(ui, f"char_select_{c}_locked.png"))
-        icon(c, 74).save(os.path.join(ui, f"big_energy_{c}.png"))
+        icon(c, 74, faint=True).save(os.path.join(ui, f"big_energy_{c}.png"))
         icon(c, 24, ring=False).save(os.path.join(ui, f"text_energy_{c}.png"))
     print(f"found {len(cards)} cards, {len(powers)} powers, {len(relics)} relics; wrote {made} new images")
 

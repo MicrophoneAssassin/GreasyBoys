@@ -10,7 +10,7 @@ card, relic and potion pools, and hand-drawn MS Paint–style card art.
 | Character | Status | Mechanic | HP |
 |---|---|---|---|
 | ![Ricky](GreasyBoys/images/charui/character_icon_ricky.png) **[Ricky](docs/ricky.md)** | ✅ Playable | Heat → Freak Out | 75 |
-| ![Julian](GreasyBoys/images/charui/character_icon_julian.png) **[Julian](docs/julian.md)** | 🚧 Planned | Rum & Coke | 80 |
+| ![Julian](GreasyBoys/images/charui/character_icon_julian.png) **[Julian](docs/julian.md)** | ✅ Playable | Rum & Coke | 80 |
 | ![Bubbles](GreasyBoys/images/charui/character_icon_bubbles.png) **[Bubbles](docs/bubbles.md)** | 🚧 Planned | Kitties | 70 |
 | ![J-Roc](GreasyBoys/images/charui/character_icon_jroc.png) **[J-Roc](docs/jroc.md)** | 🚧 Planned | Flow | 68 |
 
@@ -24,7 +24,7 @@ starter relic (Burning Blood) so far.
 Each character has their own page with their full kit, card list, card art and tips.
 
 - **[Ricky](docs/ricky.md)**: Hot-headed brawler. Attacks and getting hit build **Heat**; at 10 he **Freaks Out** and his next attack deals double damage.
-- **[Julian](docs/julian.md)**: Calm planner. Holds his **Drink** for extra Block and draws; taking unblocked damage spills it.
+- **[Julian](docs/julian.md)**: Calm planner. Holds his **Drink** for 50% more Block from Skills and an extra card a turn; unblocked damage spills it, and some cards down it on purpose for a payoff.
 - **[Bubbles](docs/bubbles.md)**: Kitty guardian. Adopts **Kitties** that scratch random enemies every turn, and gets dangerous when allies are hurt.
 - **[J-Roc](docs/jroc.md)**: Combo artist. Alternating card types builds **Flow**, which **Mic Drop** finishers spend.
 
