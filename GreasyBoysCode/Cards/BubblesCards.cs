@@ -62,6 +62,35 @@ public class HereKitty() : BubblesKittyCard(1, CardType.Skill, CardRarity.Basic,
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
 }
 
+/// <summary>Bubbles' Strike variant: early on, the racket brings another Kitty running.</summary>
+public class WakeTheKitties() : BubblesKittyCard(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
+{
+    protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+        [new DamageVar(5, ValueProp.Move), new("Below", 3), new("Kitties", 1)];
+    protected override bool ShouldGlowGoldInternal =>
+        CombatState != null && Owner?.Creature != null && BubblesCardHelpers.KittyCount(this) < BubblesCardHelpers.Var(this, "Below");
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await BubblesCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+        if (Kitties.Get(Owner.Creature) < BubblesCardHelpers.Var(this, "Below"))
+            await Kitties.Adopt(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Kitties"), this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Bubbles' Defend variant: Block that grows with the Kitties.</summary>
+public class LitterShield() : BubblesKittyCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
+{
+    protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(3, ValueProp.Move), new("PerKitty", 1)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => CreatureCmd.GainBlock(Owner.Creature,
+            DynamicVars.Block.BaseValue + Kitties.Get(Owner.Creature) * BubblesCardHelpers.Var(this, "PerKitty"),
+            ValueProp.Move, play);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
 // ---------------------------------------------------------------- Common
 
 /// <summary>Adopt Kitties.</summary>
