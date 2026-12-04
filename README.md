@@ -86,7 +86,7 @@ can't be uploaded to GitHub. With the game closed, all changes committed, and th
 
 This sets the version in `GreasyBoys.json`, does a Release build, zips the `GreasyBoys` folder as
 `GreasyBoys-v0.1.0-liquor-run.zip`, tags `v0.1.0`, and publishes the GitHub release
-`GreasyBoys v0.1.0 "Liquor Run"` with install instructions in its notes. Every release needs a
+`GreasyBoys v0.1.0 “Liquor Run”` with install instructions in its notes. Every release needs a
 codename. Add `-DryRun` to build and zip without publishing, or `-Draft` to publish as a draft.
 
 ### Project layout

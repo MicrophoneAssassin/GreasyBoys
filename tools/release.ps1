@@ -56,7 +56,11 @@ if ($tag -notmatch '^v\d+\.\d+\.\d+$') { throw "Version in GreasyBoys.json must 
 if (-not $Codename -and -not $DryRun) { throw "Every release needs a codename: pass -Codename `"Something Fun`"." }
 $Codename = "$Codename".Trim()
 $slug = ($Codename.ToLower() -replace "[^a-z0-9]+", "-").Trim("-")
-$title = if ($Codename) { "GreasyBoys $tag `"$Codename`"" } else { "GreasyBoys $tag" }
+# Curly quotes around the codename: Windows PowerShell 5.1 mangles straight double quotes inside
+# arguments passed to native programs (git, gh), splitting them apart.
+$lq = [char]0x201C; $rq = [char]0x201D
+$quoted = "$lq$Codename$rq"
+$title = if ($Codename) { "GreasyBoys $tag $quoted" } else { "GreasyBoys $tag" }
 Write-Host "Releasing $title" -ForegroundColor Cyan
 
 if (-not $DryRun) {
@@ -100,11 +104,16 @@ if ($DryRun) {
 # ---- commit version, tag, push, release
 if (git status --porcelain GreasyBoys.json) {
     git add GreasyBoys.json
-    git commit -q -m "Release $tag `"$Codename`""
+    git commit -q -m "Release $tag $quoted"
 }
-git tag -a $tag -m $title
+$tagMsg = Join-Path $root "dist	ag-message.txt"
+[IO.File]::WriteAllText($tagMsg, $title, $utf8)
+git tag -a $tag -F $tagMsg
+if ($LASTEXITCODE -ne 0) { throw "git tag failed." }
 git push -q
+if ($LASTEXITCODE -ne 0) { throw "git push failed." }
 git push -q origin $tag
+if ($LASTEXITCODE -ne 0) { throw "Pushing tag $tag failed." }
 
 $baseLib = ($manifest.dependencies | Where-Object { $_.id -eq "BaseLib" }).min_version
 $body = @"
@@ -120,7 +129,9 @@ $Notes
 
 Everyone in a co-op lobby needs the same version.
 "@
-$ghArgs = @("release", "create", $tag, $zip, "--title", $title, "--notes", $body)
+$notesFile = Join-Path $root "distelease-notes.md"
+[IO.File]::WriteAllText($notesFile, $body, $utf8)
+$ghArgs = @("release", "create", $tag, $zip, "--title", $title, "--notes-file", $notesFile, "--verify-tag")
 if ($Draft) { $ghArgs += "--draft" }
 gh @ghArgs
 if ($LASTEXITCODE -ne 0) { throw "gh release create failed." }
