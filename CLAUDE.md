@@ -16,7 +16,9 @@ user supplies character art from Gemini.
 **Releases:** 0.0.1, codename Little Gun (2026-12-04): Ricky playable. 0.0.2, codename Chicken Fingers
 (2026-12-04): Julian playable, readable cost orbs. 0.0.3, codename Porno Tape (2026-12-04): Bubbles
 and J-Roc playable. 0.0.4, codename Caveman Begins (2026-12-04): Cyrus enemy (shipped with the
-Cyrus test switch ON, by the user's choice), Gemini relic/orb art, own Strike/Defend art.
+Cyrus test switch ON, by the user's choice), Gemini relic/orb art, own Strike/Defend art. 0.0.5, codename Shitmobile (2026-12-04): per-character Strike/Defend variants (2 of each basic
+swapped: Hothead Strike/Square Up, Steady Strike/Keep It Level, Wake the Kitties/Litter Shield,
+Freestyle/Rest Beat); Cyrus switch still ON.
 Each new release needs a new version and a codename from the user.
 
 | Character | State |
