@@ -976,6 +976,30 @@ def strike_julian(c):
     c.slash(190, 108)
 
 
+def steady_strike(c):
+    _ground(c)
+    guy(c, 70, 165, YELLOW)
+    drink(c, 44, 124, 0.8)
+    c.line([(84, 129), (128, 108)], BLACK, 3)
+    fist(c, 136, 104, 1.3)
+    c.shield(70, 72, 0.6)
+    c.enemy(192, 112, 1.1, scared=True)
+    c.slash(192, 108)
+    c.text(150, 18, "easy.", BLACK, 20)
+
+
+def keep_it_level(c):
+    _ground(c)
+    guy(c, 80, 165, YELLOW)
+    drink(c, 108, 128, 0.8)
+    # a carpenter's level, bubble dead centre
+    c.poly([(130, 60), (232, 60), (232, 78), (130, 78)], fill=YELLOW, outline=BLACK)
+    c.poly([(170, 63), (192, 63), (192, 75), (170, 75)], fill=GREEN, outline=BLACK, w=1)
+    c.blob(181, 69, 4, 3, fill=WHITE, outline=WHITE, w=1)
+    c.shield(150, 118, 1.1)
+    c.text(20, 18, "chill.", BLACK, 22)
+
+
 def defend_julian(c):
     _ground(c)
     guy(c, 80, 165, YELLOW)
@@ -1033,7 +1057,7 @@ RECIPES = {f.__name__: f for f in (
     sharp_claws, overprotective, catfight, hiss, sic_em, crazy_cat_man, full_house, stampede,
     mic_drop, hype_up, ad_lib, backup_dancer, double_time, diss_track, keep_it_moving, pump_it_up, on_beat,
     hype_man, drop_the_beat, fade_out, the_hook, platinum_record, grand_finale, in_the_zone,
-    strike_ricky, defend_ricky, hothead_strike, square_up, strike_julian, defend_julian, strike_bubbles, defend_bubbles,
+    strike_ricky, defend_ricky, hothead_strike, square_up, strike_julian, defend_julian, steady_strike, keep_it_level, strike_bubbles, defend_bubbles,
     strike_j_roc, defend_j_roc)}
 
 
