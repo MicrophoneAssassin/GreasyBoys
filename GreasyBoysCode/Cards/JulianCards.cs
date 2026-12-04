@@ -84,6 +84,34 @@ public class PourOne() : JulianDrinkCard(1, CardType.Skill, CardRarity.Basic, Ta
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
 }
 
+/// <summary>Julian's Strike variant: hits, and gains a little Block while he holds his Drink.</summary>
+public class SteadyStrike() : JulianDrinkBonusCard(1, CardType.Attack, CardRarity.Basic, TargetType.AnyEnemy)
+{
+    protected override HashSet<CardTag> CanonicalTags => [CardTag.Strike];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new BlockVar(3, ValueProp.Move)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await JulianCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, vfx: "vfx/vfx_attack_slash");
+        if (Drink.Has(Owner.Creature)) await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+    }
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(3);
+        DynamicVars.Block.UpgradeValueBy(1);
+    }
+}
+
+/// <summary>Julian's Defend variant: a Defend he can hold onto until he needs it.</summary>
+public class KeepItLevel() : JulianCard(1, CardType.Skill, CardRarity.Basic, TargetType.Self)
+{
+    protected override HashSet<CardTag> CanonicalTags => [CardTag.Defend];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
 // ---------------------------------------------------------------- Common
 
 /// <summary>Gain Block. Draw a card if holding the Drink.</summary>

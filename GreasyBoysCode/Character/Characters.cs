@@ -46,10 +46,10 @@ public class Julian : GreasyCharacterBase
     public override int StartingHp => 80;
 
     public override IEnumerable<CardModel> StartingDeck => [
-        ModelDb.Card<StrikeJulian>(), ModelDb.Card<StrikeJulian>(), ModelDb.Card<StrikeJulian>(),
-        ModelDb.Card<StrikeJulian>(),
-        ModelDb.Card<DefendJulian>(), ModelDb.Card<DefendJulian>(), ModelDb.Card<DefendJulian>(),
-        ModelDb.Card<DefendJulian>(),
+        ModelDb.Card<StrikeJulian>(), ModelDb.Card<StrikeJulian>(),
+        ModelDb.Card<SteadyStrike>(), ModelDb.Card<SteadyStrike>(),
+        ModelDb.Card<DefendJulian>(), ModelDb.Card<DefendJulian>(),
+        ModelDb.Card<KeepItLevel>(), ModelDb.Card<KeepItLevel>(),
         ModelDb.Card<ChainWhip>(), ModelDb.Card<PourOne>(),
     ];
 

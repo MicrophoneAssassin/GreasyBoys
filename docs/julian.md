@@ -20,12 +20,14 @@ one.
 
 **Plastic Cup** (starter relic): at the start of each combat, pour a Drink.
 
-**Starting deck (10):** 4× Strike, 4× Defend, Chain Whip, Pour One.
+**Starting deck (10):** 2× Strike, 2× Steady Strike, 2× Defend, 2× Keep It Level, Chain Whip, Pour One.
 
 | Card | Cost | Type | Rarity | Effect | Upgrade |
 |---|---|---|---|---|---|
 | Strike | 1 | Attack | Basic | Deal 6 damage. | 9 damage |
 | Defend | 1 | Skill | Basic | Gain 5 Block. | 8 Block |
+| **Steady Strike** | 1 | Attack | Basic | Deal 6 damage. If you hold your Drink, gain 3 Block. Counts as a Strike. | 9 damage / 4 Block |
+| **Keep It Level** | 1 | Skill | Basic | Retain. Gain 5 Block. Counts as a Defend. | 8 Block |
 | **Chain Whip** | 1 | Attack | Basic | Deal 7 damage. If you hold your Drink, deal 3 more. | 9 + 5 |
 | **Pour One** | 1 | Skill | Basic | Pour a Drink. Gain 4 Block. | 7 Block |
 | Steady Hand | 1 | Skill | Common | Gain 6 Block. If you hold your Drink, draw 1 card. | 9 Block |
@@ -55,6 +57,7 @@ teammates, Body Check (an Attack) or the extra Block from Cool Head.
   turn.
 - If a big hit is coming that you can't block, cash the Drink in first with Down It or Last Call.
   With Mean Drunk out, every spill also makes you stronger.
+- Keep It Level is a Skill, so the Drink boosts it too: hold a couple and dump them on a big enemy turn.
 - Keep Top Up or Pour One handy to get the Drink back after a spill; Steady Pour does it for you.
 - Retain Cool Customer and Planned It Out for the turn the boss winds up, then finish with Cool
   Head.
