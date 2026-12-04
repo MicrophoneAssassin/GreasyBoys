@@ -138,5 +138,8 @@ Python with Pillow: system Python is externally managed, so use a venv
   `images/monsters/<key>.png`). `tools/make_monster_placeholder.py` draws an MS Paint stand-in.
   Monster visuals are built in code from the PNG (`CreateCustomVisuals` +
   `CharacterAnimations.Attach(v, facingLeft: true)`); override `AssetPaths` so no scene is preloaded.
+- **Relic and energy orb art:** user's Gemini icons (white background) saved as
+  `art_source/relic_<relic_snake>.png` / `art_source/energy_<key>.png` → `tools/import_icon.py [names]`
+  writes relic big/small/outline and big/text energy orbs. `gen_placeholder_art.py` keeps them.
 - **Game type member names** (not code) can be listed with a tiny System.Reflection.Metadata console
   app against `sts2.dll` (that's how `RoomSet.normalEncounters` was found).
