@@ -13,6 +13,9 @@ user supplies character art from Gemini.
 
 ## Status (as of 2026-12-04)
 
+**Releases:** v0.0.1 “Little Gun” (2026-12-04): Ricky playable, others starter decks only.
+Each new release needs a new version and a codename from the user.
+
 | Character | State |
 |---|---|
 | **Ricky** | Done, awaiting the user's in-game test. Heat → Freak Out, Cheap Lighter relic, 16 cards, MS Paint card art, combat art + select background. |
@@ -105,6 +108,9 @@ position), fix, then build Julian.
 - Cards: `CanonicalVars`, `CanonicalKeywords => [CardKeyword.Exhaust]`, `CanonicalTags`,
   `OnPlay`, `OnUpgrade`, `protected override bool ShouldGlowGoldInternal`. Power cards use
   `TargetType.None`. `DynamicVars.Power<T>()` needs `using BaseLib.Extensions;`.
+- Windows PowerShell 5.1 splits straight double quotes inside arguments to native programs
+  (git, gh): pass text through files or avoid embedded `"`. When editing files via a Python
+  heredoc, `	`/`` in non-raw strings become real tab/CR characters.
 - Godot C#: `CpuParticles2D` (not CPU…). Combat UI can be built from stock nodes + a `Timer`
   (no script registration); find the creature via `visuals.GetParent() is NCreature n → n.Entity`.
 
