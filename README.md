@@ -38,13 +38,19 @@ Each character has their own page with their full kit, card list, card art and t
   from the [BaseLib releases](https://github.com/Alchyr/BaseLib-StS2/releases).
 
 **Install**
-1. Get the mod files `GreasyBoys.dll`, `GreasyBoys.json` and `GreasyBoys.pck`, either by building
-   (below) or from whoever shared the mod with you.
-2. Put them in a `GreasyBoys` folder inside the game's `mods` folder, for example
+1. Go to the [**Releases**](https://github.com/MicrophoneAssassin/GreasyBoys/releases) page and
+   download the newest `GreasyBoys-v….zip`. You don't need to build anything.
+2. Extract it into the game's `mods` folder so you end up with
    `...\steamapps\common\Slay the Spire 2\mods\GreasyBoys\`. Create `mods` if it doesn't exist.
+   To find the game folder, right-click the game in Steam → Manage → Browse local files.
 3. Launch the game and accept the mods prompt.
 
-**Co-op:** everyone in the lobby needs the **same version** of Greasy Boys and BaseLib.
+**Updating:** download the new release and replace the `mods\GreasyBoys` folder with it.
+
+**Co-op:** everyone in the lobby needs the **same release** of Greasy Boys and BaseLib.
+
+**Releases** are numbered and named, for example **v0.1.0 "Liquor Run"**. The version number
+says how big the change is, and the codename is just for fun.
 
 **Saves:** the game keeps a separate save profile for modded play, so your unlocks don't carry
 over automatically. Your normal save is never touched.
@@ -67,6 +73,21 @@ dotnet build
 - **Close the game first.** It locks the mod's `.dll` while running.
 - If the game isn't in your default Steam library, copy `Directory.Build.props.example` to
   `Directory.Build.props` and set `<Sts2Path>`.
+
+### Making a release
+
+Releases are built locally, because the mod compiles against the game's own `sts2.dll`, which
+can't be uploaded to GitHub. With the game closed, all changes committed, and the
+[GitHub CLI](https://cli.github.com/) signed in:
+
+```powershell
+.\tools\release.ps1 -Version 0.1.0 -Codename "Liquor Run" -Notes "Ricky is playable."
+```
+
+This sets the version in `GreasyBoys.json`, does a Release build, zips the `GreasyBoys` folder as
+`GreasyBoys-v0.1.0-liquor-run.zip`, tags `v0.1.0`, and publishes the GitHub release
+`GreasyBoys v0.1.0 "Liquor Run"` with install instructions in its notes. Every release needs a
+codename. Add `-DryRun` to build and zip without publishing, or `-Draft` to publish as a draft.
 
 ### Project layout
 

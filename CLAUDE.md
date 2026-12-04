@@ -51,7 +51,12 @@ position), fix, then build Julian.
   job that waits for `SlayTheSpire2` to exit, then builds.
 - Game: beta branch v0.114.0, .NET 9. BaseLib 3.4.9 comes from the user's Steam Workshop
   subscription (don't install a local copy — duplicates conflict).
-- Don't make zips for the user's friend unless asked.
+- Don't make ad-hoc zips for the user's friend unless asked. Players install from **GitHub
+  Releases** instead: `tools/release.ps1 -Version X.Y.Z -Codename "Name" -Notes "..."` builds
+  Release, zips `GreasyBoys/` as `GreasyBoys-vX.Y.Z-<codename-slug>.zip`, tags `vX.Y.Z`, pushes,
+  and publishes the release titled `GreasyBoys vX.Y.Z "Codename"`. Every release needs a version
+  and a codename (user's request); `-DryRun` builds and zips only, `-Draft` publishes as draft.
+  The repo is private, so only collaborators can download releases.
 
 ## Layout
 - `GreasyBoysCode/Character/` — `GreasyCharacterBase` (art loading, select bg, `DecorateVisuals`
