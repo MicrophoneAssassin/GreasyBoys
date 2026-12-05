@@ -22,6 +22,19 @@ one.
 
 **Bottomless Cup** (Touch of Orobas upgrade): as Plastic Cup, and at the start of your turn, if you have no Drink, pour one.
 
+**Build paths**
+- **Drink** (signature): keep the Drink and every Skill blocks half again. Steady Pour, Bottomless
+  Cup, Top Up and Fresh Pour keep it filled; Iron Liver and the Ice Bucket relic add Block while you
+  hold it. Down It, Last Call and Liquid Courage spend it on purpose.
+- **Co-op support**: Block and buffs for the whole team. Lookout Duty and Head of Security shield
+  everyone every turn; Team Meeting, Training Day and Run the Park hand out Strength and Dexterity.
+  Solo, these still protect and buff you.
+- **Plan ahead**: Retain cards stay in your hand between turns. Fill your hand with them, then cash
+  in: Cash In, Composure and Called It scale with Retain cards in hand, The Long Game blocks for
+  every card you hold, and Mastermind draws a card whenever you play one.
+
+**Energy:** Quick Sip and Down It (Drink payoffs), Round on Me, Bottoms Up, Ten Steps Ahead.
+
 **Relics** (can drop in a run):
 - **Clipboard** (Common): on your first turn of each combat, draw 2 extra cards.
 - **Ice Bucket** (Uncommon): at the end of your turn, if you hold your Drink, gain 4 Block.
@@ -127,3 +140,9 @@ teammates, Body Check (an Attack) or the extra Block from Cool Head.
 - Keep Top Up or Pour One handy to get the Drink back after a spill; Steady Pour does it for you.
 - Retain Cool Customer and Planned It Out for the turn the boss winds up, then finish with Cool
   Head.
+- Retain cards make Julian flexible: hold Hold the Line or Big Payoff for the turn that needs it,
+  and keep Grand Plan for when your hand runs dry.
+- In co-op, Head of Security and Lookout Duty are two of the best cards for your partner; in
+  single player they're still steady Block for you.
+- Mastermind plus a Retain-heavy deck draws a card almost every play.
+- Liquid Courage is a free Strength boost whenever the Drink is about to spill anyway.

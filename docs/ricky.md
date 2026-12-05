@@ -21,6 +21,20 @@ damages you through your Block, gain 2 Heat.
 
 **Zippo** (Touch of Orobas upgrade): as Cheap Lighter, but getting hit gives 3 Heat and every combat starts with 3 Heat.
 
+**Build paths**
+- **Heat** (signature): build Heat fast and spend it. Hot Streak and Hard Living add Heat every turn,
+  Seething turns every point of Heat into damage, and Eruption, Total Meltdown and Ice Pack dump it
+  all for a big payoff. Hot Sauce gives Energy each time you Freak Out.
+- **Self-damage**: cards like Bottle Smash, Reckless Swing and All In cost HP for extra damage.
+  Thick Skull (Strength), Scar Tissue (Block) and Rock Bottom (cards) pay you back every time.
+  Nothing to Lose, Pain Train and Last Stand get stronger the more HP you're missing.
+- **Grudge**: Grudge is like Thorns: whenever an enemy attack hits you (even into Block), you deal
+  that much damage back. It lasts the whole fight. Come At Me, Bring It On, Revenge Plot and Spite
+  stack it; Never Back Down makes it hit twice; Payback, Lash Out and Settle the Score turn it into
+  damage.
+
+**Energy:** Bad Idea (2 Energy for 4 HP) and Rush (1 Energy and cards for 3 HP).
+
 **Relics** (can drop in a run):
 - **Grudge List** (Common): at the start of each combat, gain 2 Grudge.
 - **Hot Sauce** (Uncommon): whenever you Freak Out, gain 1 Energy.
@@ -120,3 +134,11 @@ damages you through your Block, gain 2 Heat.
   Total Meltdown for a huge turn.
 - Hothead Strike glows once you have 5+ Heat: save it for then. Square Up is a cheap way to keep Heat climbing while you block.
 - Cool Down and Blow Up let you cash Heat in early when you need Block or area damage instead.
+- Self-damage stacks well with Heat: the Cheap Lighter gives Heat when *enemies* hit you, and Hard
+  Living gives Heat every turn for 1 HP.
+- Take Thick Skull or Scar Tissue early if you want the self-damage path; without a payoff, losing HP
+  is just losing HP.
+- Grudge rewards being attacked, so pair it with Block: Bring It On and Dig In give both. Against
+  multi-hit enemies, every hit triggers it.
+- Watch your HP on the self-damage path: Red Mist and Last Stand reward low HP, but there's no healing
+  in your cards.

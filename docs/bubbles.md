@@ -24,6 +24,19 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 
 **Cat Shelter** (Touch of Orobas upgrade): as The Shed, but start each combat with 3 Kitties.
 
+**Build paths**
+- **Kitties** (signature): adopt them early and they scratch every turn. Crazy Cat Man and Full
+  House fill the litter; Sharp Claws and Cat Collars make each scratch hit harder; Sic 'Em, Kitty
+  Frenzy, Night Shift and Stampede make them scratch extra times.
+- **Team protection**: Block for everyone. Neighborhood Watch, Cat Pile, Hunker Down and Safe House
+  cover the team; Guard Cat and Look Out Boys share Block once you have Kitties.
+- **Go-Kart (junk)**: Junk cards add Parts to the Go-Kart (up to 8). It rams a random enemy for 2
+  damage per Part at the end of each of your turns. Workshop adds a Part every turn, Full Rebuild
+  fills it, Turbo adds damage per Part, Scrap Genius makes it ram twice, Junkyard King lets the
+  Kitties ride along for extra damage, and Floor It rams right away.
+
+**Energy:** Catnip and Lucky Cat (both 0 cost, Exhaust).
+
 **Relics** (can drop in a run):
 - **Cat Food Bag** (Common): at the start of each combat, adopt 1 Kitty.
 - **Socket Set** (Uncommon): at the start of each combat, add 2 Parts to your Go-Kart.
@@ -126,3 +139,10 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 - Sic 'Em and Stampede give a full litter extra turns of scratching.
 - The Go-Kart pays off like the Kitties: Parts added early hit every turn. A full kart (8 Parts) rams
   for 16, and Scrap Genius makes it ram twice.
+- The Go-Kart and the Kitties both deal damage at the end of your turn, so Bubbles can play
+  defense with his cards while they do the work.
+- Fill the Go-Kart early: a Part added on turn 1 hits every turn for the rest of the fight. Socket
+  Set and Motor Oil give a head start.
+- Junkyard King and Turbo both scale with the kart; with 7 Kitties and Junkyard King each ram does 7
+  extra damage.
+- Catnip and Lucky Cat are free Energy; play them first on turns you need a big Block or Power.
