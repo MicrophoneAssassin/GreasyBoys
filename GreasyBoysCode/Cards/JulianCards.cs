@@ -440,3 +440,78 @@ public class RunThePark() : JulianCard(3, CardType.Power, CardRarity.Rare, Targe
         => await PowerCmd.Apply<RunTheParkPower>(ctx, Owner.Creature, DynamicVars.Power<RunTheParkPower>().BaseValue, Owner.Creature, this);
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
+
+// ---------------------------------------------------------------- Batch 3: plan-ahead path
+
+internal static class JulianHand
+{
+    public static int Count(GreasyCard card) => card.CombatState == null ? 0 : PileType.Hand.GetPile(card.Owner).Cards.Count;
+    public static int RetainCount(GreasyCard card) => card.CombatState == null ? 0
+        : PileType.Hand.GetPile(card.Owner).Cards.Count(c => c != card && c.CanonicalKeywords.Contains(CardKeyword.Retain));
+}
+
+/// <summary>Retain. Gain Block. Draw a card.</summary>
+public class NotesForLater() : JulianCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move), new CardsVar(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>Retain. Deal damage.</summary>
+public class WaitForIt() : JulianCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => JulianCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, vfx: "vfx/vfx_attack_slash");
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Power: at the start of your turn, gain Block for each card in your hand.</summary>
+public class TheLongGame() : JulianCard(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<LongGamePower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<LongGamePower>(ctx, Owner.Creature, DynamicVars.Power<LongGamePower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Retain. A lot of Block. Exhaust.</summary>
+public class ContingencyPlan() : JulianCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(12, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(4);
+}
+
+/// <summary>Deal damage, plus more for each other Retain card in your hand.</summary>
+public class CashIn() : JulianCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new("PerCard", 4)];
+    protected override bool ShouldGlowGoldInternal => JulianHand.RetainCount(this) > 0;
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => JulianCardHelpers.Hit(this, ctx, play,
+            DynamicVars.Damage.BaseValue + JulianHand.RetainCount(this) * JulianCardHelpers.Var(this, "PerCard"));
+    protected override void OnUpgrade() => DynamicVars["PerCard"].UpgradeValueBy(2);
+}
+
+/// <summary>Retain. Gain Energy. Exhaust.</summary>
+public class TenStepsAhead() : JulianCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(2), new CardsVar(0)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner);
+        if (DynamicVars.Cards.BaseValue > 0) await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(2);
+}

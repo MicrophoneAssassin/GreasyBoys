@@ -119,3 +119,40 @@ public sealed class NeighborhoodWatchPower : GreasyPower
         foreach (var c in Team.All(Owner)) await CreatureCmd.GainBlock(c, block, ValueProp.Unpowered, null);
     }
 }
+
+/// <summary>Junkyard King: whenever you play a Shiv, a random enemy takes damage for each Kitty.</summary>
+public sealed class JunkyardKingPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        if (cardPlay.Card.Owner?.Creature != Owner || cardPlay.Card is not MegaCrit.Sts2.Core.Models.Cards.Shiv) return;
+        var damage = Kitties.Get(Owner) * Amount;
+        var combat = Owner.CombatState;
+        var target = combat?.RunState.Rng.CombatTargets.NextItem(combat.HittableEnemies);
+        if (damage <= 0 || target == null) return;
+        Flash();
+        await CreatureCmd.Damage(context, target, damage, ValueProp.Unpowered, Owner, null, null);
+    }
+}
+
+/// <summary>Workshop: at the start of your turn, add Shivs to your hand.</summary>
+public sealed class WorkshopPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player.Creature != Owner || Owner.CombatState is not { } combat) return;
+        Flash();
+        for (var i = 0; i < Amount; i++)
+        {
+            var shiv = combat.CreateCard<MegaCrit.Sts2.Core.Models.Cards.Shiv>(player);
+            var added = await CardPileCmd.AddGeneratedCardToCombat(shiv, PileType.Hand, player);
+            CardCmd.PreviewCardPileAdd(added);
+        }
+    }
+}
