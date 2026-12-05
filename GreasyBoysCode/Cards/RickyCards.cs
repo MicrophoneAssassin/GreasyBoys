@@ -895,3 +895,79 @@ public class Rush() : RickyCard(0, CardType.Skill, CardRarity.Rare, TargetType.S
     }
     protected override void OnUpgrade() => DynamicVars["HpLoss"].UpgradeValueBy(-2);
 }
+
+// ---------------------------------------------------------------- Batch 9: Rares (2 of 2)
+
+/// <summary>Power: whenever an enemy deals you unblocked damage, gain Grudge.</summary>
+public class Spite() : RickyCard(1, CardType.Power, CardRarity.Rare, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<SpitePower>(1)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<GrudgePower>()];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<SpitePower>(ctx, Owner.Creature, DynamicVars.Power<SpitePower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Lose all Heat. Hit ALL enemies for each Heat lost.</summary>
+public class Eruption() : RickyAttack(2, CardRarity.Rare, TargetType.AllEnemies)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("PerHeat", 4)];
+    protected override bool ShouldGlowGoldInternal => Owner?.Creature != null && Heat.Get(Owner.Creature) >= 3;
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var heat = await Heat.Dump(ctx, Owner.Creature, this);
+        if (heat <= 0) return;
+        await DamageCmd.Attack(heat * RickyCardHelpers.Var(this, "PerHeat")).FromCard(this, play).TargetingAllOpponents(CombatState!)
+            .WithHitFx("vfx/vfx_attack_blunt").Execute(ctx);
+    }
+    protected override void OnUpgrade() => DynamicVars["PerHeat"].UpgradeValueBy(1);
+}
+
+/// <summary>Gain Strength. Lose HP. Exhaust.</summary>
+public class Adrenaline() : RickyCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(3), new("HpLoss", 6)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await RickyHp.LoseHp(this, ctx, RickyCardHelpers.Var(this, "HpLoss"));
+        await PowerCmd.Apply<StrengthPower>(ctx, Owner.Creature, DynamicVars.Power<StrengthPower>().BaseValue, Owner.Creature, this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Power<StrengthPower>().UpgradeValueBy(1);
+}
+
+/// <summary>Deal damage 5 times.</summary>
+public class Beatdown() : RickyAttack(2, CardRarity.Rare, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => RickyCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, 5);
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(1);
+}
+
+/// <summary>Gain Block. Gain Grudge. Exhaust.</summary>
+public class DigIn() : RickyCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(12, ValueProp.Move), new PowerVar<GrudgePower>(3)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<GrudgePower>()];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await PowerCmd.Apply<GrudgePower>(ctx, Owner.Creature, DynamicVars.Power<GrudgePower>().BaseValue, Owner.Creature, this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(4);
+}
+
+/// <summary>Lose all Heat. Gain Block for each Heat lost.</summary>
+public class IcePack() : RickyCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("PerHeat", 4)];
+    protected override bool ShouldGlowGoldInternal => Owner?.Creature != null && Heat.Get(Owner.Creature) >= 3;
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var heat = await Heat.Dump(ctx, Owner.Creature, this);
+        if (heat > 0) await CreatureCmd.GainBlock(Owner.Creature, heat * RickyCardHelpers.Var(this, "PerHeat"), ValueProp.Move, play);
+    }
+    protected override void OnUpgrade() => DynamicVars["PerHeat"].UpgradeValueBy(1);
+}

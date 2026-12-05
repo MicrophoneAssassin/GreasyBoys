@@ -222,3 +222,18 @@ public sealed class RockBottomPower : GreasyPower
         await CardPileCmd.Draw(choiceContext, Amount, cardSource.Owner);
     }
 }
+
+/// <summary>Spite: whenever an enemy deals you unblocked damage, gain Grudge.</summary>
+public sealed class SpitePower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result,
+        ValueProp props, Creature? dealer, CardModel? cardSource)
+    {
+        if (target != Owner || dealer == null || dealer.IsPlayer || result.UnblockedDamage <= 0 || Owner.IsDead) return;
+        Flash();
+        await PowerCmd.Apply<GrudgePower>(choiceContext, Owner, Amount, Owner, null);
+    }
+}

@@ -212,7 +212,7 @@ public static class GoKart
         var combat = creature.CombatState;
         var parts = Get(creature);
         if (combat == null || parts <= 0) return;
-        var damage = parts * DamagePerPart
+        var damage = parts * (DamagePerPart + (int)creature.GetPowerAmount<TurboPower>())
             + Kitties.Get(creature) * (int)creature.GetPowerAmount<JunkyardKingPower>();
         for (var i = 0; i < times; i++)
         {
@@ -225,5 +225,27 @@ public static class GoKart
                 await CreatureCmd.GainBlock(creature, recycling.Amount, ValueProp.Unpowered, null);
             }
         }
+    }
+}
+
+/// <summary>Turbo: your Go-Kart deals more damage per Part.</summary>
+public sealed class TurboPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+}
+
+/// <summary>Cat Cuddles: at the start of your turn, gain Block for each Kitty.</summary>
+public sealed class CatCuddlesPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        var block = Kitties.Get(Owner) * (int)Amount;
+        if (player.Creature != Owner || block <= 0) return;
+        Flash();
+        await CreatureCmd.GainBlock(Owner, block, ValueProp.Unpowered, null);
     }
 }

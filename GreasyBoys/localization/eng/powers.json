@@ -127,5 +127,20 @@
   "GREASYBOYS-FIREWORKS_POWER.smartDescription": "Whenever you [gold]Mic Drop[/gold], deal [blue]{Amount}[/blue] damage to ALL enemies for each [gold]Flow[/gold] spent.",
   "GREASYBOYS-GO_KART_POWER.title": "Go-Kart",
   "GREASYBOYS-GO_KART_POWER.description": "Bubbles' junk-built Go-Kart. At the end of your turn it rams a random enemy for 2 damage per [gold]Part[/gold] (max 8 Parts).",
-  "GREASYBOYS-GO_KART_POWER.smartDescription": "At the end of your turn, your Go-Kart rams a random enemy for 2 damage per [gold]Part[/gold]. [blue]{Amount}[/blue]/8 Parts."
+  "GREASYBOYS-GO_KART_POWER.smartDescription": "At the end of your turn, your Go-Kart rams a random enemy for 2 damage per [gold]Part[/gold]. [blue]{Amount}[/blue]/8 Parts.",
+  "GREASYBOYS-SPITE_POWER.title": "Spite",
+  "GREASYBOYS-SPITE_POWER.description": "Whenever an enemy deals you unblocked damage, gain [gold]Grudge[/gold].",
+  "GREASYBOYS-SPITE_POWER.smartDescription": "Whenever an enemy deals you unblocked damage, gain [blue]{Amount}[/blue] [gold]Grudge[/gold].",
+  "GREASYBOYS-IRON_LIVER_POWER.title": "Iron Liver",
+  "GREASYBOYS-IRON_LIVER_POWER.description": "At the end of your turn, if you hold your [gold]Drink[/gold], gain [gold]Block[/gold].",
+  "GREASYBOYS-IRON_LIVER_POWER.smartDescription": "At the end of your turn, if you hold your [gold]Drink[/gold], gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+  "GREASYBOYS-TURBO_POWER.title": "Turbo",
+  "GREASYBOYS-TURBO_POWER.description": "Your [gold]Go-Kart[/gold] deals more damage per [gold]Part[/gold].",
+  "GREASYBOYS-TURBO_POWER.smartDescription": "Your [gold]Go-Kart[/gold] deals [blue]{Amount}[/blue] more damage per [gold]Part[/gold].",
+  "GREASYBOYS-CAT_CUDDLES_POWER.title": "Cat Cuddles",
+  "GREASYBOYS-CAT_CUDDLES_POWER.description": "At the start of your turn, gain [gold]Block[/gold] for each [gold]Kitty[/gold].",
+  "GREASYBOYS-CAT_CUDDLES_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Block[/gold] for each [gold]Kitty[/gold].",
+  "GREASYBOYS-BACK_TO_BACK_POWER.title": "Back to Back",
+  "GREASYBOYS-BACK_TO_BACK_POWER.description": "At the start of your turn, if you have 3 or more [gold]Flow[/gold], draw cards.",
+  "GREASYBOYS-BACK_TO_BACK_POWER.smartDescription": "At the start of your turn, if you have 3 or more [gold]Flow[/gold], draw [blue]{Amount}[/blue] card(s)."
 }

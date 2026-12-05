@@ -938,3 +938,76 @@ public class ChainReaction() : JulianCard(2, CardType.Attack, CardRarity.Rare, T
     }
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2);
 }
+
+// ---------------------------------------------------------------- Batch 9: Rares (2 of 2)
+
+/// <summary>Power: at the end of your turn, if you hold your Drink, gain Block.</summary>
+public class IronLiver() : JulianDrinkCard(1, CardType.Power, CardRarity.Rare, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<IronLiverPower>(6)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<IronLiverPower>(ctx, Owner.Creature, DynamicVars.Power<IronLiverPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => DynamicVars.Power<IronLiverPower>().UpgradeValueBy(3);
+}
+
+/// <summary>Retain. Deal damage. Apply Weak.</summary>
+public class FinalWarning() : JulianCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(12, ValueProp.Move), new PowerVar<WeakPower>(3)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await JulianCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+        if (play.Target is { IsAlive: true } t)
+            await PowerCmd.Apply<WeakPower>(ctx, t, DynamicVars.Power<WeakPower>().BaseValue, Owner.Creature, this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4);
+}
+
+/// <summary>Retain. Draw cards. Exhaust.</summary>
+public class GrandPlan() : JulianCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(4)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Deal damage, plus more for each other Retain card in your hand.</summary>
+public class CalledIt() : JulianCard(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new("PerCard", 6)];
+    protected override bool ShouldGlowGoldInternal => JulianHand.RetainCount(this) > 0;
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => JulianCardHelpers.Hit(this, ctx, play,
+            DynamicVars.Damage.BaseValue + JulianHand.RetainCount(this) * JulianCardHelpers.Var(this, "PerCard"));
+    protected override void OnUpgrade() => DynamicVars["PerCard"].UpgradeValueBy(2);
+}
+
+/// <summary>Retain. You and every other player gain Block. Exhaust.</summary>
+public class CircleTheWagons() : JulianCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(10, ValueProp.Move)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        foreach (var c in Team.All(Owner.Creature))
+            await CreatureCmd.GainBlock(c, DynamicVars.Block.BaseValue, ValueProp.Move, play);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(4);
+}
+
+/// <summary>Down your Drink for Strength; if you have none, pour one.</summary>
+public class LiquidCourage() : JulianDrinkCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        if (await Drink.Spill(ctx, Owner.Creature, this))
+            await PowerCmd.Apply<StrengthPower>(ctx, Owner.Creature, DynamicVars.Power<StrengthPower>().BaseValue, Owner.Creature, this);
+        else
+            await Drink.Pour(ctx, Owner.Creature, this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Power<StrengthPower>().UpgradeValueBy(1);
+}

@@ -97,6 +97,12 @@ one.
 | Bottoms Up | 0 | Skill | Rare | Gain 1 Energy. Pour a Drink if you don't have one. Exhaust. | 2 Energy |
 | Calling the Shots | 1 | Skill | Rare | Apply 2 Weak and 2 Vulnerable to ALL enemies. Exhaust. | 3 each |
 | Chain Reaction | 2 | Attack | Rare | Deal 5 damage to ALL enemies 3 times. | 7 damage |
+| Iron Liver | 1 | Power | Rare | At the end of your turn, if you hold your Drink, gain 6 Block. | 9 Block |
+| Final Warning | 2 | Attack | Rare | Retain. Deal 12 damage. Apply 3 Weak. | 16 damage |
+| Grand Plan | 1 | Skill | Rare | Retain. Draw 4 cards. Exhaust. | Costs 0 |
+| Called It | 1 | Attack | Rare | Deal 6 damage, plus 6 for each other Retain card in your hand. | 8 per card |
+| Circle the Wagons | 2 | Skill | Rare | Retain. You and every other player gain 10 Block. Exhaust. | 14 Block |
+| Liquid Courage | 1 | Skill | Rare | If you hold your Drink, down it and gain 2 Strength. Otherwise, pour one. | 3 Strength |
 
 The Drink's 50% bonus applies to the Block Julian's own Skills give him, not to Block he gives
 teammates, Body Check (an Attack) or the extra Block from Cool Head.
