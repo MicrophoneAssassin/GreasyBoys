@@ -51,9 +51,11 @@ Seen working in-game with the user's art. Text in `localization/eng/monsters.jso
 **Testing switch:** `TestingFlags.ForceCyrusFirst` in `Monsters/TestingPatches.cs` makes Cyrus the
 first Act 1 hallway fight. The user wants it ON for now (0.0.4 shipped with it on); ask before each release whether to turn it off.
 
-**Known bug (reported 2026-12-04, saved for later):** J-Roc shows up as the Ironclad at the shop and
-rest sites (the merchant/rest-site character visuals fall back to stock). Check whether the other three
-do the same.
+**Shop and rest-site visuals** (2026-12-04, unreleased): all four used to show as the Ironclad there.
+Now `CustomRestSiteAnimPath`/`CustomMerchantAnimPath` in `GreasyCharacterBase` point at
+`scenes/rest_site_<key>.tres` / `shop_<key>.tres` (written by `tools/make_rest_shop_scenes.py` from the
+combat PNG; BaseLib's node factories convert them). Not yet checked in-game: size and position are
+guesses (`REST_SCALE`/`SHOP_SCALE` in that script; rerun it and rebuild to tune).
 
 **Next:** all four characters are built and released in 0.0.3. Get the user's in-game feedback and balance.
 

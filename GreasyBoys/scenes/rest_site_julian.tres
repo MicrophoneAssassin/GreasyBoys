@@ -1,0 +1,42 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://GreasyBoys/images/characters/julian.png" id="1_art"]
+
+[node name="RestSite_julian" type="Node2D"]
+scale = Vector2(0.75, 0.75)
+
+[node name="ControlRoot" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Visuals" type="Sprite2D" parent="ControlRoot"]
+position = Vector2(0, -46.0)
+texture = ExtResource("1_art")
+
+[node name="Hitbox" type="Control" parent="ControlRoot"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -221.6
+offset_top = -289.8
+offset_right = 221.6
+offset_bottom = 193.2
+mouse_filter = 1
+
+[node name="ThoughtBubbleRight" type="Control" parent="ControlRoot"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 126.6
+offset_top = -253.0
+offset_right = 126.6
+offset_bottom = -253.0
+
+[node name="ThoughtBubbleLeft" type="Control" parent="ControlRoot"]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = -126.6
+offset_top = -253.0
+offset_right = -126.6
+offset_bottom = -253.0

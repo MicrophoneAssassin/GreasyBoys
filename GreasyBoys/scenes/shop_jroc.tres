@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://GreasyBoys/images/characters/jroc.png" id="1_art"]
+
+[node name="Shop_jroc" type="Node2D"]
+scale = Vector2(0.75, 0.75)
+
+[node name="Visuals" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, -230.0)
+texture = ExtResource("1_art")

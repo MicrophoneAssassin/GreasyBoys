@@ -61,6 +61,13 @@ public abstract class GreasyCharacterBase : PlaceholderCharacterModel
         }
     }
 
+    /// <summary>Rest site: scenes/rest_site_&lt;ArtKey&gt;.tres (made by tools/make_rest_shop_scenes.py).
+    /// BaseLib converts it to an NRestSiteCharacter. Without this the game shows the Ironclad.</summary>
+    public override string? CustomRestSiteAnimPath => $"res://{MainFile.ModId}/scenes/rest_site_{ArtKey}.tres";
+
+    /// <summary>Shop: scenes/shop_&lt;ArtKey&gt;.tres, converted by BaseLib to an NMerchantCharacter.</summary>
+    public override string? CustomMerchantAnimPath => $"res://{MainFile.ModId}/scenes/shop_{ArtKey}.tres";
+
     private static readonly Dictionary<string, bool> SceneCheckCache = new();
 
     /// <summary>
