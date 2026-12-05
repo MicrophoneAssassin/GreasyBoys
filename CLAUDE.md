@@ -19,8 +19,10 @@ and J-Roc playable. 0.0.4, codename Caveman Begins (2026-12-04): Cyrus enemy (sh
 Cyrus test switch ON, by the user's choice), Gemini relic/orb art, own Strike/Defend art. 0.0.5, codename Shitmobile (2026-12-04): per-character Strike/Defend variants (2 of each basic
 swapped: Hothead Strike/Square Up, Steady Strike/Keep It Level, Wake the Kitties/Litter Shield,
 Freestyle/Rest Beat); Cyrus switch still ON.
+0.0.6, codename Ted Johnson (2026-12-04): 2 new commons per character (cheese event fix), shop/rest-site
+visuals, starter relic upgrades, J-Roc Flow meter + Replay fix; Cyrus switch still ON.
 Each new release needs a new version and a codename from the user.
-**Unreleased on `main` since 0.0.5:** Replay counts once for the Flow chain (`IsFirstInSeries`);
+**Shipped in 0.0.6 (details):** Replay counts once for the Flow chain (`IsFirstInSeries`);
 J-Roc Flow meter (`FlowMeter.cs`); Touch of Orobas upgrades for all four starters via
 `GetUpgradeReplacement()` on shared abstract bases (CheapLighter→Zippo, PlasticCup→BottomlessCup,
 TheShed→CatShelter, Boombox→SoundSystem; without an override the game offers Circlet), with Gemini
