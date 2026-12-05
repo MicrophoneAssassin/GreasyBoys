@@ -35,6 +35,8 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 | Patch Job | 1 | Skill | Common | Gain 8 Block. | 11 Block |
 | Spanner Tap | 0 | Attack | Common | Deal 4 damage. | 7 damage |
 | Kitty Treats | 0 | Skill | Common | Adopt 1 Kitty. Draw 1 card. | Adopt 2 |
+| Hubcap Toss | 1 | Attack | Common | Deal 6 damage to ALL enemies. | 9 damage |
+| Feeding Time | 1 | Skill | Common | Adopt 1 Kitty. Draw 2 cards. | Adopt 2 |
 | Sharp Claws | 1 | Power | Uncommon | Your Kitties deal 1 extra damage. | 2 extra |
 | Overprotective | 2 | Power | Uncommon | Whenever you or another player takes unblocked damage from an enemy, your Kitties scratch. | Costs 1 |
 | Catfight | 1 | Attack | Uncommon | Deal 2 damage to ALL enemies for each Kitty. | 3 per Kitty |

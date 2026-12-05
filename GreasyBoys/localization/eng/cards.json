@@ -158,5 +158,21 @@
   "GREASYBOYS-GRAND_FINALE.title": "Grand Finale",
   "GREASYBOYS-GRAND_FINALE.description": "[gold]Mic Drop.[/gold] Deal {Damage:diff()} damage, plus {PerFlow:diff()} for each [gold]Flow[/gold]. Lose all [gold]Flow[/gold].",
   "GREASYBOYS-IN_THE_ZONE.title": "In the Zone",
-  "GREASYBOYS-IN_THE_ZONE.description": "Playing the same card type twice in a row no longer resets your [gold]Flow[/gold]."
+  "GREASYBOYS-IN_THE_ZONE.description": "Playing the same card type twice in a row no longer resets your [gold]Flow[/gold].",
+  "GREASYBOYS-KICK_THE_DOOR_IN.title": "Kick the Door In",
+  "GREASYBOYS-KICK_THE_DOOR_IN.description": "Deal {Damage:diff()} damage to ALL enemies.\nGain {HeatGain:diff()} [gold]Heat[/gold].",
+  "GREASYBOYS-SMOKE_BREAK.title": "Smoke Break",
+  "GREASYBOYS-SMOKE_BREAK.description": "Gain {Block:diff()} [gold]Block[/gold].\nDraw {Cards:diff()} {Cards:plural:card|cards}.",
+  "GREASYBOYS-BACKHAND.title": "Backhand",
+  "GREASYBOYS-BACKHAND.description": "Deal {Damage:diff()} damage.\nIf you hold your [gold]Drink[/gold], draw {Cards:diff()} {Cards:plural:card|cards}.",
+  "GREASYBOYS-BUSINESS_PLAN.title": "Business Plan",
+  "GREASYBOYS-BUSINESS_PLAN.description": "Gain {Block:diff()} [gold]Block[/gold].\nDraw {Cards:diff()} {Cards:plural:card|cards}.",
+  "GREASYBOYS-HUBCAP_TOSS.title": "Hubcap Toss",
+  "GREASYBOYS-HUBCAP_TOSS.description": "Deal {Damage:diff()} damage to ALL enemies.",
+  "GREASYBOYS-FEEDING_TIME.title": "Feeding Time",
+  "GREASYBOYS-FEEDING_TIME.description": "Adopt {Kitties:diff()} [gold]{Kitties:plural:Kitty|Kitties}[/gold].\nDraw {Cards:diff()} {Cards:plural:card|cards}.",
+  "GREASYBOYS-ON_THE_ONE.title": "On the One",
+  "GREASYBOYS-ON_THE_ONE.description": "Deal {Damage:diff()} damage.\nIf the last card you played was a Skill, gain {FlowGain:diff()} more [gold]Flow[/gold].",
+  "GREASYBOYS-SOUND_CHECK.title": "Sound Check",
+  "GREASYBOYS-SOUND_CHECK.description": "Gain {Block:diff()} [gold]Block[/gold].\nDraw {Cards:diff()} {Cards:plural:card|cards}.\nDoesn't count for [gold]Flow[/gold]."
 }

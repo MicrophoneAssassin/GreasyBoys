@@ -24,14 +24,16 @@ Each new release needs a new version and a codename from the user.
 J-Roc Flow meter (`FlowMeter.cs`); Touch of Orobas upgrades for all four starters via
 `GetUpgradeReplacement()` on shared abstract bases (CheapLighter→Zippo, PlasticCup→BottomlessCup,
 TheShed→CatShelter, Boombox→SoundSystem; without an override the game offers Circlet), with Gemini
-icons. Not yet checked in-game: Flow meter position, upgraded relics, the Strike/Defend variants.
+icons. 2 new commons per character (8 commons each, so the Room Full of Cheese event, which offers
+8 random commons, works): Kick the Door In/Smoke Break, Backhand/Business Plan, Hubcap Toss/Feeding Time,
+On the One/Sound Check. Not yet checked in-game: the new commons, Flow meter position, upgraded relics, the Strike/Defend variants.
 
 | Character | State |
 |---|---|
-| **Ricky** | Done, awaiting the user's in-game test. Heat → Freak Out, Cheap Lighter relic, 16 cards, MS Paint card art, combat art + select background. |
-| **Julian** | Done (2026-12-04), awaiting the user's in-game test. Drink power (`Powers/JulianPowers.cs`), Plastic Cup relic, 16 cards (`Cards/JulianCards.cs`), MS Paint card art, combat art + select background. |
-| **Bubbles** | Done (2026-12-04), awaiting the user's in-game test. Kitties power (`Powers/BubblesPowers.cs`), The Shed relic, 16 cards (`Cards/BubblesCards.cs`), MS Paint card art, combat art + select background. |
-| **J-Roc** | Done (2026-12-04), awaiting the user's in-game test (class `JRoc`, id `GREASYBOYS-J_ROC`). Flow power + chain tracking (`Powers/JRocPowers.cs`, chain state in a `ConditionalWeakTable` reset by the Boombox relic each combat), 16 cards (`Cards/JRocCards.cs`; `JRocCard` in StarterCards glows when a card continues the chain), MS Paint card art, combat art + select background. |
+| **Ricky** | Done, awaiting the user's in-game test. Heat → Freak Out, Cheap Lighter relic, 20 cards, MS Paint card art, combat art + select background. |
+| **Julian** | Done (2026-12-04), awaiting the user's in-game test. Drink power (`Powers/JulianPowers.cs`), Plastic Cup relic, 20 cards (`Cards/JulianCards.cs`), MS Paint card art, combat art + select background. |
+| **Bubbles** | Done (2026-12-04), awaiting the user's in-game test. Kitties power (`Powers/BubblesPowers.cs`), The Shed relic, 20 cards (`Cards/BubblesCards.cs`), MS Paint card art, combat art + select background. |
+| **J-Roc** | Done (2026-12-04), awaiting the user's in-game test (class `JRoc`, id `GREASYBOYS-J_ROC`). Flow power + chain tracking (`Powers/JRocPowers.cs`, chain state in a `ConditionalWeakTable` reset by the Boombox relic each combat), 20 cards (`Cards/JRocCards.cs`; `JRocCard` in StarterCards glows when a card continues the chain), MS Paint card art, combat art + select background. |
 
 **Keep the docs current (user's standing request):** each character has a page,
 `docs/<key>.md` (`ricky`, `julian`, `bubbles`, `jroc`), linked from the README roster. Whenever a

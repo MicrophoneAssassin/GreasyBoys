@@ -163,6 +163,31 @@ public class TrashTalk() : RickyCard(1, CardType.Skill, CardRarity.Common, Targe
     protected override void OnUpgrade() => DynamicVars.Power<VulnerablePower>().UpgradeValueBy(1);
 }
 
+/// <summary>Kick the door in: hit ALL enemies. Gain Heat.</summary>
+public class KickTheDoorIn() : RickyAttack(1, CardRarity.Common, TargetType.AllEnemies)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new("HeatGain", 1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, play).TargetingAllOpponents(CombatState!)
+            .WithHitFx("vfx/vfx_attack_blunt").Execute(ctx);
+        await Heat.Gain(ctx, Owner.Creature, RickyCardHelpers.Var(this, "HeatGain"), this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Gain Block. Draw a card.</summary>
+public class SmokeBreak() : RickyCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7, ValueProp.Move), new CardsVar(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
 // ---------------------------------------------------------------- Uncommon
 
 /// <summary>Deal damage to ALL enemies based on Heat.</summary>

@@ -38,6 +38,8 @@ one.
 | Chain Sweep | 2 | Attack | Common | Deal 11 damage to ALL enemies. | 15 damage |
 | Body Check | 1 | Attack | Common | Deal 6 damage. Gain 5 Block. | 8 / 7 |
 | Got Your Back | 1 | Skill | Common | Gain 6 Block. Every other player gains 5 Block. | 8 / 8 |
+| Backhand | 1 | Attack | Common | Deal 8 damage. If you hold your Drink, draw 1 card. | 11 damage |
+| Business Plan | 1 | Skill | Common | Gain 3 Block. Draw 2 cards. | Draw 3 |
 | Mean Drunk | 1 | Power | Uncommon | Whenever your Drink spills, gain 2 Strength. | 3 Strength |
 | Down It | 0 | Skill | Uncommon | If you hold your Drink, spill it: gain 2 Energy and draw 2 cards. Exhaust. | Draw 3 |
 | Chain Lash | 1 | Attack | Uncommon | Deal 7 damage. Apply 2 Weak. | 10 damage, 3 Weak |
