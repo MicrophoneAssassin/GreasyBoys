@@ -121,3 +121,18 @@ public sealed class HotStreakPower : GreasyPower
         await Heat.Gain(choiceContext, Owner, (int)Amount, null);
     }
 }
+
+/// <summary>Thick Skull: whenever you lose HP from one of your own cards, gain Strength.</summary>
+public sealed class ThickSkullPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result,
+        ValueProp props, Creature? dealer, CardModel? cardSource)
+    {
+        if (target != Owner || dealer != Owner || cardSource == null || result.UnblockedDamage <= 0 || Owner.IsDead) return;
+        Flash();
+        await PowerCmd.Apply<StrengthPower>(choiceContext, Owner, Amount, Owner, null);
+    }
+}

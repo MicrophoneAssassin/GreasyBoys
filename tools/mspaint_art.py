@@ -1260,6 +1260,208 @@ def shout_out(c):
     c.text(10, 15, "SHOUT OUT", PURPLE, 22, outline=BLACK)
 
 
+# ---------------------------------------------------------------- batch 2: path 2 cores
+
+def _g(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+
+
+def reckless_swing(c):
+    _g(c); ricky(c, 70, 165)
+    c.slash(160, 100, 1.3)
+    c.enemy(195, 125, 1.0, scared=True)
+    c.drops(60, 95, 4, 12, RED)
+    c.text(10, 15, "WHATEVER", RED, 22, outline=BLACK)
+
+
+def walk_it_off(c):
+    _g(c); ricky(c, 90, 165, angry=False)
+    c.shield(170, 100, 1.0)
+    c.arrow(40, 150, 70, 150, BLACK)
+    c.text(10, 15, "I'm fine", BLACK, 18)
+
+
+def bar_brawl(c):
+    _g(c)
+    c.poly([(0, 120), (250, 120), (250, 130), (0, 130)], fill=BROWN, outline=MAROON)
+    ricky(c, 60, 165)
+    c.enemy(150, 140, 0.7, scared=True); c.enemy(200, 145, 0.7, scared=True); c.enemy(225, 95, 0.6, scared=True)
+    c.star(120, 110, 10); c.star(180, 100, 10)
+    c.text(10, 15, "BRAWL", RED, 26, outline=BLACK)
+
+
+def thick_skull(c):
+    c.bucket(5, 5, TAN)
+    c.blob(125, 95, 55, 50, fill=PINK, outline=BLACK, w=3)
+    c.line([(90, 85), (110, 85)], BLACK, 3); c.line([(140, 85), (160, 85)], BLACK, 3)
+    c.line([(105, 125), (145, 125)], BLACK, 3)
+    for x in (60, 190):
+        c.star(x, 60, 10)
+    c.text(10, 160, "THICK", MAROON, 22, outline=BLACK)
+
+
+def last_legs(c):
+    _g(c); ricky(c, 110, 165, angry=False)
+    c.shield(60, 90, 1.1); c.shield(170, 90, 1.1)
+    c.drops(110, 100, 4, 15, RED)
+    c.text(10, 15, "not yet", BLACK, 18)
+
+
+def nothing_to_lose(c):
+    c.bucket(5, 5, MAROON)
+    _g(c); ricky(c, 70, 165)
+    flame(c, 40, 160, 0.8); flame(c, 110, 160, 0.8)
+    c.slash(175, 95, 1.6, YELLOW)
+    c.enemy(200, 125, 1.0, scared=True)
+    c.text(10, 15, "NOTHING", YELLOW, 24, outline=BLACK)
+
+
+def cover_fire(c):
+    _g(c); julian(c, 60, 165)
+    guy(c, 120, 165, BLUE)
+    c.shield(120, 60, 0.7)
+    c.arrow(80, 115, 175, 105, RED)
+    c.enemy(205, 120, 0.9, scared=True)
+
+
+def smooth_talk(c):
+    _g(c); julian(c, 70, 165)
+    c.cloud(140, 70, 0.8, WHITE)
+    c.text(118, 62, "relax", NAVY, 16)
+    c.enemy(200, 135, 0.8)
+    c.drops(200, 100, 4, 15, SKY)
+
+
+def team_meeting(c):
+    c.bucket(5, 5, TAN)
+    c.poly([(40, 110), (210, 110), (200, 135), (50, 135)], fill=BROWN, outline=MAROON)
+    for x, col in ((60, BLACK), (110, RED), (160, TEAL), (200, BLUE)):
+        guy(c, x, 108, col, 0.7)
+    c.text(10, 15, "MEETING", NAVY, 24)
+
+
+def lookout_duty(c):
+    _g(c)
+    c.poly([(150, 60), (200, 60), (200, 165), (150, 165)], fill=BROWN, outline=MAROON)
+    julian(c, 175, 60, 0.7)
+    guy(c, 60, 165, RED, 0.8)
+    c.shield(60, 80, 0.6)
+    c.text(10, 15, "on watch", BLACK, 18)
+
+
+def designated_driver(c):
+    _g(c)
+    c.poly([(40, 120), (200, 120), (210, 150), (30, 150)], fill=RED, outline=MAROON)
+    c.poly([(70, 95), (170, 95), (190, 120), (55, 120)], fill=SKY, outline=MAROON)
+    c.blob(70, 155, 10, fill=BLACK); c.blob(170, 155, 10, fill=BLACK)
+    c.shield(215, 70, 0.6)
+    c.text(10, 15, "I'll drive", BLACK, 18)
+
+
+def run_the_park(c):
+    c.bucket(5, 5, SKY)
+    _g(c)
+    for x in (40, 200):
+        c.poly([(x - 25, 165), (x + 25, 165), (x + 25, 120), (x - 25, 120)], fill=SILVER, outline=GRAY)
+    julian(c, 120, 165)
+    c.star(120, 40, 14)
+    c.text(10, 10, "MY PARK", NAVY, 20)
+
+
+def shed_walls(c):
+    _g(c)
+    c.poly([(50, 165), (200, 165), (200, 90), (50, 90)], fill=BROWN, outline=MAROON)
+    c.poly([(40, 90), (125, 40), (210, 90)], fill=MAROON, outline=BLACK)
+    c.poly([(105, 165), (145, 165), (145, 115), (105, 115)], fill=TAN, outline=MAROON)
+    kitty(c, 75, 160, 0.5, ORANGE)
+
+
+def guard_cat(c):
+    _g(c); kitty(c, 120, 155, 1.6, ORANGE, mad=True)
+    c.shield(60, 80, 0.8); c.shield(190, 80, 0.8)
+    c.text(10, 15, "on guard", BLACK, 18)
+
+
+def duct_tape(c):
+    c.bucket(5, 5, TAN)
+    c.blob(125, 95, 45, fill=SILVER, outline=GRAY, w=3)
+    c.blob(125, 95, 22, fill=TAN, outline=GRAY, w=2)
+    c.poly([(150, 120), (230, 150), (225, 165), (145, 135)], fill=SILVER, outline=GRAY)
+    c.text(10, 160, "fixes all", BLACK, 16)
+
+
+def neighborhood_watch(c):
+    c.bucket(5, 5, NAVY)
+    c.moon(210, 30)
+    _g(c)
+    bubbles(c, 70, 165)
+    for x in (130, 160, 190):
+        kitty(c, x, 160, 0.6, SILVER)
+    c.line([(85, 115), (240, 70)], YELLOW, 4)
+    c.text(10, 15, "watching", WHITE, 18)
+
+
+def protective_instincts(c):
+    _g(c); bubbles(c, 60, 165)
+    c.shield(60, 70, 0.7)
+    kitty(c, 140, 155, 0.8, ORANGE, mad=True)
+    c.slash(185, 110, 0.9)
+    c.enemy(210, 125, 0.8, scared=True)
+
+
+def hunker_down(c):
+    _g(c)
+    c.poly([(20, 165), (230, 165), (230, 70), (20, 70)], fill=SILVER, outline=GRAY)
+    for x in (55, 125, 195):
+        guy(c, x, 160, [TEAL, RED, BLACK][(x // 70) % 3], 0.6)
+    kitty(c, 90, 160, 0.5, ORANGE); kitty(c, 160, 160, 0.5, BLACK)
+    c.text(10, 15, "HUNKER DOWN", NAVY, 20)
+
+
+def rapid_fire(c):
+    _g(c); jroc(c, 60, 165)
+    for k in range(3):
+        c.arrow(100, 90 + k * 15, 175, 85 + k * 20, RED)
+    c.enemy(205, 120, 0.9, scared=True)
+    c.text(10, 15, "rat-a-tat", BLACK, 18)
+
+
+def warm_up(c):
+    _g(c); jroc(c, 80, 165, mic=False)
+    for k in range(3):
+        c.card(150 + k * 25, 60 + k * 10, 0.6)
+    c.text(10, 15, "mi mi mi", BLACK, 18)
+
+
+def speed_rap(c):
+    _g(c); jroc(c, 70, 165)
+    for k in range(5):
+        c.line([(20, 60 + k * 15), (50, 60 + k * 15)], PURPLE, 2)
+    notes(c, 110, 50, 5)
+    c.enemy(205, 125, 0.9, scared=True)
+
+
+def no_pause(c):
+    c.bucket(5, 5, PURPLE)
+    boombox(c, 125, 120, 1.3)
+    notes(c, 40, 40, 4, YELLOW)
+    c.text(10, 160, "NO PAUSE", YELLOW, 22, outline=BLACK)
+
+
+def double_up(c):
+    _g(c); jroc(c, 70, 165); jroc(c, 160, 165)
+    c.card(115, 40, 0.6); c.card(205, 40, 0.6)
+    c.text(10, 15, "x2", RED, 28, outline=BLACK)
+
+
+def mixtape(c):
+    c.bucket(5, 5, TAN)
+    c.poly([(50, 50), (200, 50), (200, 140), (50, 140)], fill=BLACK, outline=GRAY)
+    c.poly([(65, 60), (185, 60), (185, 85), (65, 85)], fill=WHITE, outline=GRAY)
+    c.text(75, 63, "J-ROC MIX", PURPLE, 14)
+    c.blob(95, 112, 15, fill=SILVER, outline=GRAY); c.blob(155, 112, 15, fill=SILVER, outline=GRAY)
+
+
 RECIPES = {f.__name__: f for f in (
     haymaker, big_plan, shove, flip_out, cool_down, fistfight, worked_up, trash_talk, blow_up, bad_idea,
     about_to_snap, seeing_red, grudge, total_meltdown, hot_streak, the_big_score,
@@ -1272,7 +1474,8 @@ RECIPES = {f.__name__: f for f in (
     strike_ricky, defend_ricky, hothead_strike, square_up, strike_julian, defend_julian, steady_strike, keep_it_level, strike_bubbles, defend_bubbles, wake_the_kitties, litter_shield,
     strike_j_roc, defend_j_roc, freestyle, rest_beat,
     kick_the_door_in, smoke_break, backhand, business_plan, hubcap_toss, feeding_time, on_the_one, sound_check,
-    bottle_smash, rough_night, heads_up, quick_sip, nuts_and_bolts, look_out_boys, beatbox, shout_out)}
+    bottle_smash, rough_night, heads_up, quick_sip, nuts_and_bolts, look_out_boys, beatbox, shout_out,
+    reckless_swing, walk_it_off, bar_brawl, thick_skull, last_legs, nothing_to_lose, cover_fire, smooth_talk, team_meeting, lookout_duty, designated_driver, run_the_park, shed_walls, guard_cat, duct_tape, neighborhood_watch, protective_instincts, hunker_down, rapid_fire, warm_up, speed_rap, no_pause, double_up, mixtape)}
 
 
 def generic(c, char, card_type):

@@ -32,10 +32,10 @@ On the One/Sound Check. Not yet checked in-game: the new commons, Flow meter pos
 
 | Character | State |
 |---|---|
-| **Ricky** | Done, awaiting the user's in-game test. Heat → Freak Out, Cheap Lighter relic, 22 cards, MS Paint card art, combat art + select background. |
-| **Julian** | Done (2026-12-04), awaiting the user's in-game test. Drink power (`Powers/JulianPowers.cs`), Plastic Cup relic, 22 cards (`Cards/JulianCards.cs`), MS Paint card art, combat art + select background. |
-| **Bubbles** | Done (2026-12-04), awaiting the user's in-game test. Kitties power (`Powers/BubblesPowers.cs`), The Shed relic, 22 cards (`Cards/BubblesCards.cs`), MS Paint card art, combat art + select background. |
-| **J-Roc** | Done (2026-12-04), awaiting the user's in-game test (class `JRoc`, id `GREASYBOYS-J_ROC`). Flow power + chain tracking (`Powers/JRocPowers.cs`, chain state in a `ConditionalWeakTable` reset by the Boombox relic each combat), 22 cards (`Cards/JRocCards.cs`; `JRocCard` in StarterCards glows when a card continues the chain), MS Paint card art, combat art + select background. |
+| **Ricky** | Done, awaiting the user's in-game test. Heat → Freak Out, Cheap Lighter relic, 28 cards, MS Paint card art, combat art + select background. |
+| **Julian** | Done (2026-12-04), awaiting the user's in-game test. Drink power (`Powers/JulianPowers.cs`), Plastic Cup relic, 28 cards (`Cards/JulianCards.cs`), MS Paint card art, combat art + select background. |
+| **Bubbles** | Done (2026-12-04), awaiting the user's in-game test. Kitties power (`Powers/BubblesPowers.cs`), The Shed relic, 28 cards (`Cards/BubblesCards.cs`), MS Paint card art, combat art + select background. |
+| **J-Roc** | Done (2026-12-04), awaiting the user's in-game test (class `JRoc`, id `GREASYBOYS-J_ROC`). Flow power + chain tracking (`Powers/JRocPowers.cs`, chain state in a `ConditionalWeakTable` reset by the Boombox relic each combat), 28 cards (`Cards/JRocCards.cs`; `JRocCard` in StarterCards glows when a card continues the chain), MS Paint card art, combat art + select background. |
 
 **Keep the docs current (user's standing request):** each character has a page,
 `docs/<key>.md` (`ricky`, `julian`, `bubbles`, `jroc`), linked from the README roster. Whenever a
@@ -65,7 +65,9 @@ guesses (`REST_SCALE`/`SHOP_SCALE` in that script; rerun it and rebuild to tune)
 **Card pool expansion (chosen 2026-12-05): ~75 cards per character, in batches.** Plan, build paths and
 progress live in `docs/roadmap.md` (keep its "Now" counts and batch table current). Batch 1 done
 (unreleased): two 0-cost cards each (Jackpot only offers your own pool's 0-cost cards): Bottle Smash/Rough Night,
-Heads Up/Quick Sip, Nuts and Bolts/Look Out Boys, Beatbox/Shout Out. Next: batch 2, Path 2 core.
+Heads Up/Quick Sip, Nuts and Bolts/Look Out Boys, Beatbox/Shout Out. Batch 2 done (unreleased): Path 2 core, 6 cards each, plus 5 powers (ThickSkull, LookoutDuty,
+RunThePark, NeighborhoodWatch, NoPause); co-op helpers in `GreasyBoysCode/Team.cs` (`Team.All`/`Team.Others`).
+Next: batch 3, Path 3 core.
 
 **Next:** all four characters are built and released in 0.0.3. Get the user's in-game feedback and balance.
 

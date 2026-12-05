@@ -103,3 +103,19 @@ public sealed class CrazyCatManPower : GreasyPower
         if (await Kitties.Adopt(choiceContext, Owner, (int)Amount, null) > 0) Flash();
     }
 }
+
+/// <summary>Neighborhood Watch: at the end of your turn, you and every other player gain Block per Kitty.</summary>
+public sealed class NeighborhoodWatchPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> creatures)
+    {
+        if (side != Owner.Side || Owner.IsDead) return;
+        var block = Kitties.Get(Owner) * Amount;
+        if (block <= 0) return;
+        Flash();
+        foreach (var c in Team.All(Owner)) await CreatureCmd.GainBlock(c, block, ValueProp.Unpowered, null);
+    }
+}

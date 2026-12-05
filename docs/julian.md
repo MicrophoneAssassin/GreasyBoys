@@ -41,15 +41,21 @@ one.
 | Backhand | 1 | Attack | Common | Deal 8 damage. If you hold your Drink, draw 1 card. | 11 damage |
 | Business Plan | 1 | Skill | Common | Gain 3 Block. Draw 2 cards. | Draw 3 |
 | Heads Up | 0 | Skill | Common | Gain 3 Block. Every other player gains 3 Block. | 5 / 5 |
+| Cover Fire | 1 | Attack | Common | Deal 7 damage. Every other player gains 4 Block. | 9 / 6 |
+| Smooth Talk | 1 | Skill | Common | Apply 2 Weak. Draw 1 card. | 3 Weak |
 | Mean Drunk | 1 | Power | Uncommon | Whenever your Drink spills, gain 2 Strength. | 3 Strength |
 | Down It | 0 | Skill | Uncommon | If you hold your Drink, spill it: gain 2 Energy and draw 2 cards. Exhaust. | Draw 3 |
 | Chain Lash | 1 | Attack | Uncommon | Deal 7 damage. Apply 2 Weak. | 10 damage, 3 Weak |
 | Planned It Out | 1 | Skill | Uncommon | Retain. Gain 6 Block. Next turn, gain 6 Block. | 8 / 8 |
 | Cheers | 1 | Skill | Uncommon | Pour a Drink. Gain 5 Block. Every other player gains 5 Block. | 8 / 8 |
 | Quick Sip | 0 | Skill | Uncommon | If you hold your Drink, gain 1 Energy; otherwise pour a Drink. Exhaust. | Also draw 1 card |
+| Team Meeting | 1 | Skill | Uncommon | You and every other player gain 1 Strength. Exhaust. | Costs 0 |
+| Lookout Duty | 1 | Power | Uncommon | At the end of your turn, you and every other player gain 3 Block. | 5 Block |
+| Designated Driver | 1 | Skill | Uncommon | Gain 7 Block. If you hold your Drink, every other player gains 7 Block too. | 10 Block |
 | Steady Pour | 2 | Power | Rare | At the start of your turn, pour a Drink if you don't have one. | Costs 1 |
 | Last Call | 2 | Attack | Rare | Deal 15 damage. If you hold your Drink, spill it and deal 15 more. Exhaust. | 20 + 20 |
 | Cool Head | 1 | Skill | Rare | Double your Block. Exhaust. | No Exhaust |
+| Run the Park | 3 | Power | Rare | At the start of your turn, you and every other player gain 1 Strength. | Costs 2 |
 
 The Drink's 50% bonus applies to the Block Julian's own Skills give him, not to Block he gives
 teammates, Body Check (an Attack) or the extra Block from Cool Head.

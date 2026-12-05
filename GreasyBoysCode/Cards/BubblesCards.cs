@@ -288,3 +288,82 @@ public class Stampede() : BubblesKittyCard(2, CardType.Attack, CardRarity.Rare, 
     }
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4);
 }
+// ---------------------------------------------------------------- Batch 2: team protection path
+
+/// <summary>A lot of Block.</summary>
+public class ShedWalls() : BubblesCard(2, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(13, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(4);
+}
+
+/// <summary>Gain Block; with enough Kitties, every other player gains it too.</summary>
+public class GuardCat() : BubblesKittyCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move), new("KittiesNeeded", 3)];
+    private bool Enough => BubblesCardHelpers.KittyCount(this) >= BubblesCardHelpers.Var(this, "KittiesNeeded");
+    protected override bool ShouldGlowGoldInternal => Enough;
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        if (!Enough) return;
+        foreach (var mate in Team.Others(Owner.Creature))
+            await CreatureCmd.GainBlock(mate, DynamicVars.Block.BaseValue, ValueProp.Move, play);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>Gain Block now and next turn.</summary>
+public class DuctTape() : BubblesCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move), new("NextBlock", 6)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<BlockNextTurnPower>()];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await PowerCmd.Apply<BlockNextTurnPower>(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "NextBlock"),
+            Owner.Creature, this);
+    }
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Block.UpgradeValueBy(2);
+        DynamicVars["NextBlock"].UpgradeValueBy(2);
+    }
+}
+
+/// <summary>Power: at the end of your turn, you and every other player gain Block per Kitty.</summary>
+public class NeighborhoodWatch() : BubblesKittyCard(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<NeighborhoodWatchPower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<NeighborhoodWatchPower>(ctx, Owner.Creature, DynamicVars.Power<NeighborhoodWatchPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Gain Block. Your Kitties scratch.</summary>
+public class ProtectiveInstincts() : BubblesKittyCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7, ValueProp.Move)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await Kitties.Scratch(ctx, Owner.Creature, 1);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>You and every other player gain a lot of Block. Adopt Kitties. Exhaust.</summary>
+public class HunkerDown() : BubblesKittyCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(14, ValueProp.Move), new("Kitties", 2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        foreach (var c in Team.All(Owner.Creature))
+            await CreatureCmd.GainBlock(c, DynamicVars.Block.BaseValue, ValueProp.Move, play);
+        await Kitties.Adopt(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Kitties"), this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(5);
+}
