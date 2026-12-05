@@ -19,6 +19,9 @@ public abstract class GreasyCharacterBase : PlaceholderCharacterModel
     public abstract string ArtKey { get; }
 
     public override Color NameColor => ThemeColor;
+
+    /// <summary>Pen color for drawing on the map (unset, the game draws in black).</summary>
+    public override Color MapDrawingColor => ThemeColor;
     public override CharacterGender Gender => CharacterGender.Neutral;
 
     /// <summary>Matches the length of the death clip in CharacterAnimations.</summary>
