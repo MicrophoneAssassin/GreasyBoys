@@ -864,3 +864,77 @@ public class WatchYourBack() : JulianCard(1, CardType.Skill, CardRarity.Uncommon
     }
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2);
 }
+
+// ---------------------------------------------------------------- Batch 8: Rares (1 of 2)
+
+/// <summary>Power: whenever you play a Retain card, draw a card.</summary>
+public class Mastermind() : JulianCard(2, CardType.Power, CardRarity.Rare, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<MastermindPower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<MastermindPower>(ctx, Owner.Creature, DynamicVars.Power<MastermindPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Power: at the start of your turn, you and every other player gain Block.</summary>
+public class HeadOfSecurity() : JulianCard(2, CardType.Power, CardRarity.Rare, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<HeadOfSecurityPower>(4)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<HeadOfSecurityPower>(ctx, Owner.Creature, DynamicVars.Power<HeadOfSecurityPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => DynamicVars.Power<HeadOfSecurityPower>().UpgradeValueBy(2);
+}
+
+/// <summary>Retain. A huge hit. Exhaust.</summary>
+public class Masterstroke() : JulianCard(3, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(30, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => JulianCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(10);
+}
+
+/// <summary>Gain Energy. Pour a Drink if you don't have one. Exhaust.</summary>
+public class BottomsUp() : JulianCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
+        if (!Drink.Has(Owner.Creature)) await Drink.Pour(ctx, Owner.Creature, this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Energy.UpgradeValueBy(1);
+}
+
+/// <summary>Apply Weak and Vulnerable to ALL enemies. Exhaust.</summary>
+public class CallingTheShots() : JulianCard(1, CardType.Skill, CardRarity.Rare, TargetType.AllEnemies)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WeakPower>(2), new PowerVar<VulnerablePower>(2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        foreach (var e in CombatState!.HittableEnemies.ToList())
+        {
+            await PowerCmd.Apply<WeakPower>(ctx, e, DynamicVars.Power<WeakPower>().BaseValue, Owner.Creature, this);
+            await PowerCmd.Apply<VulnerablePower>(ctx, e, DynamicVars.Power<VulnerablePower>().BaseValue, Owner.Creature, this);
+        }
+    }
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Power<WeakPower>().UpgradeValueBy(1);
+        DynamicVars.Power<VulnerablePower>().UpgradeValueBy(1);
+    }
+}
+
+/// <summary>Hit ALL enemies 3 times.</summary>
+public class ChainReaction() : JulianCard(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(5, ValueProp.Move)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        for (var i = 0; i < 3; i++) await JulianCardHelpers.HitAll(this, ctx, play, DynamicVars.Damage.BaseValue);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2);
+}

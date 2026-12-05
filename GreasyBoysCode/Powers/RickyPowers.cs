@@ -189,3 +189,36 @@ public sealed class HardLivingPower : GreasyPower
         await Heat.Gain(choiceContext, Owner, (int)Amount, null);
     }
 }
+
+/// <summary>Seething: whenever you gain Heat, a random enemy takes damage.</summary>
+public sealed class SeethingPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterPowerAmountChanged(PlayerChoiceContext choiceContext, PowerModel power, decimal amount,
+        Creature? applier, CardModel? cardSource)
+    {
+        if (power is not HeatPower || power.Owner != Owner || amount <= 0 || Owner.IsDead) return;
+        var combat = Owner.CombatState;
+        var target = combat?.RunState.Rng.CombatTargets.NextItem(combat.HittableEnemies);
+        if (target == null) return;
+        Flash();
+        await CreatureCmd.Damage(choiceContext, target, Amount, ValueProp.Unpowered, Owner, null, null);
+    }
+}
+
+/// <summary>Rock Bottom: whenever you lose HP from one of your own cards, draw cards.</summary>
+public sealed class RockBottomPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result,
+        ValueProp props, Creature? dealer, CardModel? cardSource)
+    {
+        if (target != Owner || dealer != Owner || cardSource?.Owner == null || result.UnblockedDamage <= 0 || Owner.IsDead) return;
+        Flash();
+        await CardPileCmd.Draw(choiceContext, Amount, cardSource.Owner);
+    }
+}

@@ -90,6 +90,12 @@ damages you through your Block, gain 2 Heat.
 | The Big Score | 3 | Attack | Rare | Deal 24 damage. Freak Out. | 30 damage |
 | Nothing to Lose | 2 | Attack | Rare | Deal 8 damage, plus 1 for every 2 HP you are missing. | 13 base damage |
 | Never Back Down | 2 | Power | Rare | Your Grudge hits back twice. Gain 2 Grudge. | 4 Grudge |
+| Seething | 2 | Power | Rare | Whenever you gain Heat, a random enemy takes 3 damage. | 5 damage |
+| Rock Bottom | 2 | Power | Rare | Whenever you lose HP from one of your own cards, draw 1 card. | Costs 1 |
+| Blind Rage | 2 | Attack | Rare | Deal 5 damage once for each Heat you have. | 7 damage |
+| Last Stand | 2 | Skill | Rare | Gain Block equal to your missing HP. Exhaust. | Costs 1 |
+| Settle the Score | 1 | Attack | Rare | Deal 6 damage, plus 4 for each Grudge. Lose all Grudge. | 6 per Grudge |
+| Rush | 0 | Skill | Rare | Lose 4 HP. Gain 2 Energy. Exhaust. | Lose 2 HP |
 
 **Card art**
 

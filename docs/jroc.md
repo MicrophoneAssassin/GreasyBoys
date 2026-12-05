@@ -92,6 +92,12 @@ cards glow when there's Flow to spend).
 | In the Zone | 2 | Power | Rare | Playing the same card type twice in a row no longer resets your Flow. | Costs 1 |
 | Mixtape | 1 | Skill | Rare | Draw cards until you have 8 in your hand. Exhaust. | Until 10 |
 | Headliner | 2 | Skill | Rare | Mic Drop. You and every other player gain 1 Strength for every 2 Flow. Lose all Flow. Exhaust. | Costs 1 |
+| Legend Status | 2 | Power | Rare | Mic Drop only takes half your Flow (rounded up); you keep the rest. | Costs 1 |
+| Fireworks | 2 | Power | Rare | Whenever you Mic Drop, deal 2 damage to ALL enemies for each Flow spent. | 3 per Flow |
+| Showstopper | 2 | Attack | Rare | Deal 3 damage 4 times. Gain 2 Flow. | 4 × 4 |
+| Remix | 0 | Skill | Rare | Gain 1 Energy for every 2 Flow. Doesn't count for Flow. Exhaust. | No Exhaust |
+| World Tour | 2 | Attack | Rare | Mic Drop. Deal 3 damage to ALL enemies for each Flow. Lose all Flow. | 4 per Flow |
+| Standing Ovation | 1 | Skill | Rare | You and every other player gain 6 Block. Gain 2 Flow. | 9 Block |
 
 Note: a card's own Flow gain happens first, then the chain check. So Pump It Up played right after
 another Skill gains 2 Flow and then the chain breaks, resetting it to 0. Play it after an Attack.

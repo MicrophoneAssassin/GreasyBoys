@@ -147,3 +147,33 @@ public sealed class OrganizedPower : GreasyPower
         await CardPileCmd.Draw(choiceContext, Amount, player);
     }
 }
+
+/// <summary>Mastermind: whenever you play a Retain card, draw cards.</summary>
+public sealed class MastermindPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        var owner = cardPlay.Card.Owner;
+        if (owner?.Creature != Owner || !cardPlay.Card.CanonicalKeywords.Contains(CardKeyword.Retain)) return;
+        Flash();
+        await CardPileCmd.Draw(context, Amount, owner);
+    }
+}
+
+/// <summary>Head of Security: at the start of your turn, you and every other player gain Block.</summary>
+public sealed class HeadOfSecurityPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player.Creature != Owner) return;
+        Flash();
+        foreach (var c in Team.All(Owner))
+            await CreatureCmd.GainBlock(c, Amount, ValueProp.Unpowered, null);
+    }
+}

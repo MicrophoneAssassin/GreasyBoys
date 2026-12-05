@@ -88,6 +88,12 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 | Stampede | 2 | Attack | Rare | Deal 10 damage to ALL enemies. Your Kitties scratch twice. Exhaust. | 14 damage |
 | Hunker Down | 2 | Skill | Rare | You and every other player gain 14 Block. Adopt 2 Kitties. Exhaust. | 19 Block |
 | Junkyard King | 2 | Power | Rare | Whenever you play a Shiv, a random enemy takes 1 damage for each Kitty. | Costs 1 |
+| Night Shift | 2 | Power | Rare | At the start of your turn, your Kitties scratch. | Costs 1 |
+| Scrap Genius | 2 | Power | Rare | At the start of your turn, add 1 Shiv to your hand. | Costs 1 |
+| Scrap Cannon | 2 | Attack | Rare | Deal 20 damage. Add 2 Shivs to your hand. | 26 damage |
+| Safe House | 2 | Skill | Rare | You and every other player gain 3 Block for each Kitty. Exhaust. | 4 per Kitty |
+| Lucky Cat | 1 | Skill | Rare | Draw 3 cards. Adopt 1 Kitty. | Draw 4 |
+| Tomcat | 1 | Attack | Rare | Deal 10 damage. Apply 1 Weak and 1 Vulnerable. | 14 damage |
 
 **Card art**
 

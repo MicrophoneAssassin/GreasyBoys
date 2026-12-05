@@ -170,3 +170,31 @@ public sealed class RecyclingPower : GreasyPower
         await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Unpowered, null);
     }
 }
+
+/// <summary>Night Shift: at the start of your turn, your Kitties scratch.</summary>
+public sealed class NightShiftPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player.Creature != Owner || Kitties.Get(Owner) <= 0) return;
+        Flash();
+        await Kitties.Scratch(choiceContext, Owner, (int)Amount);
+    }
+}
+
+/// <summary>Scrap Genius: at the start of your turn, add Shivs to your hand.</summary>
+public sealed class ScrapGeniusPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player.Creature != Owner) return;
+        Flash();
+        await GreasyBoys.GreasyBoysCode.Cards.BubblesJunk.AddShivs(player, (int)Amount);
+    }
+}

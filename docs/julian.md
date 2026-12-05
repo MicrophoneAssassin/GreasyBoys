@@ -91,6 +91,12 @@ one.
 | Cool Head | 1 | Skill | Rare | Double your Block. Exhaust. | No Exhaust |
 | Run the Park | 3 | Power | Rare | At the start of your turn, you and every other player gain 1 Strength. | Costs 2 |
 | Ten Steps Ahead | 1 | Skill | Rare | Retain. Gain 2 Energy. Exhaust. | Also draw 2 cards |
+| Mastermind | 2 | Power | Rare | Whenever you play a card with Retain, draw 1 card. | Costs 1 |
+| Head of Security | 2 | Power | Rare | At the start of your turn, you and every other player gain 4 Block. | 6 Block |
+| Masterstroke | 3 | Attack | Rare | Retain. Deal 30 damage. Exhaust. | 40 damage |
+| Bottoms Up | 0 | Skill | Rare | Gain 1 Energy. Pour a Drink if you don't have one. Exhaust. | 2 Energy |
+| Calling the Shots | 1 | Skill | Rare | Apply 2 Weak and 2 Vulnerable to ALL enemies. Exhaust. | 3 each |
+| Chain Reaction | 2 | Attack | Rare | Deal 5 damage to ALL enemies 3 times. | 7 damage |
 
 The Drink's 50% bonus applies to the Block Julian's own Skills give him, not to Block he gives
 teammates, Body Check (an Attack) or the extra Block from Cool Head.

@@ -804,3 +804,72 @@ public class Ghostwriter() : JRocFlowCard(1, CardType.Skill, CardRarity.Uncommon
     }
     protected override void OnUpgrade() => DynamicVars["FlowGain"].UpgradeValueBy(1);
 }
+
+// ---------------------------------------------------------------- Batch 8: Rares (1 of 2)
+
+/// <summary>Power: Mic Drop leaves you with half your Flow.</summary>
+public class LegendStatus() : JRocFlowCard(2, CardType.Power, CardRarity.Rare, TargetType.None)
+{
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<LegendStatusPower>(ctx, Owner.Creature, 1, Owner.Creature, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Power: whenever you Mic Drop, deal damage to ALL enemies for each Flow spent.</summary>
+public class Fireworks() : JRocFlowCard(2, CardType.Power, CardRarity.Rare, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<FireworksPower>(2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<FireworksPower>(ctx, Owner.Creature, DynamicVars.Power<FireworksPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => DynamicVars.Power<FireworksPower>().UpgradeValueBy(1);
+}
+
+/// <summary>Deal damage 4 times. Gain Flow.</summary>
+public class Showstopper() : JRocFlowCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(3, ValueProp.Move), new("FlowGain", 2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await JRocCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, 4, "vfx/vfx_attack_slash");
+        await Flow.Gain(ctx, Owner.Creature, JRocCardHelpers.Var(this, "FlowGain"), this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(1);
+}
+
+/// <summary>Free: gain Energy for every 2 Flow. Exhaust (not when upgraded).</summary>
+public class Remix() : JRocCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self), IFlowNeutral
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override bool ShouldGlowGoldInternal => JRocCardHelpers.FlowOf(this) >= 2;
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var energy = Flow.Get(Owner.Creature) / 2;
+        if (energy > 0) await PlayerCmd.GainEnergy(energy, Owner);
+    }
+    protected override void OnUpgrade() => RemoveKeyword(CardKeyword.Exhaust);
+}
+
+/// <summary>Finisher: deal damage to ALL enemies per Flow; lose all Flow.</summary>
+public class WorldTour() : JRocFinisher(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("PerFlow", 3)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var flow = await Flow.Spend(ctx, Owner.Creature, this);
+        if (flow > 0) await JRocCardHelpers.HitAll(this, ctx, play, flow * JRocCardHelpers.Var(this, "PerFlow"));
+    }
+    protected override void OnUpgrade() => DynamicVars["PerFlow"].UpgradeValueBy(1);
+}
+
+/// <summary>You and every other player gain Block. Gain Flow.</summary>
+public class StandingOvation() : JRocFlowCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move), new("FlowGain", 2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        foreach (var c in Team.All(Owner.Creature))
+            await CreatureCmd.GainBlock(c, DynamicVars.Block.BaseValue, ValueProp.Move, play);
+        await Flow.Gain(ctx, Owner.Creature, JRocCardHelpers.Var(this, "FlowGain"), this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
