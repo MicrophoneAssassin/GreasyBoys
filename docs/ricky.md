@@ -44,6 +44,13 @@ damages you through your Block, gain 2 Heat.
 | Walk It Off | 1 | Skill | Common | Gain 8 Block. Gain 1 Heat. | 11 Block |
 | Come At Me | 1 | Skill | Common | Gain 7 Block. Gain 1 Grudge. | 10 Block |
 | Shoulder Charge | 1 | Attack | Common | Deal damage equal to your Block. | Costs 0 |
+| Sucker Punch | 1 | Attack | Common | Deal 8 damage. Gain 1 Heat. | 11 damage |
+| Headbutt | 1 | Attack | Common | Lose 2 HP. Deal 9 damage. Apply 1 Vulnerable. | 12 damage |
+| Wild Swings | 1 | Attack | Common | Deal 3 damage to ALL enemies twice. | 5 × 2 |
+| Blow Off Steam | 1 | Skill | Common | Lose up to 2 Heat. Draw 2 cards. | Draw 3 |
+| Chip on Shoulder | 1 | Skill | Common | Gain 1 Grudge. Draw 1 card. | 2 Grudge |
+| Punch the Wall | 1 | Skill | Common | Lose 2 HP. Gain 3 Heat. Gain 5 Block. | 8 Block |
+| Hold a Grudge | 1 | Skill | Common | Gain 6 Block, plus 1 for each Grudge. | 9 Block |
 | Blow Up | 1 | Attack | Uncommon | Deal 2 damage to ALL enemies for each Heat you have. | 3 per Heat |
 | Bad Idea | 0 | Skill | Uncommon | Gain 2 Energy. Lose 4 HP. Exhaust. | Lose 2 HP |
 | About to Snap | 1 | Skill | Uncommon | Raise your Heat to 9. Exhaust. | Also gain 7 Block |

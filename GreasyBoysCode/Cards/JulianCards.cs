@@ -515,3 +515,81 @@ public class TenStepsAhead() : JulianCard(1, CardType.Skill, CardRarity.Rare, Ta
     }
     protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(2);
 }
+
+// ---------------------------------------------------------------- Batch 4: remaining Commons
+
+/// <summary>Deal damage twice.</summary>
+public class DoubleWrap() : JulianCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(5, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => JulianCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, 2, "vfx/vfx_attack_slash");
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2);
+}
+
+/// <summary>Pour a Drink. Draw a card.</summary>
+public class FreshPour() : JulianDrinkCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await Drink.Pour(ctx, Owner.Creature, this);
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1);
+}
+
+/// <summary>A big hit.</summary>
+public class Crowbar() : JulianCard(2, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(16, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => JulianCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(5);
+}
+
+/// <summary>Free. Retain. Gain a little Block.</summary>
+public class BideTime() : JulianCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(3, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>Apply Weak and Vulnerable.</summary>
+public class StareDown() : JulianCard(1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WeakPower>(1), new PowerVar<VulnerablePower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        if (play.Target == null) return;
+        await PowerCmd.Apply<WeakPower>(ctx, play.Target, DynamicVars.Power<WeakPower>().BaseValue, Owner.Creature, this);
+        await PowerCmd.Apply<VulnerablePower>(ctx, play.Target, DynamicVars.Power<VulnerablePower>().BaseValue, Owner.Creature, this);
+    }
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Power<WeakPower>().UpgradeValueBy(1);
+        DynamicVars.Power<VulnerablePower>().UpgradeValueBy(1);
+    }
+}
+
+/// <summary>Free. Retain. A small hit.</summary>
+public class QuickJab() : JulianCard(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => JulianCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Deal damage; twice while holding the Drink.</summary>
+public class Calculated() : JulianDrinkBonusCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => JulianCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, Drink.Has(Owner.Creature) ? 2 : 1, "vfx/vfx_attack_slash");
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2);
+}

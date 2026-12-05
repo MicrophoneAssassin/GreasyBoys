@@ -42,6 +42,13 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 | Guard Cat | 1 | Skill | Common | Gain 6 Block. With 3+ Kitties, every other player gains 6 Block too. | 9 Block |
 | Scrap Metal | 1 | Skill | Common | Add 2 Shivs to your hand. | 3 Shivs |
 | Junk Toss | 1 | Attack | Common | Deal 6 damage. Add 1 Shiv to your hand. | 9 damage |
+| Psst Psst | 0 | Skill | Common | Adopt 1 Kitty. Exhaust. | Adopt 2 |
+| Wrench Throw | 1 | Attack | Common | Deal 9 damage. | 12 damage |
+| Fix the Fence | 1 | Skill | Common | Gain 5 Block plus 1 per Kitty. Every other player gains 3 Block. | 8 Block |
+| Pounce | 1 | Attack | Common | Deal 4 damage twice; three times with 5+ Kitties. | 5 damage |
+| Cardboard Box | 1 | Skill | Common | Gain 6 Block. Adopt 1 Kitty. | 9 Block |
+| Pocket Junk | 0 | Skill | Common | Add 1 Shiv to your hand. | 2 Shivs |
+| Rusty Nail | 1 | Attack | Common | Deal 6 damage. Apply 1 Weak. | 8 damage, 2 Weak |
 | Sharp Claws | 1 | Power | Uncommon | Your Kitties deal 1 extra damage. | 2 extra |
 | Overprotective | 2 | Power | Uncommon | Whenever you or another player takes unblocked damage from an enemy, your Kitties scratch. | Costs 1 |
 | Catfight | 1 | Attack | Uncommon | Deal 2 damage to ALL enemies for each Kitty. | 3 per Kitty |

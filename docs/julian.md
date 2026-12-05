@@ -45,6 +45,13 @@ one.
 | Smooth Talk | 1 | Skill | Common | Apply 2 Weak. Draw 1 card. | 3 Weak |
 | Notes for Later | 1 | Skill | Common | Retain. Gain 5 Block. Draw 1 card. | 8 Block |
 | Wait For It | 1 | Attack | Common | Retain. Deal 9 damage. | 12 damage |
+| Double Wrap | 1 | Attack | Common | Deal 5 damage twice. | 7 × 2 |
+| Fresh Pour | 1 | Skill | Common | Pour a Drink. Draw 1 card. | Draw 2 |
+| Crowbar | 2 | Attack | Common | Deal 16 damage. | 21 damage |
+| Bide Time | 0 | Skill | Common | Retain. Gain 3 Block. | 6 Block |
+| Stare Down | 1 | Skill | Common | Apply 1 Weak and 1 Vulnerable. | 2 and 2 |
+| Quick Jab | 0 | Attack | Common | Retain. Deal 4 damage. | 7 damage |
+| Calculated | 1 | Attack | Common | Deal 6 damage; twice if you hold your Drink. | 8 damage |
 | Mean Drunk | 1 | Power | Uncommon | Whenever your Drink spills, gain 2 Strength. | 3 Strength |
 | Down It | 0 | Skill | Uncommon | If you hold your Drink, spill it: gain 2 Energy and draw 2 cards. Exhaust. | Draw 3 |
 | Chain Lash | 1 | Attack | Uncommon | Deal 7 damage. Apply 2 Weak. | 10 damage, 3 Weak |
