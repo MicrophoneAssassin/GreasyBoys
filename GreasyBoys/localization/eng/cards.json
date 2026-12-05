@@ -174,5 +174,21 @@
   "GREASYBOYS-ON_THE_ONE.title": "On the One",
   "GREASYBOYS-ON_THE_ONE.description": "Deal {Damage:diff()} damage.\nIf the last card you played was a Skill, gain {FlowGain:diff()} more [gold]Flow[/gold].",
   "GREASYBOYS-SOUND_CHECK.title": "Sound Check",
-  "GREASYBOYS-SOUND_CHECK.description": "Gain {Block:diff()} [gold]Block[/gold].\nDraw {Cards:diff()} {Cards:plural:card|cards}.\nDoesn't count for [gold]Flow[/gold]."
+  "GREASYBOYS-SOUND_CHECK.description": "Gain {Block:diff()} [gold]Block[/gold].\nDraw {Cards:diff()} {Cards:plural:card|cards}.\nDoesn't count for [gold]Flow[/gold].",
+  "GREASYBOYS-BOTTLE_SMASH.title": "Bottle Smash",
+  "GREASYBOYS-BOTTLE_SMASH.description": "Lose {HpLoss:diff()} HP.\nDeal {Damage:diff()} damage.",
+  "GREASYBOYS-ROUGH_NIGHT.title": "Rough Night",
+  "GREASYBOYS-ROUGH_NIGHT.description": "Lose {HpLoss:diff()} HP.\nGain {HeatGain:diff()} [gold]Heat[/gold].\nDraw {Cards:diff()} {Cards:plural:card|cards}.",
+  "GREASYBOYS-HEADS_UP.title": "Heads Up",
+  "GREASYBOYS-HEADS_UP.description": "Gain {Block:diff()} [gold]Block[/gold].\nEvery other player gains {AllyBlock:diff()} [gold]Block[/gold].",
+  "GREASYBOYS-QUICK_SIP.title": "Quick Sip",
+  "GREASYBOYS-QUICK_SIP.description": "If you hold your [gold]Drink[/gold], gain {Energy:energyIcons()}. Otherwise, pour a [gold]Drink[/gold].{IfUpgraded:show:\nDraw {Cards:diff()} {Cards:plural:card|cards}.|}",
+  "GREASYBOYS-NUTS_AND_BOLTS.title": "Nuts and Bolts",
+  "GREASYBOYS-NUTS_AND_BOLTS.description": "Deal {Damage:diff()} damage to ALL enemies.",
+  "GREASYBOYS-LOOK_OUT_BOYS.title": "Look Out Boys",
+  "GREASYBOYS-LOOK_OUT_BOYS.description": "Gain {Block:diff()} [gold]Block[/gold], plus {PerKitty:diff()} for each [gold]Kitty[/gold]. Every other player gains the same.",
+  "GREASYBOYS-BEATBOX.title": "Beatbox",
+  "GREASYBOYS-BEATBOX.description": "Deal {Damage:diff()} damage. If this continues your [gold]Flow[/gold] chain, deal it twice.",
+  "GREASYBOYS-SHOUT_OUT.title": "Shout Out",
+  "GREASYBOYS-SHOUT_OUT.description": "Gain {FlowGain:diff()} [gold]Flow[/gold].\nDraw {Cards:diff()} {Cards:plural:card|cards}."
 }

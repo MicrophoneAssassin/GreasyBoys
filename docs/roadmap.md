@@ -1,0 +1,48 @@
+# Card pool roadmap: 75 cards per character
+
+Goal (chosen 2026-12-05): bring each character's pool close to a stock character's.
+Stock pools are roughly 20 Common, 35 Uncommon and 17 Rare plus basics; small pools broke
+"random card" effects (Room Full of Cheese needs 8 Commons, Jackpot pulls 0-cost cards).
+
+| Rarity | Target | Now (each) | Still to add (each) |
+|---|---|---|---|
+| Basic | 4 | 4 | 0 |
+| Common | 20 | 9 | 11 |
+| Uncommon | 34 | 6 | 28 |
+| Rare | 17 | 3 | 14 |
+| **Total** | **75** | **22** | **53** |
+
+Keep "Now" current after each batch.
+
+## Build paths
+
+Each character gets 2–3 paths, so card rewards can steer a run.
+
+| Character | Path 1 (built) | Path 2 | Path 3 |
+|---|---|---|---|
+| Ricky | Heat → Freak Out burst | Self-damage: hurt yourself, get stronger | Grudge: counterattacks when hit |
+| Julian | Drink: Block and draw while holding it | Co-op support: protect and buff the team | Plan ahead: Retain and payoffs for held cards |
+| Bubbles | Kitty swarm | Team protection: Block for everyone, Kitties guard allies | Junk and tools: temporary scrap cards to play or Exhaust |
+| J-Roc | Flow chains and Mic Drop finishers | Tempo: lots of 0-cost cards and draw | Hype: buff yourself and teammates as Flow builds |
+
+## Variety to cover across the pool
+
+- At least 6 cards that cost 0 (for Jackpot and similar effects).
+- 2–3 X-cost cards, several Powers per path, Ethereal and Exhaust synergies.
+- Cards that target or help a co-op partner (`TargetType.AnyAlly` / `AllAllies`).
+- Later: 3–5 character relics and 2–3 potions each (pools currently hold only the starter relic and
+  its upgrade).
+
+## Batches
+
+About 6–8 cards per character per batch: code, text, MS Paint art, docs, then a playtest.
+
+| Batch | Focus | Status |
+|---|---|---|
+| 1 | Two 0-cost cards each (Jackpot fix), seeding Path 2 | Done 2026-12-05 |
+| 2 | Path 2 core: 6 cards each | |
+| 3 | Path 3 core: 6 cards each | |
+| 4 | Remaining Commons | |
+| 5–7 | Uncommons across all paths, X-cost cards | |
+| 8–9 | Rares, path capstone Powers | |
+| 10 | Character relics and potions | |

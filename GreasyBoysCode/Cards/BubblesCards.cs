@@ -176,6 +176,30 @@ public class FeedingTime() : BubblesKittyCard(1, CardType.Skill, CardRarity.Comm
     protected override void OnUpgrade() => DynamicVars["Kitties"].UpgradeValueBy(1);
 }
 
+/// <summary>Junk path seed: free chip damage to ALL enemies.</summary>
+public class NutsAndBolts() : BubblesCard(0, CardType.Attack, CardRarity.Common, TargetType.AllEnemies)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(3, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => BubblesCardHelpers.HitAll(this, ctx, play, DynamicVars.Damage.BaseValue);
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2);
+}
+
+/// <summary>Team protection path: Block per Kitty for you and every other player.</summary>
+public class LookOutBoys() : BubblesKittyCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(2, ValueProp.Move), new("PerKitty", 1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var me = Owner.Creature;
+        var block = DynamicVars.Block.BaseValue + Kitties.Get(me) * BubblesCardHelpers.Var(this, "PerKitty");
+        await CreatureCmd.GainBlock(me, block, ValueProp.Move, play);
+        var mates = CombatState?.GetTeammatesOf(me).Where(c => c is { IsAlive: true, IsPlayer: true } && c != me).ToList() ?? [];
+        foreach (var mate in mates) await CreatureCmd.GainBlock(mate, block, ValueProp.Move, play);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2);
+}
+
 // ---------------------------------------------------------------- Uncommon
 
 /// <summary>Power: Kitties deal extra damage.</summary>

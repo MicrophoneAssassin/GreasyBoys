@@ -128,7 +128,7 @@ zip without publishing, or `-Draft` to publish as a draft.
 | `GreasyBoys/images/` | Card art, character art, icons, select backgrounds |
 | `GreasyBoys/scenes/` | Character select background scenes |
 | `tools/` | Python art tools (below) |
-| `docs/` | Character pages and their card sheets |
+| `docs/` | Character pages, their card sheets, and the card pool [roadmap](docs/roadmap.md) |
 | `art_source/` | Original character and enemy illustrations |
 
 ### Art tools

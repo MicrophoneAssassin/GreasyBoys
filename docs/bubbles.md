@@ -37,11 +37,13 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 | Kitty Treats | 0 | Skill | Common | Adopt 1 Kitty. Draw 1 card. | Adopt 2 |
 | Hubcap Toss | 1 | Attack | Common | Deal 6 damage to ALL enemies. | 9 damage |
 | Feeding Time | 1 | Skill | Common | Adopt 1 Kitty. Draw 2 cards. | Adopt 2 |
+| Nuts and Bolts | 0 | Attack | Common | Deal 3 damage to ALL enemies. | 5 damage |
 | Sharp Claws | 1 | Power | Uncommon | Your Kitties deal 1 extra damage. | 2 extra |
 | Overprotective | 2 | Power | Uncommon | Whenever you or another player takes unblocked damage from an enemy, your Kitties scratch. | Costs 1 |
 | Catfight | 1 | Attack | Uncommon | Deal 2 damage to ALL enemies for each Kitty. | 3 per Kitty |
 | Hiss | 1 | Skill | Uncommon | Apply 1 Weak to ALL enemies. Gain 5 Block. | 2 Weak, 8 Block |
 | Sic 'Em | 1 | Skill | Uncommon | Your Kitties scratch now. | Costs 0 |
+| Look Out Boys | 0 | Skill | Uncommon | Gain 2 Block plus 1 per Kitty; every other player gains the same. | 4 + 1 per Kitty |
 | Crazy Cat Man | 2 | Power | Rare | At the start of your turn, adopt 1 Kitty. | Costs 1 |
 | Full House | 1 | Skill | Rare | Adopt Kitties until you have 7. Exhaust. | Costs 0 |
 | Stampede | 2 | Attack | Rare | Deal 10 damage to ALL enemies. Your Kitties scratch twice. Exhaust. | 14 damage |
