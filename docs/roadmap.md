@@ -7,10 +7,10 @@ Stock pools are roughly 20 Common, 35 Uncommon and 17 Rare plus basics; small po
 | Rarity | Target | Now (each) | Still to add (each) |
 |---|---|---|---|
 | Basic | 4 | 4 | 0 |
-| Common | 20 | 9 | 11 |
-| Uncommon | 34 | 6 | 28 |
-| Rare | 17 | 3 | 14 |
-| **Total** | **75** | **22** | **53** |
+| Common | 20 | 11 | 9 |
+| Uncommon | 34 | 9 | 25 |
+| Rare | 17 | 4 | 13 |
+| **Total** | **75** | **28** | **47** |
 
 Keep "Now" current after each batch.
 
@@ -40,7 +40,7 @@ About 6–8 cards per character per batch: code, text, MS Paint art, docs, then 
 | Batch | Focus | Status |
 |---|---|---|
 | 1 | Two 0-cost cards each (Jackpot fix), seeding Path 2 | Done 2026-12-05 |
-| 2 | Path 2 core: 6 cards each | |
+| 2 | Path 2 core: 6 cards each | Done 2026-12-05 |
 | 3 | Path 3 core: 6 cards each | |
 | 4 | Remaining Commons | |
 | 5–7 | Uncommons across all paths, X-cost cards | |

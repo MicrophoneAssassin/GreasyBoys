@@ -143,3 +143,20 @@ public sealed class PlatinumRecordPower : GreasyPower
         await Flow.Gain(choiceContext, Owner, (int)Amount, null);
     }
 }
+
+/// <summary>No Pause: whenever you play a card that costs 0, deal damage to a random enemy.</summary>
+public sealed class NoPausePower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        if (cardPlay.Card.Owner?.Creature != Owner || cardPlay.Card.EnergyCost.Canonical != 0) return;
+        var combat = Owner.CombatState;
+        var target = combat?.RunState.Rng.CombatTargets.NextItem(combat.HittableEnemies);
+        if (target == null) return;
+        Flash();
+        await CreatureCmd.Damage(context, target, Amount, ValueProp.Unpowered, Owner, null, null);
+    }
+}

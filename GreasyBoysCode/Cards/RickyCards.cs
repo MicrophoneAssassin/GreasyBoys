@@ -310,3 +310,79 @@ public class TheBigScore() : RickyAttack(3, CardRarity.Rare, TargetType.AnyEnemy
     }
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(6);
 }
+// ---------------------------------------------------------------- Batch 2: self-damage path
+
+internal static class RickyHp
+{
+    public static int Missing(GreasyCard card) => card.Owner?.Creature is { } c ? (int)Math.Max(0, c.MaxHp - c.CurrentHp) : 0;
+    public static bool BelowHalf(GreasyCard card) => card.Owner?.Creature is { } c && c.CurrentHp * 2 < c.MaxHp;
+    public static Task LoseHp(GreasyCard card, PlayerChoiceContext ctx, int amount)
+        => CreatureCmd.Damage(ctx, card.Owner.Creature, amount, ValueProp.Unpowered, card.Owner.Creature, card, null);
+}
+
+/// <summary>Lose HP. A big hit.</summary>
+public class RecklessSwing() : RickyAttack(1, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(12, ValueProp.Move), new("HpLoss", 3)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await RickyHp.LoseHp(this, ctx, RickyCardHelpers.Var(this, "HpLoss"));
+        await RickyCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4);
+}
+
+/// <summary>Gain Block. Gain Heat.</summary>
+public class WalkItOff() : RickyCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(8, ValueProp.Move), new("HeatGain", 1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await Heat.Gain(ctx, Owner.Creature, RickyCardHelpers.Var(this, "HeatGain"), this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>Lose HP. Hit ALL enemies. Gain Heat.</summary>
+public class BarBrawl() : RickyAttack(2, CardRarity.Uncommon, TargetType.AllEnemies)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9, ValueProp.Move), new("HpLoss", 3), new("HeatGain", 2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await RickyHp.LoseHp(this, ctx, RickyCardHelpers.Var(this, "HpLoss"));
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue).FromCard(this, play).TargetingAllOpponents(CombatState!)
+            .WithHitFx("vfx/vfx_attack_blunt").Execute(ctx);
+        await Heat.Gain(ctx, Owner.Creature, RickyCardHelpers.Var(this, "HeatGain"), this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Power: whenever you lose HP from one of your own cards, gain Strength.</summary>
+public class ThickSkull() : RickyCard(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ThickSkullPower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<ThickSkullPower>(ctx, Owner.Creature, DynamicVars.Power<ThickSkullPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Gain Block; double it while below half HP.</summary>
+public class LastLegs() : RickyCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7, ValueProp.Move)];
+    protected override bool ShouldGlowGoldInternal => CombatState != null && RickyHp.BelowHalf(this);
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block.BaseValue * (RickyHp.BelowHalf(this) ? 2 : 1),
+            ValueProp.Move, play);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>A hit that grows with your missing HP.</summary>
+public class NothingToLose() : RickyAttack(2, CardRarity.Rare, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => RickyCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue + RickyHp.Missing(this) / 2);
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(5);
+}

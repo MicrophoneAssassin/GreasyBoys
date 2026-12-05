@@ -364,3 +364,79 @@ public class CoolHead() : JulianCard(1, CardType.Skill, CardRarity.Rare, TargetT
     }
     protected override void OnUpgrade() => RemoveKeyword(CardKeyword.Exhaust);
 }
+// ---------------------------------------------------------------- Batch 2: co-op support path
+
+/// <summary>Deal damage; every other player gains Block.</summary>
+public class CoverFire() : JulianCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7, ValueProp.Move), new("AllyBlock", 4)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await JulianCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, vfx: "vfx/vfx_attack_slash");
+        foreach (var mate in Team.Others(Owner.Creature))
+            await CreatureCmd.GainBlock(mate, JulianCardHelpers.Var(this, "AllyBlock"), ValueProp.Move, play);
+    }
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(2);
+        DynamicVars["AllyBlock"].UpgradeValueBy(2);
+    }
+}
+
+/// <summary>Apply Weak. Draw a card.</summary>
+public class SmoothTalk() : JulianCard(1, CardType.Skill, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WeakPower>(2), new CardsVar(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        if (play.Target != null)
+            await PowerCmd.Apply<WeakPower>(ctx, play.Target, DynamicVars.Power<WeakPower>().BaseValue, Owner.Creature, this);
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars.Power<WeakPower>().UpgradeValueBy(1);
+}
+
+/// <summary>You and every other player gain Strength. Exhaust.</summary>
+public class TeamMeeting() : JulianCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        foreach (var c in Team.All(Owner.Creature))
+            await PowerCmd.Apply<StrengthPower>(ctx, c, DynamicVars.Power<StrengthPower>().BaseValue, Owner.Creature, this);
+    }
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Power: at the end of your turn, you and every other player gain Block.</summary>
+public class LookoutDuty() : JulianCard(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<LookoutDutyPower>(3)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<LookoutDutyPower>(ctx, Owner.Creature, DynamicVars.Power<LookoutDutyPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => DynamicVars.Power<LookoutDutyPower>().UpgradeValueBy(2);
+}
+
+/// <summary>Gain Block; holding the Drink, every other player gains it too.</summary>
+public class DesignatedDriver() : JulianDrinkBonusCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7, ValueProp.Move)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        if (!Drink.Has(Owner.Creature)) return;
+        foreach (var mate in Team.Others(Owner.Creature))
+            await CreatureCmd.GainBlock(mate, DynamicVars.Block.BaseValue, ValueProp.Move, play);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>Power: at the start of your turn, you and every other player gain Strength.</summary>
+public class RunThePark() : JulianCard(3, CardType.Power, CardRarity.Rare, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<RunTheParkPower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<RunTheParkPower>(ctx, Owner.Creature, DynamicVars.Power<RunTheParkPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}

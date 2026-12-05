@@ -314,3 +314,67 @@ public class InTheZone() : JRocFlowCard(2, CardType.Power, CardRarity.Rare, Targ
         => PowerCmd.Apply<InTheZonePower>(ctx, Owner.Creature, 1, Owner.Creature, this);
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
+// ---------------------------------------------------------------- Batch 2: tempo path
+
+/// <summary>Deal damage three times.</summary>
+public class RapidFire() : JRocCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(3, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => JRocCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, 3, "vfx/vfx_attack_slash");
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(1);
+}
+
+/// <summary>Draw cards.</summary>
+public class WarmUp() : JRocCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1);
+}
+
+/// <summary>Deal damage, plus more for each card in your hand.</summary>
+public class SpeedRap() : JRocCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(3, ValueProp.Move), new("PerCard", 2)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var inHand = PileType.Hand.GetPile(Owner).Cards.Count;
+        return JRocCardHelpers.Hit(this, ctx, play,
+            DynamicVars.Damage.BaseValue + inHand * JRocCardHelpers.Var(this, "PerCard"), vfx: "vfx/vfx_attack_slash");
+    }
+    protected override void OnUpgrade() => DynamicVars["PerCard"].UpgradeValueBy(1);
+}
+
+/// <summary>Power: whenever you play a card that costs 0, deal damage to a random enemy.</summary>
+public class NoPause() : JRocCard(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<NoPausePower>(3)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<NoPausePower>(ctx, Owner.Creature, DynamicVars.Power<NoPausePower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => DynamicVars.Power<NoPausePower>().UpgradeValueBy(2);
+}
+
+/// <summary>Free: draw cards. Exhaust.</summary>
+public class DoubleUp() : JRocCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1);
+}
+
+/// <summary>Draw until your hand is full-ish. Exhaust.</summary>
+public class Mixtape() : JRocCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("HandSize", 8)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var missing = JRocCardHelpers.Var(this, "HandSize") - PileType.Hand.GetPile(Owner).Cards.Count;
+        if (missing > 0) await CardPileCmd.Draw(ctx, missing, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars["HandSize"].UpgradeValueBy(2);
+}

@@ -49,5 +49,20 @@
   "GREASYBOYS-IN_THE_ZONE_POWER.smartDescription": "Playing the same card type twice in a row no longer resets your [gold]Flow[/gold].",
   "GREASYBOYS-PLATINUM_RECORD_POWER.title": "Platinum Record",
   "GREASYBOYS-PLATINUM_RECORD_POWER.description": "At the start of your turn, gain [gold]Flow[/gold].",
-  "GREASYBOYS-PLATINUM_RECORD_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Flow[/gold]."
+  "GREASYBOYS-PLATINUM_RECORD_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Flow[/gold].",
+  "GREASYBOYS-THICK_SKULL_POWER.title": "Thick Skull",
+  "GREASYBOYS-THICK_SKULL_POWER.description": "Whenever you lose HP from one of your own cards, gain [gold]Strength[/gold].",
+  "GREASYBOYS-THICK_SKULL_POWER.smartDescription": "Whenever you lose HP from one of your own cards, gain [blue]{Amount}[/blue] [gold]Strength[/gold].",
+  "GREASYBOYS-LOOKOUT_DUTY_POWER.title": "Lookout Duty",
+  "GREASYBOYS-LOOKOUT_DUTY_POWER.description": "At the end of your turn, you and every other player gain [gold]Block[/gold].",
+  "GREASYBOYS-LOOKOUT_DUTY_POWER.smartDescription": "At the end of your turn, you and every other player gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+  "GREASYBOYS-RUN_THE_PARK_POWER.title": "Run the Park",
+  "GREASYBOYS-RUN_THE_PARK_POWER.description": "At the start of your turn, you and every other player gain [gold]Strength[/gold].",
+  "GREASYBOYS-RUN_THE_PARK_POWER.smartDescription": "At the start of your turn, you and every other player gain [blue]{Amount}[/blue] [gold]Strength[/gold].",
+  "GREASYBOYS-NEIGHBORHOOD_WATCH_POWER.title": "Neighborhood Watch",
+  "GREASYBOYS-NEIGHBORHOOD_WATCH_POWER.description": "At the end of your turn, you and every other player gain [gold]Block[/gold] for each [gold]Kitty[/gold].",
+  "GREASYBOYS-NEIGHBORHOOD_WATCH_POWER.smartDescription": "At the end of your turn, you and every other player gain [blue]{Amount}[/blue] [gold]Block[/gold] for each [gold]Kitty[/gold].",
+  "GREASYBOYS-NO_PAUSE_POWER.title": "No Pause",
+  "GREASYBOYS-NO_PAUSE_POWER.description": "Whenever you play a card that costs 0, deal damage to a random enemy.",
+  "GREASYBOYS-NO_PAUSE_POWER.smartDescription": "Whenever you play a card that costs 0, deal [blue]{Amount}[/blue] damage to a random enemy."
 }

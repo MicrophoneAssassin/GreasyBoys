@@ -42,15 +42,21 @@ cards glow when there's Flow to spend).
 | On the One | 1 | Attack | Common | Deal 7 damage. If the last card you played was a Skill, gain 1 more Flow. | 10 damage |
 | Sound Check | 1 | Skill | Common | Gain 4 Block. Draw 1 card. Doesn't count for Flow. | 7 Block |
 | Beatbox | 0 | Attack | Common | Deal 3 damage; twice if it continues your Flow chain. | 5 damage |
+| Rapid Fire | 1 | Attack | Common | Deal 3 damage 3 times. | 4 × 3 |
+| Warm Up | 1 | Skill | Common | Draw 3 cards. | Draw 4 |
 | On Beat | 1 | Power | Uncommon | Whenever you gain Flow, gain 2 Block for each. | 3 Block |
 | Hype Man | 1 | Power | Uncommon | Whenever you gain Flow, deal 2 damage to a random enemy for each. | 3 damage |
 | Drop the Beat | 2 | Attack | Uncommon | Mic Drop. Deal 4 damage to ALL enemies, plus 2 for each Flow. Lose all Flow. | 3 per Flow |
 | Fade Out | 1 | Skill | Uncommon | Mic Drop. Gain 4 Block, plus 3 for each Flow. Lose all Flow. | 4 per Flow |
 | The Hook | 1 | Skill | Uncommon | Gain 1 Flow. Draw 2 cards. | Draw 3 |
 | Shout Out | 0 | Skill | Uncommon | Gain 1 Flow. Draw 1 card. Exhaust. | No Exhaust |
+| Speed Rap | 1 | Attack | Uncommon | Deal 3 damage, plus 2 for each card in your hand. | 3 per card |
+| No Pause | 1 | Power | Uncommon | Whenever you play a card that costs 0, deal 3 damage to a random enemy. | 5 damage |
+| Double Up | 0 | Skill | Uncommon | Draw 2 cards. Exhaust. | Draw 3 |
 | Platinum Record | 2 | Power | Rare | At the start of your turn, gain 2 Flow. | 3 Flow |
 | Grand Finale | 2 | Attack | Rare | Mic Drop. Deal 10 damage, plus 5 for each Flow. Lose all Flow. Exhaust. | 7 per Flow |
 | In the Zone | 2 | Power | Rare | Playing the same card type twice in a row no longer resets your Flow. | Costs 1 |
+| Mixtape | 1 | Skill | Rare | Draw cards until you have 8 in your hand. Exhaust. | Until 10 |
 
 Note: a card's own Flow gain happens first, then the chain check. So Pump It Up played right after
 another Skill gains 2 Flow and then the chain breaks, resetting it to 0. Play it after an Attack.
