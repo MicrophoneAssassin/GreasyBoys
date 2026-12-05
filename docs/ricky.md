@@ -78,6 +78,13 @@ damages you through your Block, gain 2 Heat.
 | Grudge Match | 2 | Attack | Uncommon | Deal 12 damage. Gain 2 Grudge. | 16 damage |
 | Hot Hands | 1 | Skill | Uncommon | Gain 2 Block for each Heat. | 3 per Heat |
 | Tough Guy Act | 1 | Skill | Uncommon | Gain 7 Block. Apply 1 Weak to ALL enemies. | 10 Block |
+| Knuckle Sandwich | 1 | Attack | Uncommon | Deal 9 damage. Gain 1 Heat. | 12 damage |
+| Heated Argument | 1 | Skill | Uncommon | Gain 2 Heat. Apply 2 Vulnerable. | 3 Vulnerable |
+| Bloody Nose | 0 | Attack | Uncommon | Lose 2 HP. Deal 7 damage. | 10 damage |
+| Bad Blood | 1 | Skill | Uncommon | Gain 4 Block, plus 3 for each Grudge. | 7 base Block |
+| Slow Burn | 1 | Skill | Uncommon | Ethereal. Gain 4 Heat. | 6 Heat |
+| Mad Dash | 1 | Attack | Uncommon | Lose 2 HP. Deal 7 damage to ALL enemies. | 10 damage |
+| Pain Train | 2 | Attack | Uncommon | Deal 8 damage, plus 1 for every 4 HP you're missing. | 12 base damage |
 | Total Meltdown | 2 | Attack | Rare | Lose all Heat. Deal 8 damage, plus 5 for each Heat lost. Exhaust. | 6 per Heat |
 | Hot Streak | 2 | Power | Rare | At the start of your turn, gain 2 Heat. | 3 Heat |
 | The Big Score | 3 | Attack | Rare | Deal 24 damage. Freak Out. | 30 damage |

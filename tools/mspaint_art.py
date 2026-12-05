@@ -2271,6 +2271,200 @@ def spit_bars(c):
     c.enemy(210, 125, 0.8, scared=True)
 
 
+# ---------------------------------------------------------------- Batch 7
+def knuckle_sandwich(c):
+    _g(c); ricky(c, 70, 165)
+    c.blob(160, 95, 30, 14, fill=TAN, outline=BROWN); c.line([(132, 95), (188, 95)], LIME, 3)
+    fist(c, 125, 100, 0.8); flame(c, 40, 60, 0.6)
+    c.enemy(215, 130, 0.7, scared=True)
+
+
+def heated_argument(c):
+    c.bucket(5, 5, ORANGE)
+    _g(c); ricky(c, 70, 165)
+    c.text(105, 30, "#@%!", RED, 22)
+    flame(c, 60, 60, 0.7)
+    c.enemy(200, 130, 0.8, scared=True)
+
+
+def bloody_nose(c):
+    _g(c); ricky(c, 90, 165)
+    c.drops(95, 110, 5, 10, RED)
+    fist(c, 160, 90, 0.9)
+    c.enemy(215, 130, 0.7)
+
+
+def bad_blood(c):
+    c.bucket(5, 5, MAROON)
+    _g(c); ricky(c, 80, 165)
+    c.shield(160, 90, 0.9)
+    c.drops(170, 40, 6, 25, RED)
+
+
+def slow_burn(c):
+    c.bucket(5, 5, NAVY)
+    c.line([(60, 120), (190, 110)], WHITE, 6); c.blob(195, 110, 6, fill=ORANGE, outline=RED)
+    c.cloud(170, 70, 0.6)
+    flame(c, 120, 60, 0.6)
+
+
+def mad_dash(c):
+    _g(c); ricky(c, 60, 165)
+    for y in (100, 120, 140): c.line([(10, y), (40, y)], GRAY, 2)
+    c.enemy(160, 130, 0.6, scared=True); c.enemy(215, 135, 0.6, scared=True)
+
+
+def pain_train(c):
+    c.bucket(5, 5, SKY)
+    _g(c)
+    c.poly([(40, 90), (170, 90), (170, 150), (40, 150)], fill=RED, outline=BLACK)
+    c.blob(70, 155, 10, fill=BLACK); c.blob(140, 155, 10, fill=BLACK)
+    c.cloud(60, 50, 0.6); ricky(c, 110, 150, 0.6)
+    c.enemy(215, 130, 0.7, scared=True)
+
+
+def even_keel(c):
+    c.bucket(5, 5, TEAL)
+    _g(c); julian(c, 90, 165)
+    c.line([(150, 70), (220, 70)], BLACK, 3); c.blob(185, 66, 5, fill=LIME)
+    c.shield(190, 120, 0.6)
+
+
+def clean_up(c):
+    _g(c); julian(c, 70, 165)
+    chain(c, 90, 110, 230, 120)
+    c.enemy(170, 140, 0.5, scared=True); c.enemy(215, 140, 0.5, scared=True)
+
+
+def pocket_money(c):
+    c.bucket(5, 5, GREEN)
+    money_bag(c, 125, 100, 1.2)
+    c.card(60, 60, 0.6); c.card(190, 60, 0.6)
+
+
+def firm_hand(c):
+    _g(c); julian(c, 70, 165)
+    c.line([(110, 105), (165, 105)], TAN, 6)
+    c.enemy(200, 130, 0.8, scared=True)
+    c.arrow(225, 60, 225, 95, RED)
+
+
+def last_round(c):
+    c.bucket(5, 5, PURPLE)
+    drink(c, 125, 110, 1.2)
+    c.shield(70, 60, 0.6); c.moon(200, 45)
+
+
+def shot_glass(c):
+    _g(c); julian(c, 60, 165)
+    for x in (130, 160, 190):
+        c.poly([(x, 60), (x + 18, 60), (x + 15, 90), (x + 3, 90)], fill=AQUA, outline=BLACK)
+    c.enemy(215, 140, 0.6)
+
+
+def watch_your_back(c):
+    _g(c); julian(c, 60, 165); guy(c, 180, 165, BLUE)
+    c.shield(60, 50, 0.5); c.shield(180, 50, 0.5)
+
+
+def junk_wall(c):
+    _g(c); bubbles(c, 70, 165)
+    for i, col in enumerate((SILVER, BROWN, GRAY, RED)):
+        c.poly([(140, 150 - i * 25), (215, 150 - i * 25), (210, 125 - i * 25), (145, 125 - i * 25)], fill=col, outline=BLACK)
+
+
+def tool_belt(c):
+    c.bucket(5, 5, BROWN)
+    c.line([(30, 110), (220, 110)], TAN, 14)
+    for x in (70, 120, 170): c.line([(x, 80), (x, 130)], SILVER, 5)
+    c.blob(125, 110, 10, fill=YELLOW)
+
+
+def kitty_frenzy(c):
+    _g(c)
+    for x, col in ((60, ORANGE), (110, SILVER), (160, BLACK)): kitty(c, x, 145, 0.6, col, mad=True)
+    c.slash(200, 90, 1.0)
+    c.enemy(215, 130, 0.6, scared=True)
+
+
+def alley_cat(c):
+    c.bucket(5, 5, NAVY)
+    _g(c); c.moon(200, 40)
+    kitty(c, 90, 140, 0.9, GRAY, mad=True)
+    c.slash(170, 100, 0.9); c.enemy(210, 135, 0.6, scared=True)
+
+
+def taped_glasses(c):
+    c.blob(85, 100, 35, fill=WHITE, outline=BLACK, w=6); c.blob(165, 100, 35, fill=WHITE, outline=BLACK, w=6)
+    c.poly([(115, 92), (135, 92), (135, 108), (115, 108)], fill=WHITE, outline=GRAY)
+    c.card(215, 150, 0.5)
+
+
+def cart_rodeo(c):
+    _g(c)
+    c.poly([(60, 100), (170, 100), (160, 140), (70, 140)], fill=SILVER, outline=GRAY)
+    c.blob(80, 152, 8, fill=BLACK); c.blob(150, 152, 8, fill=BLACK)
+    bubbles(c, 110, 105, 0.6); kitty(c, 150, 95, 0.4, ORANGE)
+    c.enemy(215, 135, 0.6, scared=True)
+
+
+def spare_room(c):
+    c.bucket(5, 5, TAN)
+    c.poly([(40, 150), (40, 80), (110, 40), (180, 80), (180, 150)], fill=SILVER, outline=BLACK)
+    kitty(c, 110, 135, 0.5, ORANGE)
+    guy(c, 215, 165, BLUE, 0.8); c.shield(215, 60, 0.5)
+
+
+def punchline(c):
+    _g(c); jroc(c, 70, 165)
+    c.text(110, 30, "OHHH!", YELLOW, 22)
+    c.enemy(205, 130, 0.8, scared=True)
+
+
+def hold_the_note(c):
+    c.bucket(5, 5, PURPLE)
+    _g(c); jroc(c, 80, 165)
+    notes(c, 130, 60, 5, YELLOW)
+    c.shield(200, 110, 0.6)
+
+
+def crowd_surf(c):
+    c.bucket(5, 5, NAVY)
+    for x in (40, 80, 120, 160, 200): guy(c, x, 185, PINK, 0.6)
+    jroc(c, 120, 110, 0.6)
+    c.star(40, 40); c.star(210, 40)
+
+
+def curtain_call(c):
+    c.bucket(5, 5, MAROON)
+    c.poly([(5, 5), (60, 5), (40, 185), (5, 185)], fill=RED, outline=MAROON)
+    c.poly([(245, 5), (190, 5), (210, 185), (245, 185)], fill=RED, outline=MAROON)
+    jroc(c, 125, 165, 0.8)
+    c.card(125, 50, 0.5)
+
+
+def hot_take(c):
+    _g(c); jroc(c, 70, 165)
+    flame(c, 150, 70, 0.8)
+    c.enemy(210, 135, 0.7, scared=True)
+
+
+def hype_train(c):
+    c.bucket(5, 5, SKY)
+    _g(c)
+    c.poly([(30, 100), (200, 100), (200, 150), (30, 150)], fill=PURPLE, outline=BLACK)
+    for x in (60, 110, 160): c.blob(x, 155, 9, fill=BLACK)
+    jroc(c, 80, 105, 0.5); guy(c, 150, 105, BLUE, 0.5)
+    notes(c, 200, 50, 3, YELLOW)
+
+
+def ghostwriter(c):
+    c.bucket(5, 5, GRAY)
+    c.blob(100, 90, 40, 55, fill=WHITE, outline=SILVER)
+    c.blob(88, 80, 5, fill=BLACK); c.blob(112, 80, 5, fill=BLACK)
+    c.card(180, 110, 0.8); c.line([(165, 100), (195, 100)], BLACK, 2); c.line([(165, 115), (195, 115)], BLACK, 2)
+
+
 RECIPES = {f.__name__: f for f in (
     haymaker, big_plan, shove, flip_out, cool_down, fistfight, worked_up, trash_talk, blow_up, bad_idea,
     about_to_snap, seeing_red, grudge, total_meltdown, hot_streak, the_big_score,
@@ -2288,7 +2482,8 @@ RECIPES = {f.__name__: f for f in (
     come_at_me, shoulder_charge, payback, bring_it_on, revenge_plot, never_back_down, notes_for_later, wait_for_it, the_long_game, contingency_plan, cash_in, ten_steps_ahead, scrap_metal, junk_toss, spare_parts, tinker, workshop, junkyard_king, crowd_work, turn_it_up, bring_the_crowd, stage_presence, pass_the_mic, headliner,
     sucker_punch, headbutt, wild_swings, blow_off_steam, chip_on_shoulder, punch_the_wall, hold_a_grudge, double_wrap, fresh_pour, crowbar, bide_time, stare_down, quick_jab, calculated, psst_psst, wrench_throw, fix_the_fence, pounce, cardboard_box, pocket_junk, rusty_nail, bass_drop, interlude, cypher, drop_it, chorus, name_drop, hard_bars,
     losing_it, tantrum, scar_tissue, bleeding_knuckles, second_wind, fuming, lash_out, on_the_rocks, nightcap, training_day, chain_spin, ace_in_the_hole, measured_response, round_on_me, hairball, catnip, hard_hat, scrap_storm, foster_home, cat_pile, recycling, groove, triplet, b_side, echo, last_verse, encore, record_scratch,
-    rampage, boiling_point, all_in, hard_living, squared_off, grudge_match, hot_hands, tough_guy_act, open_bar, disarm, steady_aim, back_me_up, organized, hold_the_line, big_payoff, composure, new_litter, toolbox, group_patch, snatch, blowtorch, cat_door, screwdriver, supply_run, battle_rap, sample, roast, outro, rhythm_section, off_beat, feature_verse, spit_bars)}
+    rampage, boiling_point, all_in, hard_living, squared_off, grudge_match, hot_hands, tough_guy_act, open_bar, disarm, steady_aim, back_me_up, organized, hold_the_line, big_payoff, composure, new_litter, toolbox, group_patch, snatch, blowtorch, cat_door, screwdriver, supply_run, battle_rap, sample, roast, outro, rhythm_section, off_beat, feature_verse, spit_bars,
+    knuckle_sandwich, heated_argument, bloody_nose, bad_blood, slow_burn, mad_dash, pain_train, even_keel, clean_up, pocket_money, firm_hand, last_round, shot_glass, watch_your_back, junk_wall, tool_belt, kitty_frenzy, alley_cat, taped_glasses, cart_rodeo, spare_room, punchline, hold_the_note, crowd_surf, curtain_call, hot_take, hype_train, ghostwriter)}
 
 
 def generic(c, char, card_type):

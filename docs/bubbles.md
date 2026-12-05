@@ -76,6 +76,13 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 | Cat Door | 0 | Skill | Uncommon | Draw 1 card for every 2 Kitties. Exhaust. | No Exhaust |
 | Screwdriver | 0 | Attack | Uncommon | Deal 3 damage. Add 1 Shiv to your hand. | 5 damage |
 | Supply Run | 1 | Skill | Uncommon | Gain 6 Block. Adopt 1 Kitty. Add 1 Shiv to your hand. | 9 Block |
+| Junk Wall | 1 | Skill | Uncommon | Gain 4 Block, plus 2 for each Shiv in your hand. | 7 base Block |
+| Tool Belt | 0 | Skill | Uncommon | Ethereal. Add 2 Shivs to your hand. | 3 Shivs |
+| Kitty Frenzy | 1 | Skill | Uncommon | Your Kitties scratch 2 times. | 3 times |
+| Alley Cat | 1 | Attack | Uncommon | Deal 5 damage, plus 2 for each Kitty. | 3 per Kitty |
+| Taped Glasses | 1 | Skill | Uncommon | Gain 8 Block. Draw 1 card. | 11 Block |
+| Cart Rodeo | 2 | Attack | Uncommon | Deal 14 damage. Adopt 1 Kitty. | 18 damage |
+| Spare Room | 1 | Skill | Uncommon | Every other player gains 6 Block (you do when alone). Adopt 1 Kitty. | 9 Block |
 | Crazy Cat Man | 2 | Power | Rare | At the start of your turn, adopt 1 Kitty. | Costs 1 |
 | Full House | 1 | Skill | Rare | Adopt Kitties until you have 7. Exhaust. | Costs 0 |
 | Stampede | 2 | Attack | Rare | Deal 10 damage to ALL enemies. Your Kitties scratch twice. Exhaust. | 14 damage |
