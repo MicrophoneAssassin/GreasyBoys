@@ -1,10 +1,10 @@
 # GreasyBoys — Slay the Spire 2 character mod
 
-A private co-op fan mod (the user + a friend) adding four Trailer Park Boys–themed characters:
+A co-op fan mod (the user + a friend) adding four Trailer Park Boys–themed characters:
 **Ricky, Julian, Bubbles, J-Roc**. Forked on 2026-12-04 from the user's first mod, **OddCompany**
 (`C:\Users\casey\Documents\Mods\OddCompany` — leave it untouched unless asked).
 
-Repo: https://github.com/MicrophoneAssassin/GreasyBoys (private, branch `main`). Git identity is
+Repo: https://github.com/MicrophoneAssassin/GreasyBoys (public since 2026-12-04, branch `main`). Git identity is
 set per-repo to the GitHub no-reply address. Machine-specific `Directory.Build.props` is ignored;
 `Directory.Build.props.example` is the template.
 
@@ -78,7 +78,7 @@ guesses (`REST_SCALE`/`SHOP_SCALE` in that script; rerun it and rebuild to tune)
   release titled `GreasyBoys X.Y.Z`. User's rules: **no "v" prefix on versions** (manifest, tags,
   titles, zips), and the **codename appears only in the release notes** ("**Codename:** Name"),
   nowhere else, but every release still needs one. `-DryRun` builds and zips only; `-Draft`
-  publishes as draft. The repo is private, so only collaborators can download releases.
+  publishes as draft. The repo is public (since 2026-12-04), so anyone with the link can download releases.
 
 ## Layout
 - `GreasyBoysCode/Character/` — `GreasyCharacterBase` (art loading, select bg, `DecorateVisuals`
