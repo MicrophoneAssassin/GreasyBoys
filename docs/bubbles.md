@@ -68,6 +68,14 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 | Foster Home | 1 | Skill | Uncommon | Adopt 3 Kitties. Exhaust. | Adopt 4 |
 | Cat Pile | 2 | Skill | Uncommon | You and every other player gain 9 Block. | 12 Block |
 | Recycling | 1 | Power | Uncommon | Whenever you play a Shiv, gain 2 Block. | 3 Block |
+| New Litter | X | Skill | Uncommon | Adopt X Kitties. | X + 1 |
+| Toolbox | 1 | Skill | Uncommon | Add 3 Shivs to your hand. | 4 Shivs |
+| Group Patch | 1 | Skill | Uncommon | You and every other player gain 5 Block plus 1 per Kitty. | 7 base Block |
+| Snatch | 1 | Attack | Uncommon | Deal 7 damage. Draw 1 card. | 10 damage |
+| Blowtorch | 2 | Attack | Uncommon | Deal 6 damage to ALL enemies. Apply 1 Vulnerable to ALL enemies. | 9 damage |
+| Cat Door | 0 | Skill | Uncommon | Draw 1 card for every 2 Kitties. Exhaust. | No Exhaust |
+| Screwdriver | 0 | Attack | Uncommon | Deal 3 damage. Add 1 Shiv to your hand. | 5 damage |
+| Supply Run | 1 | Skill | Uncommon | Gain 6 Block. Adopt 1 Kitty. Add 1 Shiv to your hand. | 9 Block |
 | Crazy Cat Man | 2 | Power | Rare | At the start of your turn, adopt 1 Kitty. | Costs 1 |
 | Full House | 1 | Skill | Rare | Adopt Kitties until you have 7. Exhaust. | Costs 0 |
 | Stampede | 2 | Attack | Rare | Deal 10 damage to ALL enemies. Your Kitties scratch twice. Exhaust. | 14 damage |

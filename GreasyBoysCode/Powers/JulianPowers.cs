@@ -133,3 +133,17 @@ public sealed class LongGamePower : GreasyPower
         await CreatureCmd.GainBlock(Owner, cards * Amount, ValueProp.Unpowered, null);
     }
 }
+
+/// <summary>Organized: at the start of your turn, draw cards.</summary>
+public sealed class OrganizedPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player.Creature != Owner) return;
+        Flash();
+        await CardPileCmd.Draw(choiceContext, Amount, player);
+    }
+}

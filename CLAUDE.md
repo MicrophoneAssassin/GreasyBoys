@@ -32,10 +32,10 @@ On the One/Sound Check. Not yet checked in-game: the new commons, Flow meter pos
 
 | Character | State |
 |---|---|
-| **Ricky** | Done, awaiting the user's in-game test. Heat → Freak Out, Cheap Lighter relic, 48 cards, MS Paint card art, combat art + select background. |
-| **Julian** | Done (2026-12-04), awaiting the user's in-game test. Drink power (`Powers/JulianPowers.cs`), Plastic Cup relic, 48 cards (`Cards/JulianCards.cs`), MS Paint card art, combat art + select background. |
-| **Bubbles** | Done (2026-12-04), awaiting the user's in-game test. Kitties power (`Powers/BubblesPowers.cs`), The Shed relic, 48 cards (`Cards/BubblesCards.cs`), MS Paint card art, combat art + select background. |
-| **J-Roc** | Done (2026-12-04), awaiting the user's in-game test (class `JRoc`, id `GREASYBOYS-J_ROC`). Flow power + chain tracking (`Powers/JRocPowers.cs`, chain state in a `ConditionalWeakTable` reset by the Boombox relic each combat), 48 cards (`Cards/JRocCards.cs`; `JRocCard` in StarterCards glows when a card continues the chain), MS Paint card art, combat art + select background. |
+| **Ricky** | Done, awaiting the user's in-game test. Heat → Freak Out, Cheap Lighter relic, 56 cards, MS Paint card art, combat art + select background. |
+| **Julian** | Done (2026-12-04), awaiting the user's in-game test. Drink power (`Powers/JulianPowers.cs`), Plastic Cup relic, 56 cards (`Cards/JulianCards.cs`), MS Paint card art, combat art + select background. |
+| **Bubbles** | Done (2026-12-04), awaiting the user's in-game test. Kitties power (`Powers/BubblesPowers.cs`), The Shed relic, 56 cards (`Cards/BubblesCards.cs`), MS Paint card art, combat art + select background. |
+| **J-Roc** | Done (2026-12-04), awaiting the user's in-game test (class `JRoc`, id `GREASYBOYS-J_ROC`). Flow power + chain tracking (`Powers/JRocPowers.cs`, chain state in a `ConditionalWeakTable` reset by the Boombox relic each combat), 56 cards (`Cards/JRocCards.cs`; `JRocCard` in StarterCards glows when a card continues the chain), MS Paint card art, combat art + select background. |
 
 **Keep the docs current (user's standing request):** each character has a page,
 `docs/<key>.md` (`ricky`, `julian`, `bubbles`, `jroc`), linked from the README roster. Whenever a
@@ -71,7 +71,9 @@ Batch 3 done (unreleased): Path 3 core, 6 each (Ricky Grudge, Julian Retain, Bub
 `Shiv` tokens: `CombatState.CreateCard<Shiv>(player)` + `CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand,
 player)` + `CardCmd.PreviewCardPileAdd`, J-Roc hype); powers RevengePlot, NeverBackDown (read by GrudgePower),
 LongGame, Workshop, JunkyardKing, StagePresence (read by `Flow.Spend`). Batch 4 done (unreleased): 7 more Commons each (20 Commons per character now). Batch 5 done (unreleased): 7 Uncommons each; powers ScarTissue, Recycling, Echo (read by `Flow.Spend`).
-Next: batches 6–7, Uncommons.
+Batch 6 done (unreleased): 8 Uncommons each incl. one X-cost card each (`protected override bool
+HasEnergyCostX => true;`, base cost 0, `ResolveEnergyXValue()`, text says "X"); powers HardLiving, Organized,
+RhythmSection. Next: batch 7, last 7 Uncommons.
 
 **Next:** all four characters are built and released in 0.0.3. Get the user's in-game feedback and balance.
 

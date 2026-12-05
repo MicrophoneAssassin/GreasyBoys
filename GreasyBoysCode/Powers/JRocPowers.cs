@@ -185,3 +185,19 @@ public sealed class EchoPower : GreasyPower
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 }
+
+/// <summary>Rhythm Section: at the start of your turn, gain Block for each Flow.</summary>
+public sealed class RhythmSectionPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player.Creature != Owner) return;
+        var block = Flow.Get(Owner) * Amount;
+        if (block <= 0) return;
+        Flash();
+        await CreatureCmd.GainBlock(Owner, block, ValueProp.Unpowered, null);
+    }
+}

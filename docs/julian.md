@@ -71,6 +71,14 @@ one.
 | Ace in the Hole | 0 | Skill | Uncommon | Retain. Draw 2 cards. Exhaust. | Draw 3 |
 | Measured Response | 1 | Attack | Uncommon | Retain. Deal 7 damage. Gain 7 Block. | 9 / 9 |
 | Round on Me | 1 | Skill | Uncommon | Pour a Drink. Gain 5 Block. Every other player gains 6 Block. | 8 / 9 |
+| Open Bar | X | Skill | Uncommon | You and every other player gain 5 Block X times. | 7 Block |
+| Disarm | 1 | Skill | Uncommon | An enemy loses 2 Strength. Exhaust. | 3 Strength |
+| Steady Aim | 1 | Attack | Uncommon | Deal 10 damage. If you hold your Drink, apply 2 Vulnerable. | 13 damage |
+| Back Me Up | 1 | Skill | Uncommon | Gain 6 Block. Every other player gains 1 Strength. | 9 Block |
+| Organized | 2 | Power | Uncommon | At the start of your turn, draw 1 card. | Costs 1 |
+| Hold the Line | 2 | Skill | Uncommon | Retain. Gain 16 Block. | 21 Block |
+| Big Payoff | 2 | Attack | Uncommon | Retain. Deal 18 damage. | 24 damage |
+| Composure | 1 | Skill | Uncommon | Gain 5 Block, plus 3 for each other Retain card in your hand. | 8 base Block |
 | Steady Pour | 2 | Power | Rare | At the start of your turn, pour a Drink if you don't have one. | Costs 1 |
 | Last Call | 2 | Attack | Rare | Deal 15 damage. If you hold your Drink, spill it and deal 15 more. Exhaust. | 20 + 20 |
 | Cool Head | 1 | Skill | Rare | Double your Block. Exhaust. | No Exhaust |
