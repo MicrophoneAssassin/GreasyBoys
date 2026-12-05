@@ -120,25 +120,14 @@ public sealed class NeighborhoodWatchPower : GreasyPower
     }
 }
 
-/// <summary>Junkyard King: whenever you play a Shiv, a random enemy takes damage for each Kitty.</summary>
+/// <summary>Junkyard King: when your Go-Kart rams, it deals more damage for each Kitty riding along.</summary>
 public sealed class JunkyardKingPower : GreasyPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-
-    public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
-    {
-        if (cardPlay.Card.Owner?.Creature != Owner || cardPlay.Card is not MegaCrit.Sts2.Core.Models.Cards.Shiv) return;
-        var damage = Kitties.Get(Owner) * Amount;
-        var combat = Owner.CombatState;
-        var target = combat?.RunState.Rng.CombatTargets.NextItem(combat.HittableEnemies);
-        if (damage <= 0 || target == null) return;
-        Flash();
-        await CreatureCmd.Damage(context, target, damage, ValueProp.Unpowered, Owner, null, null);
-    }
 }
 
-/// <summary>Workshop: at the start of your turn, add Shivs to your hand.</summary>
+/// <summary>Workshop: at the start of your turn, add Parts to your Go-Kart.</summary>
 public sealed class WorkshopPower : GreasyPower
 {
     public override PowerType Type => PowerType.Buff;
@@ -146,29 +135,17 @@ public sealed class WorkshopPower : GreasyPower
 
     public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        if (player.Creature != Owner || Owner.CombatState is not { } combat) return;
+        if (player.Creature != Owner) return;
         Flash();
-        for (var i = 0; i < Amount; i++)
-        {
-            var shiv = combat.CreateCard<MegaCrit.Sts2.Core.Models.Cards.Shiv>(player);
-            var added = await CardPileCmd.AddGeneratedCardToCombat(shiv, PileType.Hand, player);
-            CardCmd.PreviewCardPileAdd(added);
-        }
+        await GoKart.AddParts(choiceContext, Owner, (int)Amount, null);
     }
 }
 
-/// <summary>Recycling: whenever you play a Shiv, gain Block.</summary>
+/// <summary>Recycling: whenever your Go-Kart rams, gain Block.</summary>
 public sealed class RecyclingPower : GreasyPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
-
-    public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
-    {
-        if (cardPlay.Card.Owner?.Creature != Owner || cardPlay.Card is not MegaCrit.Sts2.Core.Models.Cards.Shiv) return;
-        Flash();
-        await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Unpowered, null);
-    }
 }
 
 /// <summary>Night Shift: at the start of your turn, your Kitties scratch.</summary>
@@ -185,16 +162,68 @@ public sealed class NightShiftPower : GreasyPower
     }
 }
 
-/// <summary>Scrap Genius: at the start of your turn, add Shivs to your hand.</summary>
+/// <summary>Scrap Genius: your Go-Kart rams extra times.</summary>
 public sealed class ScrapGeniusPower : GreasyPower
 {
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
+}
 
-    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+// ---------------------------------------------------------------- Go-Kart (junk path)
+
+/// <summary>
+/// Bubbles' Go-Kart. The amount is its Parts (max <see cref="GoKart.MaxParts"/>). At the end of his turn it
+/// rams a random enemy for <see cref="GoKart.DamagePerPart"/> damage per Part.
+/// </summary>
+public sealed class GoKartPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side,
+        IEnumerable<Creature> participants)
     {
-        if (player.Creature != Owner) return;
+        if (side != Owner.Side || Owner.IsDead) return;
         Flash();
-        await GreasyBoys.GreasyBoysCode.Cards.BubblesJunk.AddShivs(player, (int)Amount);
+        await GoKart.Ram(choiceContext, Owner, 1 + (int)Owner.GetPowerAmount<ScrapGeniusPower>());
+    }
+}
+
+/// <summary>All Go-Kart changes and rams go through here so the cap and the junk powers always apply.</summary>
+public static class GoKart
+{
+    public const int MaxParts = 8;
+    public const int DamagePerPart = 2;
+
+    public static int Get(Creature creature) => (int)creature.GetPowerAmount<GoKartPower>();
+
+    /// <summary>Bolt Parts onto the Go-Kart, up to the cap. Returns how many were added.</summary>
+    public static async Task<int> AddParts(PlayerChoiceContext ctx, Creature creature, int amount, CardModel? source)
+    {
+        var added = Math.Min(amount, MaxParts - Get(creature));
+        if (added > 0)
+            await PowerCmd.Apply<GoKartPower>(ctx, creature, added, creature, source, false);
+        return added;
+    }
+
+    /// <summary>The Go-Kart rams a random enemy, <paramref name="times"/> times over.</summary>
+    public static async Task Ram(PlayerChoiceContext ctx, Creature creature, int times)
+    {
+        var combat = creature.CombatState;
+        var parts = Get(creature);
+        if (combat == null || parts <= 0) return;
+        var damage = parts * DamagePerPart
+            + Kitties.Get(creature) * (int)creature.GetPowerAmount<JunkyardKingPower>();
+        for (var i = 0; i < times; i++)
+        {
+            var target = combat.RunState.Rng.CombatTargets.NextItem(combat.HittableEnemies);
+            if (target == null) return;
+            await CreatureCmd.Damage(ctx, target, damage, ValueProp.Unpowered, creature, null, null);
+            if (creature.GetPower<RecyclingPower>() is { } recycling)
+            {
+                recycling.Flash();
+                await CreatureCmd.GainBlock(creature, recycling.Amount, ValueProp.Unpowered, null);
+            }
+        }
     }
 }

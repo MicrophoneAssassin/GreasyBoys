@@ -35,7 +35,17 @@ internal static class BubblesCardHelpers
 public abstract class BubblesKittyCard(int cost, CardType type, CardRarity rarity, TargetType target)
     : BubblesCard(cost, type, rarity, target)
 {
-    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<KittiesPower>()];
+    protected virtual bool UsesKart => false;
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => UsesKart
+        ? [HoverTipFactory.FromPower<KittiesPower>(), HoverTipFactory.FromPower<GoKartPower>()]
+        : [HoverTipFactory.FromPower<KittiesPower>()];
+}
+
+/// <summary>A Bubbles card that mentions the Go-Kart: shows its tooltip.</summary>
+public abstract class BubblesKartCard(int cost, CardType type, CardRarity rarity, TargetType target)
+    : BubblesCard(cost, type, rarity, target)
+{
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<GoKartPower>()];
 }
 
 // ---------------------------------------------------------------- Basic (starting deck)
@@ -368,83 +378,57 @@ public class HunkerDown() : BubblesKittyCard(2, CardType.Skill, CardRarity.Rare,
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(5);
 }
 
-// ---------------------------------------------------------------- Batch 3: junk path (base-game Shiv tokens)
+// ---------------------------------------------------------------- Batch 3: junk path (Go-Kart Parts, see GoKart in BubblesPowers)
 
-internal static class BubblesJunk
+
+/// <summary>Add Parts to the Go-Kart.</summary>
+public class ScrapMetal() : BubblesKartCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
-    /// <summary>Add Shivs to a player's hand (for powers, which have no card).</summary>
-    public static async Task AddShivs(MegaCrit.Sts2.Core.Entities.Players.Player player, int count)
-    {
-        if (player.Creature.CombatState is not { } combat) return;
-        for (var i = 0; i < count; i++)
-        {
-            var shiv = combat.CreateCard<MegaCrit.Sts2.Core.Models.Cards.Shiv>(player);
-            var added = await CardPileCmd.AddGeneratedCardToCombat(shiv, PileType.Hand, player);
-            CardCmd.PreviewCardPileAdd(added);
-        }
-    }
-
-    /// <summary>Add Shivs (the base game's 0-cost Exhaust token) to your hand.</summary>
-    public static async Task AddShivs(GreasyCard card, int count)
-    {
-        if (card.CombatState == null) return;
-        for (var i = 0; i < count; i++)
-        {
-            var shiv = card.CombatState.CreateCard<MegaCrit.Sts2.Core.Models.Cards.Shiv>(card.Owner);
-            var added = await CardPileCmd.AddGeneratedCardToCombat(shiv, PileType.Hand, card.Owner);
-            CardCmd.PreviewCardPileAdd(added);
-        }
-    }
-}
-
-/// <summary>Add Shivs to your hand.</summary>
-public class ScrapMetal() : BubblesCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
-{
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Shivs", 2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Parts", 2)];
     protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
-        => BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
-    protected override void OnUpgrade() => DynamicVars["Shivs"].UpgradeValueBy(1);
+        => GoKart.AddParts(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Parts"), this);
+    protected override void OnUpgrade() => DynamicVars["Parts"].UpgradeValueBy(1);
 }
 
-/// <summary>Deal damage. Add a Shiv to your hand.</summary>
-public class JunkToss() : BubblesCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+/// <summary>Deal damage. Add Parts to the Go-Kart.</summary>
+public class JunkToss() : BubblesKartCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new("Shivs", 1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new("Parts", 1)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         await BubblesCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
-        await BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
+        await GoKart.AddParts(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Parts"), this);
     }
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
 }
 
-/// <summary>Gain Block. Add a Shiv to your hand.</summary>
-public class SpareParts() : BubblesCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+/// <summary>Gain Block. Add Parts to the Go-Kart.</summary>
+public class SpareParts() : BubblesKartCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move), new("Shivs", 1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move), new("Parts", 1)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
-        await BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
+        await GoKart.AddParts(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Parts"), this);
     }
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
 }
 
-/// <summary>Free: draw a card, add a Shiv. Exhaust.</summary>
-public class Tinker() : BubblesCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+/// <summary>Free: draw a card, add a Part to the Go-Kart. Exhaust.</summary>
+public class Tinker() : BubblesKartCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1), new("Shivs", 1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1), new("Parts", 1)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
-        await BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
+        await GoKart.AddParts(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Parts"), this);
     }
-    protected override void OnUpgrade() => DynamicVars["Shivs"].UpgradeValueBy(1);
+    protected override void OnUpgrade() => DynamicVars["Parts"].UpgradeValueBy(1);
 }
 
-/// <summary>Power: at the start of your turn, add a Shiv to your hand.</summary>
-public class Workshop() : BubblesCard(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+/// <summary>Power: at the start of your turn, add Parts to the Go-Kart.</summary>
+public class Workshop() : BubblesKartCard(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WorkshopPower>(1)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
@@ -452,9 +436,10 @@ public class Workshop() : BubblesCard(1, CardType.Power, CardRarity.Uncommon, Ta
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
 
-/// <summary>Power: whenever you play a Shiv, a random enemy takes damage for each Kitty.</summary>
+/// <summary>Power: the Go-Kart deals more damage for each Kitty.</summary>
 public class JunkyardKing() : BubblesKittyCard(2, CardType.Power, CardRarity.Rare, TargetType.None)
 {
+    protected override bool UsesKart => true;
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<JunkyardKingPower>(1)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
         => await PowerCmd.Apply<JunkyardKingPower>(ctx, Owner.Creature, DynamicVars.Power<JunkyardKingPower>().BaseValue, Owner.Creature, this);
@@ -519,13 +504,13 @@ public class CardboardBox() : BubblesKittyCard(1, CardType.Skill, CardRarity.Com
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
 }
 
-/// <summary>Free: add a Shiv to your hand.</summary>
-public class PocketJunk() : BubblesCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+/// <summary>Free: add Parts to the Go-Kart.</summary>
+public class PocketJunk() : BubblesKartCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Shivs", 1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Parts", 1)];
     protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
-        => BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
-    protected override void OnUpgrade() => DynamicVars["Shivs"].UpgradeValueBy(1);
+        => GoKart.AddParts(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Parts"), this);
+    protected override void OnUpgrade() => DynamicVars["Parts"].UpgradeValueBy(1);
 }
 
 /// <summary>Deal damage. Apply Weak.</summary>
@@ -577,14 +562,14 @@ public class HardHat() : BubblesCard(1, CardType.Skill, CardRarity.Uncommon, Tar
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(4);
 }
 
-/// <summary>Hit ALL enemies. Add Shivs to your hand.</summary>
-public class ScrapStorm() : BubblesCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
+/// <summary>Hit ALL enemies. Add Parts to the Go-Kart.</summary>
+public class ScrapStorm() : BubblesKartCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new("Shivs", 2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new("Parts", 2)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         await BubblesCardHelpers.HitAll(this, ctx, play, DynamicVars.Damage.BaseValue);
-        await BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
+        await GoKart.AddParts(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Parts"), this);
     }
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
 }
@@ -610,8 +595,8 @@ public class CatPile() : BubblesCard(2, CardType.Skill, CardRarity.Uncommon, Tar
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
 }
 
-/// <summary>Power: whenever you play a Shiv, gain Block.</summary>
-public class Recycling() : BubblesCard(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+/// <summary>Power: whenever the Go-Kart rams, gain Block.</summary>
+public class Recycling() : BubblesKartCard(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<RecyclingPower>(2)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
@@ -634,13 +619,13 @@ public class NewLitter() : BubblesKittyCard(0, CardType.Skill, CardRarity.Uncomm
     protected override void OnUpgrade() => DynamicVars["Bonus"].UpgradeValueBy(1);
 }
 
-/// <summary>Add Shivs to your hand.</summary>
-public class Toolbox() : BubblesCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+/// <summary>Add Parts to the Go-Kart.</summary>
+public class Toolbox() : BubblesKartCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Shivs", 3)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Parts", 3)];
     protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
-        => BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
-    protected override void OnUpgrade() => DynamicVars["Shivs"].UpgradeValueBy(1);
+        => GoKart.AddParts(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Parts"), this);
+    protected override void OnUpgrade() => DynamicVars["Parts"].UpgradeValueBy(1);
 }
 
 /// <summary>You and every other player gain Block, plus more per Kitty.</summary>
@@ -693,54 +678,54 @@ public class CatDoor() : BubblesKittyCard(0, CardType.Skill, CardRarity.Uncommon
     protected override void OnUpgrade() => RemoveKeyword(CardKeyword.Exhaust);
 }
 
-/// <summary>Free: a small hit. Add a Shiv to your hand.</summary>
-public class Screwdriver() : BubblesCard(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+/// <summary>Free: a small hit. Add Parts to the Go-Kart.</summary>
+public class Screwdriver() : BubblesKartCard(0, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(3, ValueProp.Move), new("Shivs", 1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(3, ValueProp.Move), new("Parts", 1)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         await BubblesCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, vfx: "vfx/vfx_attack_slash");
-        await BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
+        await GoKart.AddParts(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Parts"), this);
     }
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2);
 }
 
-/// <summary>Gain Block. Adopt a Kitty. Add a Shiv to your hand.</summary>
+/// <summary>Gain Block. Adopt a Kitty. Add Parts to the Go-Kart.</summary>
 public class SupplyRun() : BubblesKittyCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move), new("Kitties", 1), new("Shivs", 1)];
+    protected override bool UsesKart => true;
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move), new("Kitties", 1), new("Parts", 1)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
         await Kitties.Adopt(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Kitties"), this);
-        await BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
+        await GoKart.AddParts(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Parts"), this);
     }
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
 }
 
 // ---------------------------------------------------------------- Batch 7: Uncommons (3 of 3)
 
-/// <summary>Gain Block, plus more for each Shiv in your hand.</summary>
-public class JunkWall() : BubblesCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+/// <summary>Gain Block, plus more for each Part on the Go-Kart.</summary>
+public class JunkWall() : BubblesKartCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(4, ValueProp.Move), new("PerShiv", 2)];
-    private int ShivsInHand() => CombatState == null ? 0
-        : PileType.Hand.GetPile(Owner).Cards.Count(c => c is MegaCrit.Sts2.Core.Models.Cards.Shiv);
-    protected override bool ShouldGlowGoldInternal => ShivsInHand() > 0;
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(4, ValueProp.Move), new("PerPart", 2)];
+    private int Parts() => Owner?.Creature == null ? 0 : GoKart.Get(Owner.Creature);
+    protected override bool ShouldGlowGoldInternal => Parts() > 0;
     protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
         => CreatureCmd.GainBlock(Owner.Creature,
-            DynamicVars.Block.BaseValue + ShivsInHand() * BubblesCardHelpers.Var(this, "PerShiv"), ValueProp.Move, play);
+            DynamicVars.Block.BaseValue + Parts() * BubblesCardHelpers.Var(this, "PerPart"), ValueProp.Move, play);
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
 }
 
-/// <summary>Free, Ethereal: add Shivs to your hand.</summary>
-public class ToolBelt() : BubblesCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+/// <summary>Free, Ethereal: add Parts to the Go-Kart.</summary>
+public class ToolBelt() : BubblesKartCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Shivs", 2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Parts", 2)];
     protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
-        => BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
-    protected override void OnUpgrade() => DynamicVars["Shivs"].UpgradeValueBy(1);
+        => GoKart.AddParts(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Parts"), this);
+    protected override void OnUpgrade() => DynamicVars["Parts"].UpgradeValueBy(1);
 }
 
 /// <summary>Your Kitties scratch several times.</summary>
@@ -811,8 +796,8 @@ public class NightShift() : BubblesKittyCard(2, CardType.Power, CardRarity.Rare,
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
 
-/// <summary>Power: at the start of your turn, add a Shiv to your hand.</summary>
-public class ScrapGenius() : BubblesCard(2, CardType.Power, CardRarity.Rare, TargetType.None)
+/// <summary>Power: at the start of your turn, add Parts to the Go-Kart.</summary>
+public class ScrapGenius() : BubblesKartCard(2, CardType.Power, CardRarity.Rare, TargetType.None)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<ScrapGeniusPower>(1)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
@@ -820,14 +805,14 @@ public class ScrapGenius() : BubblesCard(2, CardType.Power, CardRarity.Rare, Tar
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
 
-/// <summary>A huge hit. Add Shivs to your hand.</summary>
-public class ScrapCannon() : BubblesCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+/// <summary>A huge hit. Add Parts to the Go-Kart.</summary>
+public class ScrapCannon() : BubblesKartCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(20, ValueProp.Move), new("Shivs", 2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(20, ValueProp.Move), new("Parts", 2)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         await BubblesCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
-        await BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
+        await GoKart.AddParts(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Parts"), this);
     }
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(6);
 }

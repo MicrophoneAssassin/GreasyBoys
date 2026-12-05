@@ -22,7 +22,7 @@ Each character gets 2–3 paths, so card rewards can steer a run.
 |---|---|---|---|
 | Ricky | Heat → Freak Out burst | Self-damage: hurt yourself, get stronger | Grudge: counterattacks when hit |
 | Julian | Drink: Block and draw while holding it | Co-op support: protect and buff the team | Plan ahead: Retain and payoffs for held cards |
-| Bubbles | Kitty swarm | Team protection: Block for everyone, Kitties guard allies | Junk and tools: base-game Shiv tokens as scrap |
+| Bubbles | Kitty swarm | Team protection: Block for everyone, Kitties guard allies | Junk and tools: Parts for a Go-Kart that rams each turn |
 | J-Roc | Flow chains and Mic Drop finishers | Tempo: lots of 0-cost cards and draw | Hype: buff yourself and teammates as Flow builds |
 
 ## Variety to cover across the pool
