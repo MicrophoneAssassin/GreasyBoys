@@ -20,6 +20,11 @@ Cyrus test switch ON, by the user's choice), Gemini relic/orb art, own Strike/De
 swapped: Hothead Strike/Square Up, Steady Strike/Keep It Level, Wake the Kitties/Litter Shield,
 Freestyle/Rest Beat); Cyrus switch still ON.
 Each new release needs a new version and a codename from the user.
+**Unreleased on `main` since 0.0.5:** Replay counts once for the Flow chain (`IsFirstInSeries`);
+J-Roc Flow meter (`FlowMeter.cs`); Touch of Orobas upgrades for all four starters via
+`GetUpgradeReplacement()` on shared abstract bases (CheapLighter→Zippo, PlasticCup→BottomlessCup,
+TheShed→CatShelter, Boombox→SoundSystem; without an override the game offers Circlet), with Gemini
+icons. Not yet checked in-game: Flow meter position, upgraded relics, the Strike/Defend variants.
 
 | Character | State |
 |---|---|
