@@ -105,20 +105,21 @@ public static class Flow
     {
         var had = Get(creature);
         var keep = creature.HasPower<LegendStatusPower>() ? had / 2 : 0;
-        if (had > keep) await PowerCmd.Apply<FlowPower>(ctx, creature, -(had - keep), creature, source, false);
-        if (had > 0 && creature.GetPower<FireworksPower>() is { } fireworks && creature.CombatState is { } combat)
+        var spent = had - keep;
+        if (spent > 0) await PowerCmd.Apply<FlowPower>(ctx, creature, -spent, creature, source, false);
+        if (spent > 0 && creature.GetPower<FireworksPower>() is { } fireworks && creature.CombatState is { } combat)
         {
             fireworks.Flash();
             foreach (var e in combat.HittableEnemies.ToList())
-                await CreatureCmd.Damage(ctx, e, had * fireworks.Amount, ValueProp.Unpowered, creature, null, null);
+                await CreatureCmd.Damage(ctx, e, spent * fireworks.Amount, ValueProp.Unpowered, creature, null, null);
         }
-        if (had > 0 && creature.GetPower<StagePresencePower>() is { } stage)
+        if (spent > 0 && creature.GetPower<StagePresencePower>() is { } stage)
         {
             stage.Flash();
             foreach (var c in Team.All(creature))
-                await CreatureCmd.GainBlock(c, had * stage.Amount, ValueProp.Unpowered, null);
+                await CreatureCmd.GainBlock(c, spent * stage.Amount, ValueProp.Unpowered, null);
         }
-        if (had > 0 && creature.GetPower<EchoPower>() is { } echo && source?.Owner != null)
+        if (spent > 0 && creature.GetPower<EchoPower>() is { } echo && source?.Owner != null)
         {
             echo.Flash();
             await CardPileCmd.Draw(ctx, echo.Amount, source.Owner);

@@ -77,7 +77,7 @@ one.
 | Chain Spin | 2 | Attack | Uncommon | Deal 8 damage to ALL enemies twice. | 10 × 2 |
 | Ace in the Hole | 0 | Skill | Uncommon | Retain. Draw 2 cards. Exhaust. | Draw 3 |
 | Measured Response | 1 | Attack | Uncommon | Retain. Deal 7 damage. Gain 7 Block. | 9 / 9 |
-| Round on Me | 1 | Skill | Uncommon | Pour a Drink. Gain 5 Block. Every other player gains 6 Block. | 8 / 9 |
+| Round on Me | 1 | Skill | Uncommon | Pour a Drink. Gain 1 Energy. Every other player gains 6 Block. | 9 Block |
 | Open Bar | X | Skill | Uncommon | You and every other player gain 5 Block X times. | 7 Block |
 | Disarm | 1 | Skill | Uncommon | An enemy loses 2 Strength. Exhaust. | 3 Strength |
 | Steady Aim | 1 | Attack | Uncommon | Deal 10 damage. If you hold your Drink, apply 2 Vulnerable. | 13 damage |
@@ -107,7 +107,7 @@ one.
 | Iron Liver | 1 | Power | Rare | At the end of your turn, if you hold your Drink, gain 6 Block. | 9 Block |
 | Final Warning | 2 | Attack | Rare | Retain. Deal 12 damage. Apply 3 Weak. | 16 damage |
 | Grand Plan | 1 | Skill | Rare | Retain. Draw 4 cards. Exhaust. | Costs 0 |
-| Called It | 1 | Attack | Rare | Deal 6 damage, plus 6 for each other Retain card in your hand. | 8 per card |
+| Called It | 1 | Attack | Rare | Deal 10 damage. Draw 1 card for each other Retain card in your hand. | 14 damage |
 | Circle the Wagons | 2 | Skill | Rare | Retain. You and every other player gain 10 Block. Exhaust. | 14 Block |
 | Liquid Courage | 1 | Skill | Rare | If you hold your Drink, down it and gain 2 Strength. Otherwise, pour one. | 3 Strength |
 

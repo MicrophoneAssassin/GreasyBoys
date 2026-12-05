@@ -591,7 +591,7 @@ public class ScarTissue() : RickyCard(1, CardType.Power, CardRarity.Uncommon, Ta
 /// <summary>Lose HP. Deal damage twice.</summary>
 public class BleedingKnuckles() : RickyAttack(1, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move), new("HpLoss", 3)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7, ValueProp.Move), new("HpLoss", 3)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         await RickyHp.LoseHp(this, ctx, RickyCardHelpers.Var(this, "HpLoss"));
@@ -739,41 +739,42 @@ public class ToughGuyAct() : RickyCard(1, CardType.Skill, CardRarity.Uncommon, T
 
 // ---------------------------------------------------------------- Batch 7: Uncommons (3 of 3)
 
-/// <summary>Deal damage. Gain Heat.</summary>
+/// <summary>Deal damage. Draw a card. Gain Heat.</summary>
 public class KnuckleSandwich() : RickyAttack(1, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9, ValueProp.Move), new("HeatGain", 1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9, ValueProp.Move), new CardsVar(1), new("HeatGain", 1)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         await RickyCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
         await Heat.Gain(ctx, Owner.Creature, RickyCardHelpers.Var(this, "HeatGain"), this);
     }
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
 }
 
-/// <summary>Gain Heat. Apply Vulnerable.</summary>
-public class HeatedArgument() : RickyCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AnyEnemy)
+/// <summary>Gain Heat. Apply Vulnerable to ALL enemies.</summary>
+public class HeatedArgument() : RickyCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.AllEnemies)
 {
     protected override IEnumerable<DynamicVar> CanonicalVars => [new("HeatGain", 2), new PowerVar<VulnerablePower>(2)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         await Heat.Gain(ctx, Owner.Creature, RickyCardHelpers.Var(this, "HeatGain"), this);
-        if (play.Target != null)
-            await PowerCmd.Apply<VulnerablePower>(ctx, play.Target, DynamicVars.Power<VulnerablePower>().BaseValue, Owner.Creature, this);
+        foreach (var e in CombatState!.HittableEnemies.ToList())
+            await PowerCmd.Apply<VulnerablePower>(ctx, e, DynamicVars.Power<VulnerablePower>().BaseValue, Owner.Creature, this);
     }
     protected override void OnUpgrade() => DynamicVars.Power<VulnerablePower>().UpgradeValueBy(1);
 }
 
-/// <summary>Free: lose HP, deal damage.</summary>
+/// <summary>Free: lose HP, hit twice.</summary>
 public class BloodyNose() : RickyAttack(0, CardRarity.Uncommon, TargetType.AnyEnemy)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7, ValueProp.Move), new("HpLoss", 2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4, ValueProp.Move), new("HpLoss", 2)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         await RickyHp.LoseHp(this, ctx, RickyCardHelpers.Var(this, "HpLoss"));
-        await RickyCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+        await RickyCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, 2);
     }
-    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2);
 }
 
 /// <summary>Gain Block, plus more for each Grudge.</summary>
@@ -883,17 +884,17 @@ public class SettleTheScore() : RickyAttack(1, CardRarity.Rare, TargetType.AnyEn
     protected override void OnUpgrade() => DynamicVars["PerGrudge"].UpgradeValueBy(2);
 }
 
-/// <summary>Free: gain Energy, lose HP. Exhaust.</summary>
+/// <summary>Free: lose HP, gain Energy, draw cards.</summary>
 public class Rush() : RickyCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
-    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(2), new("HpLoss", 4)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1), new("HpLoss", 3), new CardsVar(2)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         await RickyHp.LoseHp(this, ctx, RickyCardHelpers.Var(this, "HpLoss"));
         await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
     }
-    protected override void OnUpgrade() => DynamicVars["HpLoss"].UpgradeValueBy(-2);
+    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1);
 }
 
 // ---------------------------------------------------------------- Batch 9: Rares (2 of 2)

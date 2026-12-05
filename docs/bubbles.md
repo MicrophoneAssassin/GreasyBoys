@@ -74,7 +74,7 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 | Tinker | 0 | Skill | Uncommon | Draw 1 card. Add 1 Part to your Go-Kart. Exhaust. | 2 Parts |
 | Workshop | 1 | Power | Uncommon | At the start of your turn, add 1 Part to your Go-Kart. | Costs 0 |
 | Hairball | 1 | Attack | Uncommon | Deal 8 damage. Apply 1 Vulnerable. | 11 damage |
-| Catnip | 1 | Skill | Uncommon | Your Kitties scratch twice. Exhaust. | Costs 0 |
+| Catnip | 0 | Skill | Uncommon | Your Kitties scratch. Gain 1 Energy. Exhaust. | Scratch twice |
 | Hard Hat | 1 | Skill | Uncommon | Gain 11 Block. | 15 Block |
 | Scrap Storm | 2 | Attack | Uncommon | Deal 6 damage to ALL enemies. Add 2 Parts to your Go-Kart. | 9 damage |
 | Foster Home | 1 | Skill | Uncommon | Adopt 3 Kitties. Exhaust. | Adopt 4 |
@@ -104,12 +104,12 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 | Scrap Genius | 2 | Power | Rare | Your Go-Kart rams 1 extra time at the end of your turn. | Costs 1 |
 | Scrap Cannon | 2 | Attack | Rare | Deal 20 damage. Add 2 Parts to your Go-Kart. | 26 damage |
 | Safe House | 2 | Skill | Rare | You and every other player gain 3 Block for each Kitty. Exhaust. | 4 per Kitty |
-| Lucky Cat | 1 | Skill | Rare | Draw 3 cards. Adopt 1 Kitty. | Draw 4 |
+| Lucky Cat | 0 | Skill | Rare | Gain 1 Energy. Draw 2 cards. Adopt 1 Kitty. Exhaust. | Draw 3 |
 | Tomcat | 1 | Attack | Rare | Deal 10 damage. Apply 1 Weak and 1 Vulnerable. | 14 damage |
 | Turbo | 2 | Power | Rare | Your Go-Kart deals 1 more damage per Part. | Costs 1 |
 | Full Rebuild | 2 | Skill | Rare | Fill your Go-Kart with Parts. Exhaust. | Costs 1 |
 | Floor It | 1 | Skill | Rare | Your Go-Kart rams now. | Costs 0 |
-| Catnado | 2 | Attack | Rare | Deal 2 damage to ALL enemies for each Kitty. | 3 per Kitty |
+| Catnado | 2 | Attack | Rare | Deal 3 damage to ALL enemies for each Kitty. Your Kitties scratch. | 4 per Kitty |
 | Pit Stop | 2 | Skill | Rare | Gain 8 Block. Add 2 Parts to your Go-Kart. Draw 1 card. | 11 Block |
 | Cat Cuddles | 1 | Power | Rare | At the start of your turn, gain 1 Block for each Kitty. | 2 per Kitty |
 

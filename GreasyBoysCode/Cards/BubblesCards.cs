@@ -545,12 +545,17 @@ public class Hairball() : BubblesCard(1, CardType.Attack, CardRarity.Uncommon, T
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
 }
 
-/// <summary>Your Kitties scratch twice. Exhaust.</summary>
-public class Catnip() : BubblesKittyCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+/// <summary>Free: your Kitties scratch. Gain Energy. Exhaust.</summary>
+public class Catnip() : BubblesKittyCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play) => Kitties.Scratch(ctx, Owner.Creature, 2);
-    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1), new("Rounds", 1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await Kitties.Scratch(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Rounds"));
+        await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars["Rounds"].UpgradeValueBy(1);
 }
 
 /// <summary>A lot of Block.</summary>
@@ -832,12 +837,14 @@ public class SafeHouse() : BubblesKittyCard(2, CardType.Skill, CardRarity.Rare, 
     protected override void OnUpgrade() => DynamicVars["PerKitty"].UpgradeValueBy(1);
 }
 
-/// <summary>Draw cards. Adopt a Kitty.</summary>
-public class LuckyCat() : BubblesKittyCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+/// <summary>Free: gain Energy, draw cards, adopt a Kitty. Exhaust.</summary>
+public class LuckyCat() : BubblesKittyCard(0, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(3), new("Kitties", 1)];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1), new CardsVar(2), new("Kitties", 1)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
+        await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
         await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
         await Kitties.Adopt(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Kitties"), this);
     }
@@ -888,15 +895,16 @@ public class FloorIt() : BubblesKartCard(1, CardType.Skill, CardRarity.Rare, Tar
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
 
-/// <summary>Hit ALL enemies for each Kitty.</summary>
+/// <summary>Hit ALL enemies for each Kitty. Your Kitties scratch.</summary>
 public class Catnado() : BubblesKittyCard(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new("PerKitty", 2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("PerKitty", 3)];
     protected override bool ShouldGlowGoldInternal => BubblesCardHelpers.KittyCount(this) >= 3;
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         var damage = Kitties.Get(Owner.Creature) * BubblesCardHelpers.Var(this, "PerKitty");
         if (damage > 0) await BubblesCardHelpers.HitAll(this, ctx, play, damage);
+        await Kitties.Scratch(ctx, Owner.Creature, 1);
     }
     protected override void OnUpgrade() => DynamicVars["PerKitty"].UpgradeValueBy(1);
 }
