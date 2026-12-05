@@ -105,6 +105,12 @@ public static class Flow
     {
         var had = Get(creature);
         if (had > 0) await PowerCmd.Apply<FlowPower>(ctx, creature, -had, creature, source, false);
+        if (had > 0 && creature.GetPower<StagePresencePower>() is { } stage)
+        {
+            stage.Flash();
+            foreach (var c in Team.All(creature))
+                await CreatureCmd.GainBlock(c, had * stage.Amount, ValueProp.Unpowered, null);
+        }
         return had;
     }
 }
@@ -159,4 +165,11 @@ public sealed class NoPausePower : GreasyPower
         Flash();
         await CreatureCmd.Damage(context, target, Amount, ValueProp.Unpowered, Owner, null, null);
     }
+}
+
+/// <summary>Stage Presence: whenever you spend Flow, you and every other player gain Block per Flow spent.</summary>
+public sealed class StagePresencePower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
 }

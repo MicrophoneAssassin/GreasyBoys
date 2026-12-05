@@ -1,3 +1,4 @@
+using MegaCrit.Sts2.Core.HoverTips;
 using BaseLib.Extensions;
 using BaseLib.Utils;
 using MegaCrit.Sts2.Core.Commands;
@@ -385,4 +386,78 @@ public class NothingToLose() : RickyAttack(2, CardRarity.Rare, TargetType.AnyEne
     protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
         => RickyCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue + RickyHp.Missing(this) / 2);
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(5);
+}
+
+// ---------------------------------------------------------------- Batch 3: Grudge path
+
+/// <summary>Gain Block. Gain Grudge.</summary>
+public class ComeAtMe() : RickyCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7, ValueProp.Move), new PowerVar<GrudgePower>(1)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<GrudgePower>()];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await PowerCmd.Apply<GrudgePower>(ctx, Owner.Creature, DynamicVars.Power<GrudgePower>().BaseValue, Owner.Creature, this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>Deal damage equal to your Block.</summary>
+public class ShoulderCharge() : RickyAttack(1, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(0, ValueProp.Move)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var block = Owner.Creature.Block;
+        if (block > 0) await RickyCardHelpers.Hit(this, ctx, play, block);
+    }
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Deal damage, plus more for each Grudge.</summary>
+public class Payback() : RickyAttack(1, CardRarity.Uncommon, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new("PerGrudge", 2)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<GrudgePower>()];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => RickyCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue
+            + (int)Owner.Creature.GetPowerAmount<GrudgePower>() * RickyCardHelpers.Var(this, "PerGrudge"));
+    protected override void OnUpgrade() => DynamicVars["PerGrudge"].UpgradeValueBy(1);
+}
+
+/// <summary>A lot of Block. Gain Grudge.</summary>
+public class BringItOn() : RickyCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(12, ValueProp.Move), new PowerVar<GrudgePower>(2)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<GrudgePower>()];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await PowerCmd.Apply<GrudgePower>(ctx, Owner.Creature, DynamicVars.Power<GrudgePower>().BaseValue, Owner.Creature, this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(4);
+}
+
+/// <summary>Power: at the start of your turn, gain Grudge.</summary>
+public class RevengePlot() : RickyCard(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<RevengePlotPower>(1)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<GrudgePower>()];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<RevengePlotPower>(ctx, Owner.Creature, DynamicVars.Power<RevengePlotPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Power: your Grudge hits back twice. Gain Grudge.</summary>
+public class NeverBackDown() : RickyCard(2, CardType.Power, CardRarity.Rare, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<GrudgePower>(2)];
+    protected override IEnumerable<IHoverTip> ExtraHoverTips => [HoverTipFactory.FromPower<GrudgePower>()];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await PowerCmd.Apply<NeverBackDownPower>(ctx, Owner.Creature, 1, Owner.Creature, this);
+        await PowerCmd.Apply<GrudgePower>(ctx, Owner.Creature, DynamicVars.Power<GrudgePower>().BaseValue, Owner.Creature, this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Power<GrudgePower>().UpgradeValueBy(2);
 }

@@ -367,3 +367,84 @@ public class HunkerDown() : BubblesKittyCard(2, CardType.Skill, CardRarity.Rare,
     }
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(5);
 }
+
+// ---------------------------------------------------------------- Batch 3: junk path (base-game Shiv tokens)
+
+internal static class BubblesJunk
+{
+    /// <summary>Add Shivs (the base game's 0-cost Exhaust token) to your hand.</summary>
+    public static async Task AddShivs(GreasyCard card, int count)
+    {
+        if (card.CombatState == null) return;
+        for (var i = 0; i < count; i++)
+        {
+            var shiv = card.CombatState.CreateCard<MegaCrit.Sts2.Core.Models.Cards.Shiv>(card.Owner);
+            var added = await CardPileCmd.AddGeneratedCardToCombat(shiv, PileType.Hand, card.Owner);
+            CardCmd.PreviewCardPileAdd(added);
+        }
+    }
+}
+
+/// <summary>Add Shivs to your hand.</summary>
+public class ScrapMetal() : BubblesCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Shivs", 2)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
+    protected override void OnUpgrade() => DynamicVars["Shivs"].UpgradeValueBy(1);
+}
+
+/// <summary>Deal damage. Add a Shiv to your hand.</summary>
+public class JunkToss() : BubblesCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new("Shivs", 1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await BubblesCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+        await BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Gain Block. Add a Shiv to your hand.</summary>
+public class SpareParts() : BubblesCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move), new("Shivs", 1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>Free: draw a card, add a Shiv. Exhaust.</summary>
+public class Tinker() : BubblesCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1), new("Shivs", 1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+        await BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
+    }
+    protected override void OnUpgrade() => DynamicVars["Shivs"].UpgradeValueBy(1);
+}
+
+/// <summary>Power: at the start of your turn, add a Shiv to your hand.</summary>
+public class Workshop() : BubblesCard(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<WorkshopPower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<WorkshopPower>(ctx, Owner.Creature, DynamicVars.Power<WorkshopPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Power: whenever you play a Shiv, a random enemy takes damage for each Kitty.</summary>
+public class JunkyardKing() : BubblesKittyCard(2, CardType.Power, CardRarity.Rare, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<JunkyardKingPower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<JunkyardKingPower>(ctx, Owner.Creature, DynamicVars.Power<JunkyardKingPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}

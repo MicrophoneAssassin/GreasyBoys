@@ -378,3 +378,77 @@ public class Mixtape() : JRocCard(1, CardType.Skill, CardRarity.Rare, TargetType
     }
     protected override void OnUpgrade() => DynamicVars["HandSize"].UpgradeValueBy(2);
 }
+
+// ---------------------------------------------------------------- Batch 3: hype path
+
+/// <summary>Gain Flow. You and every other player gain Block.</summary>
+public class CrowdWork() : JRocFlowCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(4, ValueProp.Move), new("FlowGain", 1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await Flow.Gain(ctx, Owner.Creature, JRocCardHelpers.Var(this, "FlowGain"), this);
+        foreach (var c in Team.All(Owner.Creature))
+            await CreatureCmd.GainBlock(c, DynamicVars.Block.BaseValue, ValueProp.Move, play);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2);
+}
+
+/// <summary>Deal damage, plus more for each Flow (doesn't spend it).</summary>
+public class TurnItUp() : JRocFlowCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7, ValueProp.Move), new("PerFlow", 1)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => JRocCardHelpers.Hit(this, ctx, play,
+            DynamicVars.Damage.BaseValue + Flow.Get(Owner.Creature) * JRocCardHelpers.Var(this, "PerFlow"));
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>You and every other player gain Block for each Flow (doesn't spend it).</summary>
+public class BringTheCrowd() : JRocFlowCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("PerFlow", 2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var block = Flow.Get(Owner.Creature) * JRocCardHelpers.Var(this, "PerFlow");
+        if (block <= 0) return;
+        foreach (var c in Team.All(Owner.Creature)) await CreatureCmd.GainBlock(c, block, ValueProp.Move, play);
+    }
+    protected override void OnUpgrade() => DynamicVars["PerFlow"].UpgradeValueBy(1);
+}
+
+/// <summary>Power: whenever you spend Flow, you and every other player gain Block per Flow spent.</summary>
+public class StagePresence() : JRocFlowCard(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StagePresencePower>(2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<StagePresencePower>(ctx, Owner.Creature, DynamicVars.Power<StagePresencePower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => DynamicVars.Power<StagePresencePower>().UpgradeValueBy(1);
+}
+
+/// <summary>Finisher: gain Energy for every 2 Flow; lose all Flow.</summary>
+public class PassTheMic() : JRocFinisher(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(0)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var flow = await Flow.Spend(ctx, Owner.Creature, this);
+        if (flow / 2 > 0) await PlayerCmd.GainEnergy(flow / 2, Owner);
+        if (DynamicVars.Cards.BaseValue > 0) await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1);
+}
+
+/// <summary>Finisher: you and every other player gain Strength for every 2 Flow; lose all Flow. Exhaust.</summary>
+public class Headliner() : JRocFinisher(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var strength = await Flow.Spend(ctx, Owner.Creature, this) / 2;
+        if (strength <= 0) return;
+        foreach (var c in Team.All(Owner.Creature))
+            await PowerCmd.Apply<StrengthPower>(ctx, c, strength, Owner.Creature, this);
+    }
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}

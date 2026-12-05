@@ -42,6 +42,8 @@ damages you through your Block, gain 2 Heat.
 | Bottle Smash | 0 | Attack | Common | Lose 2 HP. Deal 7 damage. | 10 damage |
 | Reckless Swing | 1 | Attack | Common | Lose 3 HP. Deal 12 damage. | 16 damage |
 | Walk It Off | 1 | Skill | Common | Gain 8 Block. Gain 1 Heat. | 11 Block |
+| Come At Me | 1 | Skill | Common | Gain 7 Block. Gain 1 Grudge. | 10 Block |
+| Shoulder Charge | 1 | Attack | Common | Deal damage equal to your Block. | Costs 0 |
 | Blow Up | 1 | Attack | Uncommon | Deal 2 damage to ALL enemies for each Heat you have. | 3 per Heat |
 | Bad Idea | 0 | Skill | Uncommon | Gain 2 Energy. Lose 4 HP. Exhaust. | Lose 2 HP |
 | About to Snap | 1 | Skill | Uncommon | Raise your Heat to 9. Exhaust. | Also gain 7 Block |
@@ -51,10 +53,14 @@ damages you through your Block, gain 2 Heat.
 | Bar Brawl | 2 | Attack | Uncommon | Lose 3 HP. Deal 9 damage to ALL enemies. Gain 2 Heat. | 12 damage |
 | Thick Skull | 1 | Power | Uncommon | Whenever you lose HP from one of your own cards, gain 1 Strength. | Costs 0 |
 | Last Legs | 1 | Skill | Uncommon | Gain 7 Block; twice as much below half HP. | 10 Block |
+| Payback | 1 | Attack | Uncommon | Deal 6 damage, plus 2 for each Grudge. | 3 per Grudge |
+| Bring It On | 2 | Skill | Uncommon | Gain 12 Block. Gain 2 Grudge. | 16 Block |
+| Revenge Plot | 1 | Power | Uncommon | At the start of your turn, gain 1 Grudge. | Costs 0 |
 | Total Meltdown | 2 | Attack | Rare | Lose all Heat. Deal 8 damage, plus 5 for each Heat lost. Exhaust. | 6 per Heat |
 | Hot Streak | 2 | Power | Rare | At the start of your turn, gain 2 Heat. | 3 Heat |
 | The Big Score | 3 | Attack | Rare | Deal 24 damage. Freak Out. | 30 damage |
 | Nothing to Lose | 2 | Attack | Rare | Deal 8 damage, plus 1 for every 2 HP you are missing. | 13 base damage |
+| Never Back Down | 2 | Power | Rare | Your Grudge hits back twice. Gain 2 Grudge. | 4 Grudge |
 
 **Card art**
 

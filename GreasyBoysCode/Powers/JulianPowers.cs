@@ -117,3 +117,19 @@ public sealed class RunTheParkPower : GreasyPower
         foreach (var c in Team.All(Owner)) await PowerCmd.Apply<StrengthPower>(choiceContext, c, Amount, Owner, null);
     }
 }
+
+/// <summary>The Long Game: at the start of your turn, gain Block for each card in your hand.</summary>
+public sealed class LongGamePower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player.Creature != Owner) return;
+        var cards = PileType.Hand.GetPile(player).Cards.Count;
+        if (cards == 0) return;
+        Flash();
+        await CreatureCmd.GainBlock(Owner, cards * Amount, ValueProp.Unpowered, null);
+    }
+}

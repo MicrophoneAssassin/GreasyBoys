@@ -104,7 +104,9 @@ public sealed class GrudgePower : GreasyPower
     {
         if (target != Owner || dealer == null || dealer == Owner || !props.IsPoweredAttack() || dealer.IsDead) return;
         Flash();
-        await CreatureCmd.Damage(choiceContext, dealer, Amount, ValueProp.Unpowered, Owner, null, null);
+        var hits = Owner.HasPower<NeverBackDownPower>() ? 2 : 1;
+        for (var i = 0; i < hits && !dealer.IsDead; i++)
+            await CreatureCmd.Damage(choiceContext, dealer, Amount, ValueProp.Unpowered, Owner, null, null);
     }
 }
 
@@ -135,4 +137,25 @@ public sealed class ThickSkullPower : GreasyPower
         Flash();
         await PowerCmd.Apply<StrengthPower>(choiceContext, Owner, Amount, Owner, null);
     }
+}
+
+/// <summary>Revenge Plot: at the start of your turn, gain Grudge.</summary>
+public sealed class RevengePlotPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player.Creature != Owner) return;
+        Flash();
+        await PowerCmd.Apply<GrudgePower>(choiceContext, Owner, Amount, Owner, null);
+    }
+}
+
+/// <summary>Never Back Down: your Grudge hits back twice.</summary>
+public sealed class NeverBackDownPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Single;
 }

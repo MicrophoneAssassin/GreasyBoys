@@ -7,10 +7,10 @@ Stock pools are roughly 20 Common, 35 Uncommon and 17 Rare plus basics; small po
 | Rarity | Target | Now (each) | Still to add (each) |
 |---|---|---|---|
 | Basic | 4 | 4 | 0 |
-| Common | 20 | 11 | 9 |
-| Uncommon | 34 | 9 | 25 |
-| Rare | 17 | 4 | 13 |
-| **Total** | **75** | **28** | **47** |
+| Common | 20 | 13 | 7 |
+| Uncommon | 34 | 12 | 22 |
+| Rare | 17 | 5 | 12 |
+| **Total** | **75** | **34** | **41** |
 
 Keep "Now" current after each batch.
 
@@ -22,7 +22,7 @@ Each character gets 2–3 paths, so card rewards can steer a run.
 |---|---|---|---|
 | Ricky | Heat → Freak Out burst | Self-damage: hurt yourself, get stronger | Grudge: counterattacks when hit |
 | Julian | Drink: Block and draw while holding it | Co-op support: protect and buff the team | Plan ahead: Retain and payoffs for held cards |
-| Bubbles | Kitty swarm | Team protection: Block for everyone, Kitties guard allies | Junk and tools: temporary scrap cards to play or Exhaust |
+| Bubbles | Kitty swarm | Team protection: Block for everyone, Kitties guard allies | Junk and tools: base-game Shiv tokens as scrap |
 | J-Roc | Flow chains and Mic Drop finishers | Tempo: lots of 0-cost cards and draw | Hype: buff yourself and teammates as Flow builds |
 
 ## Variety to cover across the pool
@@ -41,7 +41,7 @@ About 6–8 cards per character per batch: code, text, MS Paint art, docs, then 
 |---|---|---|
 | 1 | Two 0-cost cards each (Jackpot fix), seeding Path 2 | Done 2026-12-05 |
 | 2 | Path 2 core: 6 cards each | Done 2026-12-05 |
-| 3 | Path 3 core: 6 cards each | |
+| 3 | Path 3 core: 6 cards each | Done 2026-12-05 |
 | 4 | Remaining Commons | |
 | 5–7 | Uncommons across all paths, X-cost cards | |
 | 8–9 | Rares, path capstone Powers | |

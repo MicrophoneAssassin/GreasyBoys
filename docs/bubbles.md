@@ -40,6 +40,8 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 | Nuts and Bolts | 0 | Attack | Common | Deal 3 damage to ALL enemies. | 5 damage |
 | Shed Walls | 2 | Skill | Common | Gain 13 Block. | 17 Block |
 | Guard Cat | 1 | Skill | Common | Gain 6 Block. With 3+ Kitties, every other player gains 6 Block too. | 9 Block |
+| Scrap Metal | 1 | Skill | Common | Add 2 Shivs to your hand. | 3 Shivs |
+| Junk Toss | 1 | Attack | Common | Deal 6 damage. Add 1 Shiv to your hand. | 9 damage |
 | Sharp Claws | 1 | Power | Uncommon | Your Kitties deal 1 extra damage. | 2 extra |
 | Overprotective | 2 | Power | Uncommon | Whenever you or another player takes unblocked damage from an enemy, your Kitties scratch. | Costs 1 |
 | Catfight | 1 | Attack | Uncommon | Deal 2 damage to ALL enemies for each Kitty. | 3 per Kitty |
@@ -49,10 +51,14 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 | Duct Tape | 1 | Skill | Uncommon | Gain 6 Block. Next turn, gain 6 Block. | 8 / 8 |
 | Neighborhood Watch | 1 | Power | Uncommon | At the end of your turn, you and every other player gain 1 Block per Kitty. | Costs 0 |
 | Protective Instincts | 1 | Skill | Uncommon | Gain 7 Block. Your Kitties scratch. | 10 Block |
+| Spare Parts | 1 | Skill | Uncommon | Gain 6 Block. Add 1 Shiv to your hand. | 9 Block |
+| Tinker | 0 | Skill | Uncommon | Draw 1 card. Add 1 Shiv to your hand. Exhaust. | 2 Shivs |
+| Workshop | 1 | Power | Uncommon | At the start of your turn, add 1 Shiv to your hand. | Costs 0 |
 | Crazy Cat Man | 2 | Power | Rare | At the start of your turn, adopt 1 Kitty. | Costs 1 |
 | Full House | 1 | Skill | Rare | Adopt Kitties until you have 7. Exhaust. | Costs 0 |
 | Stampede | 2 | Attack | Rare | Deal 10 damage to ALL enemies. Your Kitties scratch twice. Exhaust. | 14 damage |
 | Hunker Down | 2 | Skill | Rare | You and every other player gain 14 Block. Adopt 2 Kitties. Exhaust. | 19 Block |
+| Junkyard King | 2 | Power | Rare | Whenever you play a Shiv, a random enemy takes 1 damage for each Kitty. | Costs 1 |
 
 **Card art**
 
