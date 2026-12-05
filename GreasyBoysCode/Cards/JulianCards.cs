@@ -190,6 +190,30 @@ public class GotYourBack() : JulianCard(1, CardType.Skill, CardRarity.Common, Ta
     }
 }
 
+/// <summary>Deal damage. Draw a card if holding the Drink.</summary>
+public class Backhand() : JulianDrinkBonusCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move), new CardsVar(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await JulianCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+        if (Drink.Has(Owner.Creature)) await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Gain a little Block. Draw cards.</summary>
+public class BusinessPlan() : JulianCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(3, ValueProp.Move), new CardsVar(2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1);
+}
+
 // ---------------------------------------------------------------- Uncommon
 
 /// <summary>Power: whenever your Drink spills, gain Strength.</summary>

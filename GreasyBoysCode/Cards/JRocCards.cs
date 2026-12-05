@@ -173,6 +173,33 @@ public class PumpItUp() : JRocFlowCard(1, CardType.Skill, CardRarity.Common, Tar
     protected override void OnUpgrade() => DynamicVars["FlowGain"].UpgradeValueBy(1);
 }
 
+/// <summary>Deal damage. If the last card was a Skill, gain extra Flow.</summary>
+public class OnTheOne() : JRocFlowCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7, ValueProp.Move), new("FlowGain", 1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        // Read before the Boombox records this card (it does so after OnPlay).
+        var afterSkill = Flow.LastType(Owner.Creature) == CardType.Skill;
+        await JRocCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+        if (afterSkill) await Flow.Gain(ctx, Owner.Creature, JRocCardHelpers.Var(this, "FlowGain"), this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Block and a card, outside the Flow chain.</summary>
+public class SoundCheck() : JRocFlowCard(1, CardType.Skill, CardRarity.Common, TargetType.Self), IFlowNeutral
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(4, ValueProp.Move), new CardsVar(1)];
+    protected override bool ShouldGlowGoldInternal => false;
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
 // ---------------------------------------------------------------- Uncommon
 
 /// <summary>Power: whenever you gain Flow, gain Block.</summary>

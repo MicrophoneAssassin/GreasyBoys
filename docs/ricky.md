@@ -37,6 +37,8 @@ damages you through your Block, gain 2 Heat.
 | Fistfight | 2 | Attack | Common | Deal 14 damage. Gain 2 Heat. | 18 damage |
 | Worked Up | 1 | Skill | Common | Lose 3 HP. Gain 4 Heat. | 6 Heat |
 | Trash Talk | 1 | Skill | Common | Apply 2 Vulnerable. Gain 2 Heat. | 3 Vulnerable |
+| Kick the Door In | 1 | Attack | Common | Deal 6 damage to ALL enemies. Gain 1 Heat. | 9 damage |
+| Smoke Break | 1 | Skill | Common | Gain 7 Block. Draw 1 card. | 10 Block |
 | Blow Up | 1 | Attack | Uncommon | Deal 2 damage to ALL enemies for each Heat you have. | 3 per Heat |
 | Bad Idea | 0 | Skill | Uncommon | Gain 2 Energy. Lose 4 HP. Exhaust. | Lose 2 HP |
 | About to Snap | 1 | Skill | Uncommon | Raise your Heat to 9. Exhaust. | Also gain 7 Block |

@@ -39,6 +39,8 @@ cards glow when there's Flow to spend).
 | Diss Track | 1 | Attack | Common | Deal 8 damage. Apply 1 Vulnerable. | 10 damage, 2 Vulnerable |
 | Keep It Moving | 1 | Skill | Common | Gain 7 Block. If the last card you played was an Attack, gain 1 more Flow. | 10 Block |
 | Pump It Up | 1 | Skill | Common | Gain 2 Flow. | 3 Flow |
+| On the One | 1 | Attack | Common | Deal 7 damage. If the last card you played was a Skill, gain 1 more Flow. | 10 damage |
+| Sound Check | 1 | Skill | Common | Gain 4 Block. Draw 1 card. Doesn't count for Flow. | 7 Block |
 | On Beat | 1 | Power | Uncommon | Whenever you gain Flow, gain 2 Block for each. | 3 Block |
 | Hype Man | 1 | Power | Uncommon | Whenever you gain Flow, deal 2 damage to a random enemy for each. | 3 damage |
 | Drop the Beat | 2 | Attack | Uncommon | Mic Drop. Deal 4 damage to ALL enemies, plus 2 for each Flow. Lose all Flow. | 3 per Flow |

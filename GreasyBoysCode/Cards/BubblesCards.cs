@@ -155,6 +155,27 @@ public class KittyTreats() : BubblesKittyCard(0, CardType.Skill, CardRarity.Comm
     protected override void OnUpgrade() => DynamicVars["Kitties"].UpgradeValueBy(1);
 }
 
+/// <summary>Fling a hubcap: hit ALL enemies.</summary>
+public class HubcapToss() : BubblesCard(1, CardType.Attack, CardRarity.Common, TargetType.AllEnemies)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => BubblesCardHelpers.HitAll(this, ctx, play, DynamicVars.Damage.BaseValue);
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Adopt a Kitty. Draw cards.</summary>
+public class FeedingTime() : BubblesKittyCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Kitties", 1), new CardsVar(2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await Kitties.Adopt(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Kitties"), this);
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars["Kitties"].UpgradeValueBy(1);
+}
+
 // ---------------------------------------------------------------- Uncommon
 
 /// <summary>Power: Kitties deal extra damage.</summary>

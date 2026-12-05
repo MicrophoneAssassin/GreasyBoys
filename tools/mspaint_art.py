@@ -1092,6 +1092,94 @@ def defend_j_roc(c):
         c.line([(176 + r, 112), (182 + r, 130), (176 + r, 148)], PURPLE, 2)
 
 
+# ---------------------------------------------------------------- extra commons (2 per character)
+
+def kick_the_door_in(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    c.poly([(150, 50), (190, 40), (195, 160), (155, 165)], fill=BROWN, outline=MAROON)
+    c.blob(185, 105, 3, fill=YELLOW)
+    ricky(c, 80, 165)
+    c.line([(95, 140), (148, 120)], BLACK, 4)
+    c.enemy(225, 140, 0.8, scared=True)
+    c.enemy(210, 80, 0.7, scared=True)
+    c.star(150, 115, 12)
+    c.text(10, 15, "BOOM", RED, 28, outline=BLACK)
+
+
+def smoke_break(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    ricky(c, 110, 165, angry=False)
+    c.line([(128, 112), (146, 108)], WHITE, 4)
+    c.blob(147, 108, 2, fill=ORANGE, outline=RED, w=1)
+    for k in range(4):
+        c.cloud(155 + k * 14, 95 - k * 18, 0.35 + k * 0.1, SILVER)
+    c.shield(45, 110, 0.9)
+    c.text(10, 15, "5 minutes", BLACK, 16)
+
+
+def backhand(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    julian(c, 90, 165)
+    c.arrow(105, 115, 160, 105, RED)
+    c.enemy(185, 120, 1.0, scared=True)
+    c.star(165, 100, 10)
+    c.card(30, 30, 0.6)
+    c.text(10, 10, "+1", BLACK, 16)
+
+
+def business_plan(c):
+    c.bucket(5, 5, TAN)
+    c.poly([(40, 30), (170, 30), (170, 140), (40, 140)], fill=WHITE, outline=BLACK)
+    c.line([(55, 120), (85, 95), (110, 105), (155, 50)], LIME, 3)
+    c.arrow(140, 60, 158, 45, LIME)
+    for y in (45, 60):
+        c.line([(55, y), (110, y)], GRAY, 2)
+    c.text(55, 145, "THE PLAN", NAVY, 18)
+    c.card(190, 60, 0.6)
+    c.card(205, 80, 0.6)
+
+
+def hubcap_toss(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    bubbles(c, 60, 165)
+    c.blob(140, 80, 18, fill=SILVER, outline=GRAY)
+    c.blob(140, 80, 7, fill=GRAY, outline=BLACK, w=1)
+    c.line([(95, 105), (120, 90)], GRAY, 2)
+    c.enemy(185, 140, 0.7, scared=True)
+    c.enemy(225, 125, 0.7, scared=True)
+    c.text(10, 15, "FRISBEE", BLUE, 22, outline=BLACK)
+
+
+def feeding_time(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    bubbles(c, 60, 165)
+    c.blob(140, 158, 22, 7, fill=RED, outline=MAROON)
+    for x in (130, 140, 150):
+        c.blob(x, 154, 3, fill=BROWN, outline=MAROON, w=1)
+    kitty(c, 115, 150, 0.7, ORANGE)
+    kitty(c, 175, 150, 0.7, SILVER)
+    kitty(c, 205, 150, 0.7, BLACK)
+    c.text(10, 15, "din din", BLACK, 18)
+
+
+def on_the_one(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    jroc(c, 80, 165)
+    c.slash(170, 100, 1.0)
+    c.enemy(190, 125, 1.0, scared=True)
+    notes(c, 30, 40, 3)
+    c.text(120, 15, "ONE!", RED, 26, outline=BLACK)
+
+
+def sound_check(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    micro(c, 70, 90, 1.2)
+    c.line([(70, 72), (70, 165)], BLACK, 3)
+    boombox(c, 160, 140, 0.9)
+    c.shield(200, 70, 0.8)
+    c.text(10, 15, "check 1 2", BLACK, 18)
+
+
 RECIPES = {f.__name__: f for f in (
     haymaker, big_plan, shove, flip_out, cool_down, fistfight, worked_up, trash_talk, blow_up, bad_idea,
     about_to_snap, seeing_red, grudge, total_meltdown, hot_streak, the_big_score,
@@ -1102,7 +1190,8 @@ RECIPES = {f.__name__: f for f in (
     mic_drop, hype_up, ad_lib, backup_dancer, double_time, diss_track, keep_it_moving, pump_it_up, on_beat,
     hype_man, drop_the_beat, fade_out, the_hook, platinum_record, grand_finale, in_the_zone,
     strike_ricky, defend_ricky, hothead_strike, square_up, strike_julian, defend_julian, steady_strike, keep_it_level, strike_bubbles, defend_bubbles, wake_the_kitties, litter_shield,
-    strike_j_roc, defend_j_roc, freestyle, rest_beat)}
+    strike_j_roc, defend_j_roc, freestyle, rest_beat,
+    kick_the_door_in, smoke_break, backhand, business_plan, hubcap_toss, feeding_time, on_the_one, sound_check)}
 
 
 def generic(c, char, card_type):
