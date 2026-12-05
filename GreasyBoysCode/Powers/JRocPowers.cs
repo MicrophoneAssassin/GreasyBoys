@@ -100,11 +100,18 @@ public static class Flow
         if (had > 0) await PowerCmd.Apply<FlowPower>(ctx, creature, -had, creature, null, false);
     }
 
-    /// <summary>Mic Drop: removes all Flow and returns how much there was.</summary>
+    /// <summary>Mic Drop: removes all Flow (half with Legend Status) and returns how much there was.</summary>
     public static async Task<int> Spend(PlayerChoiceContext ctx, Creature creature, CardModel? source)
     {
         var had = Get(creature);
-        if (had > 0) await PowerCmd.Apply<FlowPower>(ctx, creature, -had, creature, source, false);
+        var keep = creature.HasPower<LegendStatusPower>() ? had / 2 : 0;
+        if (had > keep) await PowerCmd.Apply<FlowPower>(ctx, creature, -(had - keep), creature, source, false);
+        if (had > 0 && creature.GetPower<FireworksPower>() is { } fireworks && creature.CombatState is { } combat)
+        {
+            fireworks.Flash();
+            foreach (var e in combat.HittableEnemies.ToList())
+                await CreatureCmd.Damage(ctx, e, had * fireworks.Amount, ValueProp.Unpowered, creature, null, null);
+        }
         if (had > 0 && creature.GetPower<StagePresencePower>() is { } stage)
         {
             stage.Flash();
@@ -200,4 +207,18 @@ public sealed class RhythmSectionPower : GreasyPower
         Flash();
         await CreatureCmd.GainBlock(Owner, block, ValueProp.Unpowered, null);
     }
+}
+
+/// <summary>Legend Status: Mic Drop leaves you with half your Flow.</summary>
+public sealed class LegendStatusPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Single;
+}
+
+/// <summary>Fireworks: whenever you Mic Drop, deal damage to ALL enemies for each Flow spent.</summary>
+public sealed class FireworksPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
 }
