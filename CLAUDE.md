@@ -51,6 +51,10 @@ Seen working in-game with the user's art. Text in `localization/eng/monsters.jso
 **Testing switch:** `TestingFlags.ForceCyrusFirst` in `Monsters/TestingPatches.cs` makes Cyrus the
 first Act 1 hallway fight. The user wants it ON for now (0.0.4 shipped with it on); ask before each release whether to turn it off.
 
+**Known bug (reported 2026-12-04, saved for later):** J-Roc shows up as the Ironclad at the shop and
+rest sites (the merchant/rest-site character visuals fall back to stock). Check whether the other three
+do the same.
+
 **Next:** all four characters are built and released in 0.0.3. Get the user's in-game feedback and balance.
 
 ### Pattern for a character
