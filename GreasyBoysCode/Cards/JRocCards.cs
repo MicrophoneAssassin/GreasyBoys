@@ -635,16 +635,17 @@ public class BattleRap() : JRocFlowCard(0, CardType.Attack, CardRarity.Uncommon,
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2);
 }
 
-/// <summary>Draw cards. Gain Flow.</summary>
-public class Sample() : JRocFlowCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+/// <summary>Free: gain Energy. Gain Flow. Exhaust.</summary>
+public class Sample() : JRocFlowCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2), new("FlowGain", 1)];
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1), new("FlowGain", 1)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
-        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+        await PlayerCmd.GainEnergy(DynamicVars.Energy.BaseValue, Owner);
         await Flow.Gain(ctx, Owner.Creature, JRocCardHelpers.Var(this, "FlowGain"), this);
     }
-    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1);
+    protected override void OnUpgrade() => DynamicVars["FlowGain"].UpgradeValueBy(1);
 }
 
 /// <summary>Deal damage. Apply Weak.</summary>
@@ -759,13 +760,15 @@ public class CrowdSurf() : JRocCard(2, CardType.Attack, CardRarity.Uncommon, Tar
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4);
 }
 
-/// <summary>Finisher: draw a card for each Flow; lose all Flow.</summary>
-public class CurtainCall() : JRocFinisher(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+/// <summary>Finisher: apply Weak to ALL enemies for every 2 Flow; lose all Flow.</summary>
+public class CurtainCall() : JRocFinisher(1, CardType.Skill, CardRarity.Uncommon, TargetType.AllEnemies)
 {
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
-        var flow = await Flow.Spend(ctx, Owner.Creature, this);
-        if (flow > 0) await CardPileCmd.Draw(ctx, flow, Owner);
+        var weak = await Flow.Spend(ctx, Owner.Creature, this) / 2;
+        if (weak <= 0) return;
+        foreach (var e in CombatState!.HittableEnemies.ToList())
+            await PowerCmd.Apply<WeakPower>(ctx, e, weak, Owner.Creature, this);
     }
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
@@ -780,15 +783,16 @@ public class HotTake() : JRocCard(0, CardType.Attack, CardRarity.Uncommon, Targe
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
 }
 
-/// <summary>You and every other player gain Strength. Exhaust.</summary>
-public class HypeTrain() : JRocCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+/// <summary>You and every other player gain Strength. Gain Flow. Exhaust.</summary>
+public class HypeTrain() : JRocFlowCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
 {
     public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(1)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<StrengthPower>(1), new("FlowGain", 2)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         foreach (var c in Team.All(Owner.Creature))
             await PowerCmd.Apply<StrengthPower>(ctx, c, DynamicVars.Power<StrengthPower>().BaseValue, Owner.Creature, this);
+        await Flow.Gain(ctx, Owner.Creature, JRocCardHelpers.Var(this, "FlowGain"), this);
     }
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
@@ -864,7 +868,7 @@ public class WorldTour() : JRocFinisher(2, CardType.Attack, CardRarity.Rare, Tar
 /// <summary>You and every other player gain Block. Gain Flow.</summary>
 public class StandingOvation() : JRocFlowCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
 {
-    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move), new("FlowGain", 2)];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(8, ValueProp.Move), new("FlowGain", 3)];
     protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
     {
         foreach (var c in Team.All(Owner.Creature))

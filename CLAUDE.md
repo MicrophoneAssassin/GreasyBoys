@@ -83,7 +83,12 @@ LegendStatus and Fireworks (both read by `Flow.Spend`). Batch 9 done (unreleased
 character in `Relics/PoolRelics.cs` (placeholder icons; Gemini icons can replace them via `tools/import_icon.py`) and 2 potions
 each in `Potions/GreasyPotions.cs` (`CustomPotionModel`: override `Rarity`/`Usage`/`TargetType`, `OnUse(PlayerChoiceContext,
 Creature?)`, `Owner` is the Player; text in `localization/eng/potions.json` `.title/.description`; art from
-`tools/make_potions.py`). The roadmap is complete; next is playtesting and balance.
+`tools/make_potions.py`). The roadmap is complete.
+**Review pass (2026-12-05, unreleased):** reworked near-duplicate cards (Bloody Nose, Rush, Heated Argument, Knuckle
+Sandwich, Called It, Catnado, Curtain Call, Sample, Hype Train, Standing Ovation); Bleeding Knuckles 8→7. Every character
+now has card energy (user's request): Ricky Bad Idea, Rush; Julian Quick Sip, Down It, Ten Steps Ahead, Bottoms Up, Round
+on Me; Bubbles Catnip, Lucky Cat; J-Roc Pass the Mic, Sample, Remix. `Flow.Spend` feeds Fireworks/Stage Presence/Echo the
+Flow actually spent (Legend Status keeps half). Next: playtesting and balance.
 
 **Next:** all four characters are built and released in 0.0.3. Get the user's in-game feedback and balance.
 

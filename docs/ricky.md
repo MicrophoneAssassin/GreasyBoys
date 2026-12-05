@@ -73,7 +73,7 @@ damages you through your Block, gain 2 Heat.
 | Losing It | 1 | Attack | Uncommon | Deal 5 damage; 3 times while Freaking Out. | 7 damage |
 | Tantrum | 2 | Attack | Uncommon | Deal 4 damage to ALL enemies 3 times. Gain 2 Heat. | 5 damage |
 | Scar Tissue | 1 | Power | Uncommon | Whenever you lose HP from one of your own cards, gain 3 Block. | 5 Block |
-| Bleeding Knuckles | 1 | Attack | Uncommon | Lose 3 HP. Deal 8 damage twice. | 10 × 2 |
+| Bleeding Knuckles | 1 | Attack | Uncommon | Lose 3 HP. Deal 7 damage twice. | 9 × 2 |
 | Second Wind | 1 | Skill | Uncommon | Gain 4 Block, plus 1 for every 3 HP you are missing. | 7 base Block |
 | Fuming | 0 | Skill | Uncommon | Gain 3 Heat. Exhaust. | 5 Heat |
 | Lash Out | 1 | Attack | Uncommon | Deal 2 damage to ALL enemies for each Grudge. | 3 per Grudge |
@@ -85,9 +85,9 @@ damages you through your Block, gain 2 Heat.
 | Grudge Match | 2 | Attack | Uncommon | Deal 12 damage. Gain 2 Grudge. | 16 damage |
 | Hot Hands | 1 | Skill | Uncommon | Gain 2 Block for each Heat. | 3 per Heat |
 | Tough Guy Act | 1 | Skill | Uncommon | Gain 7 Block. Apply 1 Weak to ALL enemies. | 10 Block |
-| Knuckle Sandwich | 1 | Attack | Uncommon | Deal 9 damage. Gain 1 Heat. | 12 damage |
-| Heated Argument | 1 | Skill | Uncommon | Gain 2 Heat. Apply 2 Vulnerable. | 3 Vulnerable |
-| Bloody Nose | 0 | Attack | Uncommon | Lose 2 HP. Deal 7 damage. | 10 damage |
+| Knuckle Sandwich | 1 | Attack | Uncommon | Deal 9 damage. Draw 1 card. Gain 1 Heat. | 12 damage |
+| Heated Argument | 1 | Skill | Uncommon | Gain 2 Heat. Apply 2 Vulnerable to ALL enemies. | 3 Vulnerable |
+| Bloody Nose | 0 | Attack | Uncommon | Lose 2 HP. Deal 4 damage twice. | 6 × 2 |
 | Bad Blood | 1 | Skill | Uncommon | Gain 4 Block, plus 3 for each Grudge. | 7 base Block |
 | Slow Burn | 1 | Skill | Uncommon | Ethereal. Gain 4 Heat. | 6 Heat |
 | Mad Dash | 1 | Attack | Uncommon | Lose 2 HP. Deal 7 damage to ALL enemies. | 10 damage |
@@ -102,7 +102,7 @@ damages you through your Block, gain 2 Heat.
 | Blind Rage | 2 | Attack | Rare | Deal 5 damage once for each Heat you have. | 7 damage |
 | Last Stand | 2 | Skill | Rare | Gain Block equal to your missing HP. Exhaust. | Costs 1 |
 | Settle the Score | 1 | Attack | Rare | Deal 6 damage, plus 4 for each Grudge. Lose all Grudge. | 6 per Grudge |
-| Rush | 0 | Skill | Rare | Lose 4 HP. Gain 2 Energy. Exhaust. | Lose 2 HP |
+| Rush | 0 | Skill | Rare | Lose 3 HP. Gain 1 Energy. Draw 2 cards. | Draw 3 |
 | Spite | 1 | Power | Rare | Whenever an enemy deals you unblocked damage, gain 1 Grudge. | Costs 0 |
 | Eruption | 2 | Attack | Rare | Lose all Heat. Deal 4 damage to ALL enemies for each Heat lost. | 5 per Heat |
 | Adrenaline | 1 | Skill | Rare | Lose 6 HP. Gain 3 Strength. Exhaust. | 4 Strength |

@@ -80,7 +80,7 @@ cards glow when there's Flow to spend).
 | Encore | 1 | Skill | Uncommon | Gain 1 Flow for each Attack in your hand. | Costs 0 |
 | Record Scratch | 1 | Attack | Uncommon | Deal 6 damage to ALL enemies. Gain 1 Flow. | 9 damage |
 | Battle Rap | X | Attack | Uncommon | Deal 6 damage X times. Gain 1 Flow. | 8 damage |
-| Sample | 1 | Skill | Uncommon | Draw 2 cards. Gain 1 Flow. | Draw 3 |
+| Sample | 0 | Skill | Uncommon | Gain 1 Energy. Gain 1 Flow. Exhaust. | 2 Flow |
 | Roast | 1 | Attack | Uncommon | Deal 6 damage. Apply 2 Weak. | 8 damage, 3 Weak |
 | Outro | 1 | Attack | Uncommon | Mic Drop. Deal 3 damage and gain 2 Block for each Flow. Lose all Flow. | 4 / 3 per Flow |
 | Rhythm Section | 1 | Power | Uncommon | At the start of your turn, gain 1 Block for each Flow. | 2 per Flow |
@@ -90,9 +90,9 @@ cards glow when there's Flow to spend).
 | Punchline | 1 | Attack | Uncommon | Deal 9 damage. Gain 1 Flow. | 12 damage |
 | Hold the Note | 1 | Skill | Uncommon | Retain. Gain 8 Block. Gain 1 Flow. | 11 Block |
 | Crowd Surf | 2 | Attack | Uncommon | Deal 11 damage to ALL enemies. | 15 damage |
-| Curtain Call | 1 | Skill | Uncommon | Mic Drop. Draw 1 card for each Flow. Lose all Flow. | Costs 0 |
+| Curtain Call | 1 | Skill | Uncommon | Mic Drop. Apply 1 Weak to ALL enemies for every 2 Flow. Lose all Flow. | Costs 0 |
 | Hot Take | 0 | Attack | Uncommon | Ethereal. Deal 6 damage. | 9 damage |
-| Hype Train | 1 | Skill | Uncommon | You and every other player gain 1 Strength. Exhaust. | Costs 0 |
+| Hype Train | 1 | Skill | Uncommon | You and every other player gain 1 Strength. Gain 2 Flow. Exhaust. | Costs 0 |
 | Ghostwriter | 1 | Skill | Uncommon | Gain 6 Block. Gain 2 Flow. | 3 Flow |
 | Platinum Record | 2 | Power | Rare | At the start of your turn, gain 2 Flow. | 3 Flow |
 | Grand Finale | 2 | Attack | Rare | Mic Drop. Deal 10 damage, plus 5 for each Flow. Lose all Flow. Exhaust. | 7 per Flow |
@@ -104,7 +104,7 @@ cards glow when there's Flow to spend).
 | Showstopper | 2 | Attack | Rare | Deal 3 damage 4 times. Gain 2 Flow. | 4 × 4 |
 | Remix | 0 | Skill | Rare | Gain 1 Energy for every 2 Flow. Doesn't count for Flow. Exhaust. | No Exhaust |
 | World Tour | 2 | Attack | Rare | Mic Drop. Deal 3 damage to ALL enemies for each Flow. Lose all Flow. | 4 per Flow |
-| Standing Ovation | 1 | Skill | Rare | You and every other player gain 6 Block. Gain 2 Flow. | 9 Block |
+| Standing Ovation | 1 | Skill | Rare | You and every other player gain 8 Block. Gain 3 Flow. | 11 Block |
 | Back to Back | 1 | Power | Rare | At the start of your turn, if you have 3 or more Flow, draw 1 card. | Draw 2 |
 | Pick It Back Up | 1 | Attack | Rare | Mic Drop. Deal 4 damage for each Flow. Lose all Flow, then gain 2 Flow. | 5 per Flow |
 | Hit Single | 2 | Attack | Rare | Deal 14 damage. Gain 2 Flow. | 18 damage |
