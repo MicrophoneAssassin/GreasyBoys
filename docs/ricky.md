@@ -39,11 +39,13 @@ damages you through your Block, gain 2 Heat.
 | Trash Talk | 1 | Skill | Common | Apply 2 Vulnerable. Gain 2 Heat. | 3 Vulnerable |
 | Kick the Door In | 1 | Attack | Common | Deal 6 damage to ALL enemies. Gain 1 Heat. | 9 damage |
 | Smoke Break | 1 | Skill | Common | Gain 7 Block. Draw 1 card. | 10 Block |
+| Bottle Smash | 0 | Attack | Common | Lose 2 HP. Deal 7 damage. | 10 damage |
 | Blow Up | 1 | Attack | Uncommon | Deal 2 damage to ALL enemies for each Heat you have. | 3 per Heat |
 | Bad Idea | 0 | Skill | Uncommon | Gain 2 Energy. Lose 4 HP. Exhaust. | Lose 2 HP |
 | About to Snap | 1 | Skill | Uncommon | Raise your Heat to 9. Exhaust. | Also gain 7 Block |
 | Seeing Red | 1 | Power | Uncommon | Whenever you Freak Out, gain 2 Strength. | 3 Strength |
 | Grudge | 1 | Power | Uncommon | Whenever an enemy attack damages you, deal 3 damage back to it. | 5 damage |
+| Rough Night | 0 | Skill | Uncommon | Lose 2 HP. Gain 2 Heat. Draw 1 card. | Draw 2 |
 | Total Meltdown | 2 | Attack | Rare | Lose all Heat. Deal 8 damage, plus 5 for each Heat lost. Exhaust. | 6 per Heat |
 | Hot Streak | 2 | Power | Rare | At the start of your turn, gain 2 Heat. | 3 Heat |
 | The Big Score | 3 | Attack | Rare | Deal 24 damage. Freak Out. | 30 damage |

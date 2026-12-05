@@ -200,6 +200,32 @@ public class SoundCheck() : JRocFlowCard(1, CardType.Skill, CardRarity.Common, T
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
 }
 
+/// <summary>Tempo path: a free hit that lands twice when it keeps the chain going.</summary>
+public class Beatbox() : JRocCard(0, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(3, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        // The Boombox records this card after OnPlay, so the chain still shows the previous card here.
+        var onBeat = Flow.ContinuesChain(Owner.Creature, CardType.Attack);
+        return JRocCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, onBeat ? 2 : 1);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2);
+}
+
+/// <summary>Tempo path: free Flow and a card. Exhaust (not when upgraded).</summary>
+public class ShoutOut() : JRocFlowCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("FlowGain", 1), new CardsVar(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await Flow.Gain(ctx, Owner.Creature, JRocCardHelpers.Var(this, "FlowGain"), this);
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => RemoveKeyword(CardKeyword.Exhaust);
+}
+
 // ---------------------------------------------------------------- Uncommon
 
 /// <summary>Power: whenever you gain Flow, gain Block.</summary>

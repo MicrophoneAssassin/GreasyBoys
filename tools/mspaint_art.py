@@ -1180,6 +1180,86 @@ def sound_check(c):
     c.text(10, 15, "check 1 2", BLACK, 18)
 
 
+# ---------------------------------------------------------------- batch 1: 0-cost cards
+
+def bottle_smash(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    ricky(c, 80, 165)
+    c.poly([(120, 95), (132, 95), (134, 125), (118, 125)], fill=LIME, outline=GREEN)
+    for x, y in ((150, 80), (165, 95), (145, 105), (170, 70)):
+        c.poly([(x, y), (x + 8, y + 3), (x + 2, y + 9)], fill=SKY, outline=GREEN, w=1)
+    c.enemy(195, 125, 0.9, scared=True)
+    c.drops(70, 95, 4, 12, RED)
+    c.text(10, 15, "SMASH", RED, 26, outline=BLACK)
+
+
+def rough_night(c):
+    c.bucket(5, 5, NAVY)
+    c.moon(200, 35)
+    c.star(40, 30, 5)
+    c.star(120, 20, 4)
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    ricky(c, 110, 165)
+    c.drops(100, 100, 5, 15, RED)
+    flame(c, 160, 150, 0.7)
+    c.text(10, 60, "ugh", WHITE, 20)
+
+
+def heads_up(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    julian(c, 70, 165)
+    guy(c, 170, 165, BLUE)
+    c.shield(120, 70, 0.7)
+    c.shield(200, 70, 0.7)
+    c.text(10, 15, "HEADS UP", RED, 22, outline=BLACK)
+
+
+def quick_sip(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    julian(c, 100, 165)
+    c.bolt(170, 60, 1.0)
+    c.text(10, 15, "just a sip", BLACK, 16)
+
+
+def nuts_and_bolts(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    bubbles(c, 50, 165)
+    for x, y in ((110, 70), (135, 95), (160, 60), (150, 120), (185, 85)):
+        c.blob(x, y, 5, fill=SILVER, outline=GRAY, w=1)
+    c.enemy(205, 140, 0.7, scared=True)
+    c.enemy(225, 95, 0.6, scared=True)
+    c.text(10, 15, "nuts & bolts", BLACK, 16)
+
+
+def look_out_boys(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    bubbles(c, 70, 165)
+    guy(c, 170, 165, RED)
+    kitty(c, 120, 160, 0.6, ORANGE)
+    c.shield(175, 60, 0.8)
+    c.shield(70, 50, 0.8)
+    c.text(10, 10, "LOOK OUT", RED, 20, outline=BLACK)
+
+
+def beatbox(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    jroc(c, 80, 165, mic=False)
+    notes(c, 120, 60, 3)
+    c.enemy(195, 125, 0.9, scared=True)
+    c.star(170, 110, 9)
+    c.star(180, 135, 9)
+    c.text(10, 15, "boots n cats", BLACK, 16)
+
+
+def shout_out(c):
+    c.line([(0, 168), (250, 166)], GREEN, 3)
+    jroc(c, 70, 165)
+    for k in range(3):
+        c.line([(110, 95 - k * 12), (150 + k * 20, 80 - k * 25)], PURPLE, 2)
+    c.card(185, 110, 0.6)
+    c.text(10, 15, "SHOUT OUT", PURPLE, 22, outline=BLACK)
+
+
 RECIPES = {f.__name__: f for f in (
     haymaker, big_plan, shove, flip_out, cool_down, fistfight, worked_up, trash_talk, blow_up, bad_idea,
     about_to_snap, seeing_red, grudge, total_meltdown, hot_streak, the_big_score,
@@ -1191,7 +1271,8 @@ RECIPES = {f.__name__: f for f in (
     hype_man, drop_the_beat, fade_out, the_hook, platinum_record, grand_finale, in_the_zone,
     strike_ricky, defend_ricky, hothead_strike, square_up, strike_julian, defend_julian, steady_strike, keep_it_level, strike_bubbles, defend_bubbles, wake_the_kitties, litter_shield,
     strike_j_roc, defend_j_roc, freestyle, rest_beat,
-    kick_the_door_in, smoke_break, backhand, business_plan, hubcap_toss, feeding_time, on_the_one, sound_check)}
+    kick_the_door_in, smoke_break, backhand, business_plan, hubcap_toss, feeding_time, on_the_one, sound_check,
+    bottle_smash, rough_night, heads_up, quick_sip, nuts_and_bolts, look_out_boys, beatbox, shout_out)}
 
 
 def generic(c, char, card_type):

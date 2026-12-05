@@ -214,6 +214,37 @@ public class BusinessPlan() : JulianCard(1, CardType.Skill, CardRarity.Common, T
     protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1);
 }
 
+/// <summary>Co-op support path: a little Block for you and every other player.</summary>
+public class HeadsUp() : JulianCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(3, ValueProp.Move), new("AllyBlock", 3)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        foreach (var mate in JulianCardHelpers.Teammates(this))
+            await CreatureCmd.GainBlock(mate, JulianCardHelpers.Var(this, "AllyBlock"), ValueProp.Move, play);
+    }
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Block.UpgradeValueBy(2);
+        DynamicVars["AllyBlock"].UpgradeValueBy(2);
+    }
+}
+
+/// <summary>Holding the Drink: gain Energy. Otherwise pour one. Exhaust.</summary>
+public class QuickSip() : JulianDrinkBonusCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new EnergyVar(1), new CardsVar(0)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        if (Drink.Has(Owner.Creature)) await PlayerCmd.GainEnergy(DynamicVars.Energy.IntValue, Owner);
+        else await Drink.Pour(ctx, Owner.Creature, this);
+        if (DynamicVars.Cards.BaseValue > 0) await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1);
+}
+
 // ---------------------------------------------------------------- Uncommon
 
 /// <summary>Power: whenever your Drink spills, gain Strength.</summary>
