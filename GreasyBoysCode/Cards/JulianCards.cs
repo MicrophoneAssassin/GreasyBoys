@@ -785,3 +785,82 @@ public class Composure() : JulianCard(1, CardType.Skill, CardRarity.Uncommon, Ta
             DynamicVars.Block.BaseValue + JulianHand.RetainCount(this) * JulianCardHelpers.Var(this, "PerCard"), ValueProp.Move, play);
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
 }
+
+// ---------------------------------------------------------------- Batch 7: Uncommons (3 of 3)
+
+/// <summary>Retain. Gain Block; draw a card while holding the Drink.</summary>
+public class EvenKeel() : JulianDrinkBonusCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(8, ValueProp.Move), new CardsVar(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        if (Drink.Has(Owner.Creature)) await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>Hit ALL enemies.</summary>
+public class CleanUp() : JulianCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => JulianCardHelpers.HitAll(this, ctx, play, DynamicVars.Damage.BaseValue);
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Free, Retain: draw cards.</summary>
+public class PocketMoney() : JulianCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(1)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1);
+}
+
+/// <summary>Deal damage. The enemy loses Strength.</summary>
+public class FirmHand() : JulianCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move), new("StrengthLoss", 1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await JulianCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+        if (play.Target is { IsAlive: true })
+            await PowerCmd.Apply<StrengthPower>(ctx, play.Target, -JulianCardHelpers.Var(this, "StrengthLoss"), Owner.Creature, this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Free, Ethereal: gain Block.</summary>
+public class LastRound() : JulianCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Ethereal];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>Hit twice; three times while holding the Drink.</summary>
+public class ShotGlass() : JulianDrinkBonusCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(5, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => JulianCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, Drink.Has(Owner.Creature) ? 3 : 2);
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2);
+}
+
+/// <summary>Retain. You and every other player gain Block.</summary>
+public class WatchYourBack() : JulianCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        foreach (var c in Team.All(Owner.Creature))
+            await CreatureCmd.GainBlock(c, DynamicVars.Block.BaseValue, ValueProp.Move, play);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(2);
+}

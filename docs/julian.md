@@ -79,6 +79,13 @@ one.
 | Hold the Line | 2 | Skill | Uncommon | Retain. Gain 16 Block. | 21 Block |
 | Big Payoff | 2 | Attack | Uncommon | Retain. Deal 18 damage. | 24 damage |
 | Composure | 1 | Skill | Uncommon | Gain 5 Block, plus 3 for each other Retain card in your hand. | 8 base Block |
+| Even Keel | 1 | Skill | Uncommon | Retain. Gain 8 Block. If you hold your Drink, draw 1 card. | 11 Block |
+| Clean Up | 1 | Attack | Uncommon | Deal 8 damage to ALL enemies. | 11 damage |
+| Pocket Money | 0 | Skill | Uncommon | Retain. Draw 1 card. | Draw 2 |
+| Firm Hand | 1 | Attack | Uncommon | Deal 8 damage. The enemy loses 1 Strength. | 11 damage |
+| Last Round | 0 | Skill | Uncommon | Ethereal. Gain 7 Block. | 10 Block |
+| Shot Glass | 1 | Attack | Uncommon | Deal 5 damage twice; 3 times if you hold your Drink. | 7 damage |
+| Watch Your Back | 1 | Skill | Uncommon | Retain. You and every other player gain 5 Block. | 7 Block |
 | Steady Pour | 2 | Power | Rare | At the start of your turn, pour a Drink if you don't have one. | Costs 1 |
 | Last Call | 2 | Attack | Rare | Deal 15 damage. If you hold your Drink, spill it and deal 15 more. Exhaust. | 20 + 20 |
 | Cool Head | 1 | Skill | Rare | Double your Block. Exhaust. | No Exhaust |

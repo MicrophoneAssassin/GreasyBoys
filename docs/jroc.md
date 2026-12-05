@@ -80,6 +80,13 @@ cards glow when there's Flow to spend).
 | Off Beat | 0 | Attack | Uncommon | Deal 5 damage. Doesn't count for Flow. | 8 damage |
 | Feature Verse | 1 | Attack | Uncommon | Deal 8 damage. Every other player gains 4 Block. | 11 damage |
 | Spit Bars | 2 | Attack | Uncommon | Deal 2 damage 6 times. | 3 × 6 |
+| Punchline | 1 | Attack | Uncommon | Deal 9 damage. Gain 1 Flow. | 12 damage |
+| Hold the Note | 1 | Skill | Uncommon | Retain. Gain 8 Block. Gain 1 Flow. | 11 Block |
+| Crowd Surf | 2 | Attack | Uncommon | Deal 11 damage to ALL enemies. | 15 damage |
+| Curtain Call | 1 | Skill | Uncommon | Mic Drop. Draw 1 card for each Flow. Lose all Flow. | Costs 0 |
+| Hot Take | 0 | Attack | Uncommon | Ethereal. Deal 6 damage. | 9 damage |
+| Hype Train | 1 | Skill | Uncommon | You and every other player gain 1 Strength. Exhaust. | Costs 0 |
+| Ghostwriter | 1 | Skill | Uncommon | Gain 6 Block. Gain 2 Flow. | 3 Flow |
 | Platinum Record | 2 | Power | Rare | At the start of your turn, gain 2 Flow. | 3 Flow |
 | Grand Finale | 2 | Attack | Rare | Mic Drop. Deal 10 damage, plus 5 for each Flow. Lose all Flow. Exhaust. | 7 per Flow |
 | In the Zone | 2 | Power | Rare | Playing the same card type twice in a row no longer resets your Flow. | Costs 1 |
