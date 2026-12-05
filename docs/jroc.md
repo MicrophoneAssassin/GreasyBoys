@@ -46,6 +46,13 @@ cards glow when there's Flow to spend).
 | Warm Up | 1 | Skill | Common | Draw 3 cards. | Draw 4 |
 | Crowd Work | 1 | Skill | Common | Gain 1 Flow. You and every other player gain 4 Block. | 6 Block |
 | Turn It Up | 1 | Attack | Common | Deal 7 damage, plus 1 for each Flow (doesn't spend it). | 10 damage |
+| Bass Drop | 2 | Attack | Common | Deal 15 damage. Gain 1 Flow. | 20 damage |
+| Interlude | 1 | Skill | Common | Gain 8 Block. Doesn't count for Flow. | 11 Block |
+| Cypher | 1 | Attack | Common | Deal 6 damage to ALL enemies. | 9 damage |
+| Drop It | 0 | Attack | Common | Mic Drop. Deal 2 damage for each Flow. Lose all Flow. | 3 per Flow |
+| Chorus | 1 | Skill | Common | Gain 6 Block. Every other player gains 3 Block. | 9 / 5 |
+| Name Drop | 0 | Skill | Common | Apply 1 Vulnerable. Draw 1 card. | 2 Vulnerable |
+| Hard Bars | 1 | Attack | Common | Deal 10 damage. | 14 damage |
 | On Beat | 1 | Power | Uncommon | Whenever you gain Flow, gain 2 Block for each. | 3 Block |
 | Hype Man | 1 | Power | Uncommon | Whenever you gain Flow, deal 2 damage to a random enemy for each. | 3 damage |
 | Drop the Beat | 2 | Attack | Uncommon | Mic Drop. Deal 4 damage to ALL enemies, plus 2 for each Flow. Lose all Flow. | 3 per Flow |

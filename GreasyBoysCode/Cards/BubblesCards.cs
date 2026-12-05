@@ -448,3 +448,87 @@ public class JunkyardKing() : BubblesKittyCard(2, CardType.Power, CardRarity.Rar
         => await PowerCmd.Apply<JunkyardKingPower>(ctx, Owner.Creature, DynamicVars.Power<JunkyardKingPower>().BaseValue, Owner.Creature, this);
     protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
 }
+
+// ---------------------------------------------------------------- Batch 4: remaining Commons
+
+/// <summary>Free: adopt a Kitty. Exhaust.</summary>
+public class PsstPsst() : BubblesKittyCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Kitties", 1)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => Kitties.Adopt(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Kitties"), this);
+    protected override void OnUpgrade() => DynamicVars["Kitties"].UpgradeValueBy(1);
+}
+
+/// <summary>Deal damage.</summary>
+public class WrenchThrow() : BubblesCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(9, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => BubblesCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Gain Block per Kitty; every other player gains a little.</summary>
+public class FixTheFence() : BubblesKittyCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move), new("PerKitty", 1), new("AllyBlock", 3)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature,
+            DynamicVars.Block.BaseValue + Kitties.Get(Owner.Creature) * BubblesCardHelpers.Var(this, "PerKitty"), ValueProp.Move, play);
+        foreach (var mate in Team.Others(Owner.Creature))
+            await CreatureCmd.GainBlock(mate, BubblesCardHelpers.Var(this, "AllyBlock"), ValueProp.Move, play);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>Deal damage twice; three times with lots of Kitties.</summary>
+public class Pounce() : BubblesKittyCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4, ValueProp.Move), new("KittiesNeeded", 5)];
+    private bool Enough => BubblesCardHelpers.KittyCount(this) >= BubblesCardHelpers.Var(this, "KittiesNeeded");
+    protected override bool ShouldGlowGoldInternal => Enough;
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => BubblesCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, Enough ? 3 : 2, "vfx/vfx_attack_slash");
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(1);
+}
+
+/// <summary>Gain Block. Adopt a Kitty.</summary>
+public class CardboardBox() : BubblesKittyCard(1, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(6, ValueProp.Move), new("Kitties", 1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await Kitties.Adopt(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Kitties"), this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>Free: add a Shiv to your hand.</summary>
+public class PocketJunk() : BubblesCard(0, CardType.Skill, CardRarity.Common, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Shivs", 1)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
+    protected override void OnUpgrade() => DynamicVars["Shivs"].UpgradeValueBy(1);
+}
+
+/// <summary>Deal damage. Apply Weak.</summary>
+public class RustyNail() : BubblesCard(1, CardType.Attack, CardRarity.Common, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new PowerVar<WeakPower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await BubblesCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, vfx: "vfx/vfx_attack_slash");
+        if (play.Target != null)
+            await PowerCmd.Apply<WeakPower>(ctx, play.Target, DynamicVars.Power<WeakPower>().BaseValue, Owner.Creature, this);
+    }
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(2);
+        DynamicVars.Power<WeakPower>().UpgradeValueBy(1);
+    }
+}

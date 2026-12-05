@@ -1646,6 +1646,194 @@ def headliner(c):
     jroc(c, 125, 165)
 
 
+# ---------------------------------------------------------------- batch 4: remaining Commons
+
+def _hit(c, who, label, color=RED, enemy=True):
+    _g(c); who(c, 70, 165)
+    if enemy:
+        c.enemy(195, 125, 0.9, scared=True); c.star(160, 105, 11)
+    c.text(10, 15, label, color, 22, outline=BLACK)
+
+
+def sucker_punch(c):
+    _hit(c, ricky, "SUCKER"); fist(c, 120, 115)
+
+
+def headbutt(c):
+    _hit(c, ricky, "BONK"); c.drops(70, 95, 4, 12, RED)
+
+
+def wild_swings(c):
+    _g(c); ricky(c, 60, 165)
+    for k in range(3):
+        c.slash(130 + k * 35, 90 + (k % 2) * 25, 0.8)
+    c.enemy(215, 140, 0.6, scared=True); c.enemy(190, 80, 0.6, scared=True)
+
+
+def blow_off_steam(c):
+    _g(c); ricky(c, 110, 165, angry=False)
+    for k in range(4):
+        c.cloud(90 + k * 15, 80 - k * 15, 0.4 + k * 0.1, WHITE)
+    c.card(200, 70, 0.6)
+    c.text(10, 15, "deep breath", BLACK, 16)
+
+
+def chip_on_shoulder(c):
+    _g(c); ricky(c, 110, 165)
+    c.poly([(125, 112), (140, 108), (138, 118)], fill=BROWN, outline=MAROON)
+    c.card(200, 70, 0.6)
+    c.text(10, 15, "I remember", BLACK, 16)
+
+
+def punch_the_wall(c):
+    _g(c)
+    c.poly([(150, 40), (240, 40), (240, 166), (150, 166)], fill=TAN, outline=GRAY)
+    c.line([(150, 100), (175, 90), (165, 115)], BLACK, 2)
+    ricky(c, 90, 165); fist(c, 140, 105)
+    c.text(10, 15, "OW", RED, 26, outline=BLACK)
+
+
+def hold_a_grudge(c):
+    _g(c); ricky(c, 90, 165)
+    c.shield(170, 100, 1.1)
+    c.cloud(60, 50, 0.7, WHITE); c.text(40, 43, "grr", RED, 16)
+
+
+def double_wrap(c):
+    _g(c); julian(c, 60, 165)
+    chain(c, 85, 110, 170, 100, 6); chain(c, 85, 120, 170, 125, 6)
+    c.enemy(200, 120, 0.9, scared=True)
+
+
+def fresh_pour(c):
+    c.bucket(5, 5, TAN)
+    drink(c, 125, 110, 1.6)
+    c.drops(125, 40, 5, 15, MAROON)
+    c.text(10, 160, "fresh one", BLACK, 18)
+
+
+def crowbar(c):
+    _hit(c, julian, "CROWBAR")
+    c.line([(90, 120), (150, 70)], GRAY, 6)
+
+
+def bide_time(c):
+    _g(c); julian(c, 110, 165)
+    c.shield(180, 90, 0.7)
+    c.text(10, 15, "patience", BLACK, 18)
+
+
+def stare_down(c):
+    _g(c); julian(c, 70, 165)
+    c.line([(90, 102), (180, 105)], RED, 1); c.line([(90, 104), (180, 115)], RED, 1)
+    c.enemy(195, 125, 0.9, scared=True)
+    c.text(10, 15, "...", BLACK, 26)
+
+
+def quick_jab(c):
+    _hit(c, julian, "jab", BLACK); fist(c, 115, 115)
+
+
+def calculated(c):
+    _g(c); julian(c, 70, 165)
+    c.slash(165, 95, 0.8); c.slash(180, 120, 0.8)
+    c.enemy(205, 125, 0.8, scared=True)
+    c.text(10, 15, "as planned", NAVY, 18)
+
+
+def psst_psst(c):
+    _g(c); bubbles(c, 70, 165)
+    kitty(c, 170, 155, 0.9, ORANGE)
+    c.text(100, 70, "psst psst", BLACK, 18)
+
+
+def wrench_throw(c):
+    _g(c); bubbles(c, 60, 165)
+    wrench(c, 120, 100, 160, 80)
+    c.enemy(200, 125, 0.9, scared=True)
+
+
+def fix_the_fence(c):
+    _g(c)
+    for x in range(20, 240, 25):
+        c.poly([(x, 165), (x + 12, 165), (x + 12, 90), (x + 6, 80), (x, 90)], fill=TAN, outline=BROWN)
+    bubbles(c, 125, 165, 0.8)
+
+
+def pounce(c):
+    _g(c); kitty(c, 100, 110, 1.3, ORANGE, mad=True)
+    c.arrow(60, 150, 95, 120, BLACK)
+    c.enemy(190, 130, 0.9, scared=True)
+    c.text(10, 15, "POUNCE", ORANGE, 24, outline=BLACK)
+
+
+def cardboard_box(c):
+    _g(c)
+    c.poly([(70, 165), (180, 165), (180, 110), (70, 110)], fill=BROWN, outline=MAROON)
+    c.poly([(70, 110), (55, 90), (115, 90), (125, 110)], fill=TAN, outline=MAROON)
+    kitty(c, 150, 108, 0.7, SILVER)
+
+
+def pocket_junk(c):
+    c.bucket(5, 5, TAN)
+    c.poly([(60, 60), (190, 60), (180, 150), (70, 150)], fill=TEAL, outline=BLACK)
+    c.poly([(110, 40), (140, 30), (135, 60)], fill=SILVER, outline=GRAY)
+    c.text(10, 160, "pocket junk", BLACK, 16)
+
+
+def rusty_nail(c):
+    _g(c); bubbles(c, 60, 165)
+    c.line([(120, 100), (170, 100)], BROWN, 4); c.line([(120, 95), (120, 105)], BROWN, 6)
+    c.enemy(200, 125, 0.9, scared=True)
+
+
+def bass_drop(c):
+    c.bucket(5, 5, PURPLE)
+    boombox(c, 125, 60, 1.1)
+    c.arrow(125, 85, 125, 135, YELLOW)
+    c.enemy(125, 150, 0.8, scared=True)
+    c.text(10, 160, "DROP", YELLOW, 22, outline=BLACK)
+
+
+def interlude(c):
+    _g(c); jroc(c, 90, 165, mic=False)
+    c.shield(170, 100, 1.0)
+    c.text(10, 15, "brb", BLACK, 20)
+
+
+def cypher(c):
+    _g(c); jroc(c, 125, 165)
+    for x in (40, 210):
+        c.enemy(x, 130, 0.7, scared=True)
+    notes(c, 60, 50, 4)
+
+
+def drop_it(c):
+    _g(c); jroc(c, 80, 165, mic=False)
+    micro(c, 150, 140, 1.0)
+    c.arrow(150, 90, 150, 125, BLACK)
+    c.text(10, 15, "drop it", PURPLE, 20)
+
+
+def chorus(c):
+    _g(c); jroc(c, 60, 165)
+    guy(c, 130, 165, PINK); guy(c, 195, 165, BLUE)
+    notes(c, 100, 40, 5)
+
+
+def name_drop(c):
+    _g(c); jroc(c, 70, 165)
+    c.text(110, 60, "you know who", PURPLE, 16)
+    c.enemy(200, 130, 0.8, scared=True)
+
+
+def hard_bars(c):
+    _g(c); jroc(c, 70, 165)
+    for k in range(3):
+        c.poly([(130, 60 + k * 25), (230, 60 + k * 25), (230, 72 + k * 25), (130, 72 + k * 25)], fill=GRAY, outline=BLACK)
+    c.text(10, 15, "BARS", RED, 26, outline=BLACK)
+
+
 RECIPES = {f.__name__: f for f in (
     haymaker, big_plan, shove, flip_out, cool_down, fistfight, worked_up, trash_talk, blow_up, bad_idea,
     about_to_snap, seeing_red, grudge, total_meltdown, hot_streak, the_big_score,
@@ -1660,7 +1848,8 @@ RECIPES = {f.__name__: f for f in (
     kick_the_door_in, smoke_break, backhand, business_plan, hubcap_toss, feeding_time, on_the_one, sound_check,
     bottle_smash, rough_night, heads_up, quick_sip, nuts_and_bolts, look_out_boys, beatbox, shout_out,
     reckless_swing, walk_it_off, bar_brawl, thick_skull, last_legs, nothing_to_lose, cover_fire, smooth_talk, team_meeting, lookout_duty, designated_driver, run_the_park, shed_walls, guard_cat, duct_tape, neighborhood_watch, protective_instincts, hunker_down, rapid_fire, warm_up, speed_rap, no_pause, double_up, mixtape,
-    come_at_me, shoulder_charge, payback, bring_it_on, revenge_plot, never_back_down, notes_for_later, wait_for_it, the_long_game, contingency_plan, cash_in, ten_steps_ahead, scrap_metal, junk_toss, spare_parts, tinker, workshop, junkyard_king, crowd_work, turn_it_up, bring_the_crowd, stage_presence, pass_the_mic, headliner)}
+    come_at_me, shoulder_charge, payback, bring_it_on, revenge_plot, never_back_down, notes_for_later, wait_for_it, the_long_game, contingency_plan, cash_in, ten_steps_ahead, scrap_metal, junk_toss, spare_parts, tinker, workshop, junkyard_king, crowd_work, turn_it_up, bring_the_crowd, stage_presence, pass_the_mic, headliner,
+    sucker_punch, headbutt, wild_swings, blow_off_steam, chip_on_shoulder, punch_the_wall, hold_a_grudge, double_wrap, fresh_pour, crowbar, bide_time, stare_down, quick_jab, calculated, psst_psst, wrench_throw, fix_the_fence, pounce, cardboard_box, pocket_junk, rusty_nail, bass_drop, interlude, cypher, drop_it, chorus, name_drop, hard_bars)}
 
 
 def generic(c, char, card_type):
