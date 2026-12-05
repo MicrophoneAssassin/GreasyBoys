@@ -177,3 +177,17 @@ public sealed class HeadOfSecurityPower : GreasyPower
             await CreatureCmd.GainBlock(c, Amount, ValueProp.Unpowered, null);
     }
 }
+
+/// <summary>Iron Liver: at the end of your turn, if you hold your Drink, gain Block.</summary>
+public sealed class IronLiverPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+    {
+        if (side != Owner.Side || Owner.IsDead || !Drink.Has(Owner)) return;
+        Flash();
+        await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Unpowered, null);
+    }
+}

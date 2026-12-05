@@ -98,6 +98,12 @@ cards glow when there's Flow to spend).
 | Remix | 0 | Skill | Rare | Gain 1 Energy for every 2 Flow. Doesn't count for Flow. Exhaust. | No Exhaust |
 | World Tour | 2 | Attack | Rare | Mic Drop. Deal 3 damage to ALL enemies for each Flow. Lose all Flow. | 4 per Flow |
 | Standing Ovation | 1 | Skill | Rare | You and every other player gain 6 Block. Gain 2 Flow. | 9 Block |
+| Back to Back | 1 | Power | Rare | At the start of your turn, if you have 3 or more Flow, draw 1 card. | Draw 2 |
+| Pick It Back Up | 1 | Attack | Rare | Mic Drop. Deal 4 damage for each Flow. Lose all Flow, then gain 2 Flow. | 5 per Flow |
+| Hit Single | 2 | Attack | Rare | Deal 14 damage. Gain 2 Flow. | 18 damage |
+| Studio Time | 1 | Skill | Rare | Gain 3 Flow. Draw 2 cards. Exhaust. | Draw 3 |
+| Spotlight | 1 | Skill | Rare | Gain 1 Strength for every 2 Flow (you keep your Flow). Exhaust. | Costs 0 |
+| Flow State | 2 | Attack | Rare | Deal 3 damage once for each Flow, plus 2 more times. | 4 damage |
 
 Note: a card's own Flow gain happens first, then the chain check. So Pump It Up played right after
 another Skill gains 2 Flow and then the chain breaks, resetting it to 0. Play it after an Attack.

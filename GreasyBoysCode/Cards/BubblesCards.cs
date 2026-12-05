@@ -857,3 +857,68 @@ public class Tomcat() : BubblesCard(1, CardType.Attack, CardRarity.Rare, TargetT
     }
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4);
 }
+
+// ---------------------------------------------------------------- Batch 9: Rares (2 of 2)
+
+/// <summary>Power: your Go-Kart deals more damage per Part.</summary>
+public class Turbo() : BubblesKartCard(2, CardType.Power, CardRarity.Rare, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<TurboPower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<TurboPower>(ctx, Owner.Creature, DynamicVars.Power<TurboPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Fill the Go-Kart with Parts. Exhaust.</summary>
+public class FullRebuild() : BubblesKartCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override bool ShouldGlowGoldInternal => Owner?.Creature != null && GoKart.Get(Owner.Creature) < GoKart.MaxParts;
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => GoKart.AddParts(ctx, Owner.Creature, GoKart.MaxParts, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Your Go-Kart rams now.</summary>
+public class FloorIt() : BubblesKartCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    protected override bool ShouldGlowGoldInternal => Owner?.Creature != null && GoKart.Get(Owner.Creature) > 0;
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => GoKart.Ram(ctx, Owner.Creature, 1);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Hit ALL enemies for each Kitty.</summary>
+public class Catnado() : BubblesKittyCard(2, CardType.Attack, CardRarity.Rare, TargetType.AllEnemies)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("PerKitty", 2)];
+    protected override bool ShouldGlowGoldInternal => BubblesCardHelpers.KittyCount(this) >= 3;
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var damage = Kitties.Get(Owner.Creature) * BubblesCardHelpers.Var(this, "PerKitty");
+        if (damage > 0) await BubblesCardHelpers.HitAll(this, ctx, play, damage);
+    }
+    protected override void OnUpgrade() => DynamicVars["PerKitty"].UpgradeValueBy(1);
+}
+
+/// <summary>Gain Block. Add Parts. Draw a card.</summary>
+public class PitStop() : BubblesKartCard(2, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(8, ValueProp.Move), new("Parts", 2), new CardsVar(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await GoKart.AddParts(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Parts"), this);
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>Power: at the start of your turn, gain Block for each Kitty.</summary>
+public class CatCuddles() : BubblesKittyCard(1, CardType.Power, CardRarity.Rare, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<CatCuddlesPower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<CatCuddlesPower>(ctx, Owner.Creature, DynamicVars.Power<CatCuddlesPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => DynamicVars.Power<CatCuddlesPower>().UpgradeValueBy(1);
+}

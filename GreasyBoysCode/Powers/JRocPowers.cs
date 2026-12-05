@@ -222,3 +222,17 @@ public sealed class FireworksPower : GreasyPower
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Counter;
 }
+
+/// <summary>Back to Back: at the start of your turn, if you have 3 or more Flow, draw cards.</summary>
+public sealed class BackToBackPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player.Creature != Owner || Flow.Get(Owner) < 3) return;
+        Flash();
+        await CardPileCmd.Draw(choiceContext, Amount, player);
+    }
+}

@@ -99,6 +99,12 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 | Safe House | 2 | Skill | Rare | You and every other player gain 3 Block for each Kitty. Exhaust. | 4 per Kitty |
 | Lucky Cat | 1 | Skill | Rare | Draw 3 cards. Adopt 1 Kitty. | Draw 4 |
 | Tomcat | 1 | Attack | Rare | Deal 10 damage. Apply 1 Weak and 1 Vulnerable. | 14 damage |
+| Turbo | 2 | Power | Rare | Your Go-Kart deals 1 more damage per Part. | Costs 1 |
+| Full Rebuild | 2 | Skill | Rare | Fill your Go-Kart with Parts. Exhaust. | Costs 1 |
+| Floor It | 1 | Skill | Rare | Your Go-Kart rams now. | Costs 0 |
+| Catnado | 2 | Attack | Rare | Deal 2 damage to ALL enemies for each Kitty. | 3 per Kitty |
+| Pit Stop | 2 | Skill | Rare | Gain 8 Block. Add 2 Parts to your Go-Kart. Draw 1 card. | 11 Block |
+| Cat Cuddles | 1 | Power | Rare | At the start of your turn, gain 1 Block for each Kitty. | 2 per Kitty |
 
 **Card art**
 

@@ -96,6 +96,12 @@ damages you through your Block, gain 2 Heat.
 | Last Stand | 2 | Skill | Rare | Gain Block equal to your missing HP. Exhaust. | Costs 1 |
 | Settle the Score | 1 | Attack | Rare | Deal 6 damage, plus 4 for each Grudge. Lose all Grudge. | 6 per Grudge |
 | Rush | 0 | Skill | Rare | Lose 4 HP. Gain 2 Energy. Exhaust. | Lose 2 HP |
+| Spite | 1 | Power | Rare | Whenever an enemy deals you unblocked damage, gain 1 Grudge. | Costs 0 |
+| Eruption | 2 | Attack | Rare | Lose all Heat. Deal 4 damage to ALL enemies for each Heat lost. | 5 per Heat |
+| Adrenaline | 1 | Skill | Rare | Lose 6 HP. Gain 3 Strength. Exhaust. | 4 Strength |
+| Beatdown | 2 | Attack | Rare | Deal 4 damage 5 times. | 5 × 5 |
+| Dig In | 2 | Skill | Rare | Gain 12 Block. Gain 3 Grudge. Exhaust. | 16 Block |
+| Ice Pack | 1 | Skill | Rare | Lose all Heat. Gain 4 Block for each Heat lost. | 5 per Heat |
 
 **Card art**
 

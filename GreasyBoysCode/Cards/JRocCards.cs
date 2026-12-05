@@ -873,3 +873,74 @@ public class StandingOvation() : JRocFlowCard(1, CardType.Skill, CardRarity.Rare
     }
     protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
 }
+
+// ---------------------------------------------------------------- Batch 9: Rares (2 of 2)
+
+/// <summary>Power: at the start of your turn, if you have 3+ Flow, draw a card.</summary>
+public class BackToBack() : JRocFlowCard(1, CardType.Power, CardRarity.Rare, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<BackToBackPower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<BackToBackPower>(ctx, Owner.Creature, DynamicVars.Power<BackToBackPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => DynamicVars.Power<BackToBackPower>().UpgradeValueBy(1);
+}
+
+/// <summary>Finisher: damage per Flow, then gain some Flow back.</summary>
+public class PickItBackUp() : JRocFinisher(1, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("PerFlow", 4), new("FlowGain", 2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var flow = await Flow.Spend(ctx, Owner.Creature, this);
+        if (flow > 0) await JRocCardHelpers.Hit(this, ctx, play, flow * JRocCardHelpers.Var(this, "PerFlow"));
+        await Flow.Gain(ctx, Owner.Creature, JRocCardHelpers.Var(this, "FlowGain"), this);
+    }
+    protected override void OnUpgrade() => DynamicVars["PerFlow"].UpgradeValueBy(1);
+}
+
+/// <summary>A big hit. Gain Flow.</summary>
+public class HitSingle() : JRocFlowCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(14, ValueProp.Move), new("FlowGain", 2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await JRocCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+        await Flow.Gain(ctx, Owner.Creature, JRocCardHelpers.Var(this, "FlowGain"), this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4);
+}
+
+/// <summary>Gain Flow. Draw cards. Exhaust.</summary>
+public class StudioTime() : JRocFlowCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("FlowGain", 3), new CardsVar(2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await Flow.Gain(ctx, Owner.Creature, JRocCardHelpers.Var(this, "FlowGain"), this);
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1);
+}
+
+/// <summary>Gain Strength for every 2 Flow (without spending it). Exhaust.</summary>
+public class Spotlight() : JRocCard(1, CardType.Skill, CardRarity.Rare, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override bool ShouldGlowGoldInternal => JRocCardHelpers.FlowOf(this) >= 2;
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var str = Flow.Get(Owner.Creature) / 2;
+        if (str > 0) await PowerCmd.Apply<StrengthPower>(ctx, Owner.Creature, str, Owner.Creature, this);
+    }
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Hit once for each Flow, plus 2 more times.</summary>
+public class FlowState() : JRocCard(2, CardType.Attack, CardRarity.Rare, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(3, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => JRocCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, Flow.Get(Owner.Creature) + 2, "vfx/vfx_attack_slash");
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(1);
+}
