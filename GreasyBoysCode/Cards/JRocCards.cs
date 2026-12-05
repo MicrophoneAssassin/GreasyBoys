@@ -536,3 +536,85 @@ public class HardBars() : JRocCard(1, CardType.Attack, CardRarity.Common, Target
         => JRocCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(4);
 }
+
+// ---------------------------------------------------------------- Batch 5: Uncommons (1 of 3)
+
+/// <summary>Gain Flow. Draw a card.</summary>
+public class Groove() : JRocFlowCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("FlowGain", 2), new CardsVar(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await Flow.Gain(ctx, Owner.Creature, JRocCardHelpers.Var(this, "FlowGain"), this);
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars["FlowGain"].UpgradeValueBy(1);
+}
+
+/// <summary>Deal damage; three times when it continues the chain.</summary>
+public class Triplet() : JRocCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(4, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var onBeat = Flow.ContinuesChain(Owner.Creature, CardType.Attack);
+        return JRocCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, onBeat ? 3 : 1, "vfx/vfx_attack_slash");
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(1);
+}
+
+/// <summary>Block and a card, outside the Flow chain.</summary>
+public class BSide() : JRocFlowCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self), IFlowNeutral
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(7, ValueProp.Move), new CardsVar(1)];
+    protected override bool ShouldGlowGoldInternal => false;
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>Power: whenever you spend Flow, draw cards.</summary>
+public class Echo() : JRocFlowCard(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<EchoPower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<EchoPower>(ctx, Owner.Creature, DynamicVars.Power<EchoPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Finisher: draw a card per Flow; lose all Flow.</summary>
+public class LastVerse() : JRocFinisher(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var flow = await Flow.Spend(ctx, Owner.Creature, this);
+        if (flow > 0) await CardPileCmd.Draw(ctx, flow, Owner);
+    }
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Gain Flow for each Attack in your hand.</summary>
+public class Encore() : JRocFlowCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        var attacks = PileType.Hand.GetPile(Owner).Cards.Count(c => c.Type == CardType.Attack);
+        if (attacks > 0) await Flow.Gain(ctx, Owner.Creature, attacks, this);
+    }
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Hit ALL enemies. Gain Flow.</summary>
+public class RecordScratch() : JRocFlowCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new("FlowGain", 1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await JRocCardHelpers.HitAll(this, ctx, play, DynamicVars.Damage.BaseValue);
+        await Flow.Gain(ctx, Owner.Creature, JRocCardHelpers.Var(this, "FlowGain"), this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}

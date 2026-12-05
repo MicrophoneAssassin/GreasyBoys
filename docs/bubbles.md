@@ -61,6 +61,13 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 | Spare Parts | 1 | Skill | Uncommon | Gain 6 Block. Add 1 Shiv to your hand. | 9 Block |
 | Tinker | 0 | Skill | Uncommon | Draw 1 card. Add 1 Shiv to your hand. Exhaust. | 2 Shivs |
 | Workshop | 1 | Power | Uncommon | At the start of your turn, add 1 Shiv to your hand. | Costs 0 |
+| Hairball | 1 | Attack | Uncommon | Deal 8 damage. Apply 1 Vulnerable. | 11 damage |
+| Catnip | 1 | Skill | Uncommon | Your Kitties scratch twice. Exhaust. | Costs 0 |
+| Hard Hat | 1 | Skill | Uncommon | Gain 11 Block. | 15 Block |
+| Scrap Storm | 2 | Attack | Uncommon | Deal 6 damage to ALL enemies. Add 2 Shivs to your hand. | 9 damage |
+| Foster Home | 1 | Skill | Uncommon | Adopt 3 Kitties. Exhaust. | Adopt 4 |
+| Cat Pile | 2 | Skill | Uncommon | You and every other player gain 9 Block. | 12 Block |
+| Recycling | 1 | Power | Uncommon | Whenever you play a Shiv, gain 2 Block. | 3 Block |
 | Crazy Cat Man | 2 | Power | Rare | At the start of your turn, adopt 1 Kitty. | Costs 1 |
 | Full House | 1 | Skill | Rare | Adopt Kitties until you have 7. Exhaust. | Costs 0 |
 | Stampede | 2 | Attack | Rare | Deal 10 damage to ALL enemies. Your Kitties scratch twice. Exhaust. | 14 damage |

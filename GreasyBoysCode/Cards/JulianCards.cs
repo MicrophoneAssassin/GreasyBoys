@@ -593,3 +593,99 @@ public class Calculated() : JulianDrinkBonusCard(1, CardType.Attack, CardRarity.
         => JulianCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue, Drink.Has(Owner.Creature) ? 2 : 1, "vfx/vfx_attack_slash");
     protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2);
 }
+
+// ---------------------------------------------------------------- Batch 5: Uncommons (1 of 3)
+
+/// <summary>Pour a Drink. Gain Dexterity. Exhaust.</summary>
+public class OnTheRocks() : JulianDrinkCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<DexterityPower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await Drink.Pour(ctx, Owner.Creature, this);
+        await PowerCmd.Apply<DexterityPower>(ctx, Owner.Creature, DynamicVars.Power<DexterityPower>().BaseValue, Owner.Creature, this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Power<DexterityPower>().UpgradeValueBy(1);
+}
+
+/// <summary>Gain Block; draw cards while holding the Drink.</summary>
+public class Nightcap() : JulianDrinkBonusCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move), new CardsVar(2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        if (Drink.Has(Owner.Creature)) await CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>You and every other player gain Dexterity. Exhaust.</summary>
+public class TrainingDay() : JulianCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<DexterityPower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        foreach (var c in Team.All(Owner.Creature))
+            await PowerCmd.Apply<DexterityPower>(ctx, c, DynamicVars.Power<DexterityPower>().BaseValue, Owner.Creature, this);
+    }
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>Hit ALL enemies twice.</summary>
+public class ChainSpin() : JulianCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        for (var i = 0; i < 2; i++) await JulianCardHelpers.HitAll(this, ctx, play, DynamicVars.Damage.BaseValue);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(2);
+}
+
+/// <summary>Free. Retain. Draw cards. Exhaust.</summary>
+public class AceInTheHole() : JulianCard(0, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain, CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new CardsVar(2)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => CardPileCmd.Draw(ctx, DynamicVars.Cards.BaseValue, Owner);
+    protected override void OnUpgrade() => DynamicVars.Cards.UpgradeValueBy(1);
+}
+
+/// <summary>Retain. Deal damage and gain Block.</summary>
+public class MeasuredResponse() : JulianCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Retain];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(7, ValueProp.Move), new BlockVar(7, ValueProp.Move)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await JulianCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+    }
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Damage.UpgradeValueBy(2);
+        DynamicVars.Block.UpgradeValueBy(2);
+    }
+}
+
+/// <summary>Pour a Drink. Every other player gains Block.</summary>
+public class RoundOnMe() : JulianDrinkCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(5, ValueProp.Move), new("AllyBlock", 6)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await Drink.Pour(ctx, Owner.Creature, this);
+        await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+        foreach (var mate in Team.Others(Owner.Creature))
+            await CreatureCmd.GainBlock(mate, JulianCardHelpers.Var(this, "AllyBlock"), ValueProp.Move, play);
+    }
+    protected override void OnUpgrade()
+    {
+        DynamicVars.Block.UpgradeValueBy(3);
+        DynamicVars["AllyBlock"].UpgradeValueBy(3);
+    }
+}

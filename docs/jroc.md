@@ -65,6 +65,13 @@ cards glow when there's Flow to spend).
 | Bring the Crowd | 1 | Skill | Uncommon | You and every other player gain 2 Block for each Flow (doesn't spend it). | 3 per Flow |
 | Stage Presence | 1 | Power | Uncommon | Whenever you spend Flow, you and every other player gain 2 Block per Flow spent. | 3 per Flow |
 | Pass the Mic | 0 | Skill | Uncommon | Mic Drop. Gain 1 Energy for every 2 Flow. Lose all Flow. | Also draw 1 card |
+| Groove | 1 | Skill | Uncommon | Gain 2 Flow. Draw 1 card. | 3 Flow |
+| Triplet | 1 | Attack | Uncommon | Deal 4 damage; 3 times if it continues your Flow chain. | 5 damage |
+| B-Side | 1 | Skill | Uncommon | Gain 7 Block. Draw 1 card. Doesn't count for Flow. | 10 Block |
+| Echo | 1 | Power | Uncommon | Whenever you spend Flow, draw 1 card. | Costs 0 |
+| Last Verse | 1 | Skill | Uncommon | Mic Drop. Draw 1 card for each Flow. Lose all Flow. | Costs 0 |
+| Encore | 1 | Skill | Uncommon | Gain 1 Flow for each Attack in your hand. | Costs 0 |
+| Record Scratch | 1 | Attack | Uncommon | Deal 6 damage to ALL enemies. Gain 1 Flow. | 9 damage |
 | Platinum Record | 2 | Power | Rare | At the start of your turn, gain 2 Flow. | 3 Flow |
 | Grand Finale | 2 | Attack | Rare | Mic Drop. Deal 10 damage, plus 5 for each Flow. Lose all Flow. Exhaust. | 7 per Flow |
 | In the Zone | 2 | Power | Rare | Playing the same card type twice in a row no longer resets your Flow. | Costs 1 |

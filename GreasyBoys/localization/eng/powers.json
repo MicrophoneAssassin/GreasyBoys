@@ -82,5 +82,14 @@
   "GREASYBOYS-WORKSHOP_POWER.smartDescription": "At the start of your turn, add [blue]{Amount}[/blue] [gold]Shiv[/gold] to your [gold]Hand[/gold].",
   "GREASYBOYS-STAGE_PRESENCE_POWER.title": "Stage Presence",
   "GREASYBOYS-STAGE_PRESENCE_POWER.description": "Whenever you spend [gold]Flow[/gold], you and every other player gain [gold]Block[/gold] for each [gold]Flow[/gold] spent.",
-  "GREASYBOYS-STAGE_PRESENCE_POWER.smartDescription": "Whenever you spend [gold]Flow[/gold], you and every other player gain [blue]{Amount}[/blue] [gold]Block[/gold] for each [gold]Flow[/gold] spent."
+  "GREASYBOYS-STAGE_PRESENCE_POWER.smartDescription": "Whenever you spend [gold]Flow[/gold], you and every other player gain [blue]{Amount}[/blue] [gold]Block[/gold] for each [gold]Flow[/gold] spent.",
+  "GREASYBOYS-SCAR_TISSUE_POWER.title": "Scar Tissue",
+  "GREASYBOYS-SCAR_TISSUE_POWER.description": "Whenever you lose HP from one of your own cards, gain [gold]Block[/gold].",
+  "GREASYBOYS-SCAR_TISSUE_POWER.smartDescription": "Whenever you lose HP from one of your own cards, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+  "GREASYBOYS-RECYCLING_POWER.title": "Recycling",
+  "GREASYBOYS-RECYCLING_POWER.description": "Whenever you play a [gold]Shiv[/gold], gain [gold]Block[/gold].",
+  "GREASYBOYS-RECYCLING_POWER.smartDescription": "Whenever you play a [gold]Shiv[/gold], gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+  "GREASYBOYS-ECHO_POWER.title": "Echo",
+  "GREASYBOYS-ECHO_POWER.description": "Whenever you spend [gold]Flow[/gold], draw cards.",
+  "GREASYBOYS-ECHO_POWER.smartDescription": "Whenever you spend [gold]Flow[/gold], draw [blue]{Amount}[/blue] cards."
 }
