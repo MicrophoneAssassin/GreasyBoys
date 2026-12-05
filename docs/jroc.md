@@ -23,6 +23,18 @@ cards glow when there's Flow to spend).
 
 **Flow meter:** in combat, a row of small music notes above J-Roc lights up one per Flow (a "+" past 10). The notes and the caption under them show which type keeps the chain going: red for "next: attack", blue for "next: skill", purple for "next: either" (or "in the zone"). It swells when Flow goes up and flashes grey when the chain breaks.
 
+**Build paths**
+- **Flow chains** (signature): alternate Attacks and Skills, then Mic Drop. Pump It Up, Groove,
+  Studio Time and Platinum Record pile up Flow; Grand Finale, World Tour and Drop the Beat spend it.
+  Legend Status keeps half your Flow after every Mic Drop, and Fireworks hits every enemy when you
+  spend it.
+- **Tempo**: lots of 0-cost cards and card draw. No Pause deals damage on every 0-cost card, and
+  Mixtape, Warm Up and Double Up refill your hand.
+- **Hype**: Flow that helps the whole team. Stage Presence and Bring the Crowd give Block per Flow,
+  Hype Train and Headliner hand out Strength, and Hype Man and On Beat pay off every Flow you gain.
+
+**Energy:** Sample (plain +1), Pass the Mic and Remix (Energy for every 2 Flow).
+
 **Relics** (can drop in a run):
 - **Gold Chain** (Common): on your first turn of each combat, gain 2 Flow.
 - **Sunglasses** (Uncommon): at the start of your turn, if you have 3 or more Flow, gain 4 Block.
@@ -127,3 +139,9 @@ another Skill gains 2 Flow and then the chain breaks, resetting it to 0. Play it
   Skill, it also starts the next chain at 1.
 - In the Zone frees you from the rhythm; then every Flow gain from Pump It Up, The Hook and
   Platinum Record just piles up for Grand Finale.
+- Legend Status keeps half your Flow after each Mic Drop, so you can finish every turn instead of
+  saving up.
+- Off Beat, Sound Check, B-Side, Interlude and Remix don't count for the chain: use them to fix your
+  rhythm when your hand is all one type.
+- Sample is a free Energy that also adds Flow, so it's a good opener for big turns.
+- In co-op, Stage Presence and Standing Ovation turn J-Roc's Flow into Block for the whole team.

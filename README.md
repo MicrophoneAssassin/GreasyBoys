@@ -12,19 +12,30 @@ card, relic and potion pools, and hand-drawn MS Paint–style card art. It also 
 |---|---|---|---|
 | ![Ricky](GreasyBoys/images/charui/character_icon_ricky.png) **[Ricky](docs/ricky.md)** | ✅ Playable | Heat → Freak Out | 75 |
 | ![Julian](GreasyBoys/images/charui/character_icon_julian.png) **[Julian](docs/julian.md)** | ✅ Playable | Rum & Coke | 80 |
-| ![Bubbles](GreasyBoys/images/charui/character_icon_bubbles.png) **[Bubbles](docs/bubbles.md)** | ✅ Playable | Kitties | 70 |
+| ![Bubbles](GreasyBoys/images/charui/character_icon_bubbles.png) **[Bubbles](docs/bubbles.md)** | ✅ Playable | Kitties, Go-Kart | 70 |
 | ![J-Roc](GreasyBoys/images/charui/character_icon_jroc.png) **[J-Roc](docs/jroc.md)** | ✅ Playable | Flow | 68 |
 
 ---
 
 ## Characters
 
-Each character has their own page with their full kit, card list, card art and tips.
+Each character has their own page with their full kit, build paths, card list, card art and tips.
 
-- **[Ricky](docs/ricky.md)**: Hot-headed brawler. Attacks and getting hit build **Heat**; at 10 he **Freaks Out** and his next attack deals double damage.
-- **[Julian](docs/julian.md)**: Calm planner. Holds his **Drink** for 50% more Block from Skills and an extra card a turn; unblocked damage spills it, and some cards down it on purpose for a payoff.
-- **[Bubbles](docs/bubbles.md)**: Kitty guardian. Adopts up to 7 **Kitties** that scratch random enemies at the end of every turn, gets more whenever anyone on the team is hurt, and builds a junk Go-Kart that rams enemies each turn.
-- **[J-Roc](docs/jroc.md)**: Combo artist. Alternating Attacks and Skills builds **Flow** (the same type twice resets it), which **Mic Drop** finishers spend.
+**What every character gets**
+- **75 cards**, the same spread as a stock character: 4 Basic, 20 Common, 34 Uncommon and 17 Rare.
+- **Three build paths**: their signature mechanic plus two more, so card rewards can steer a run.
+  Each path has its own Powers and a Rare capstone.
+- **A mix of card types**: one X-cost card, a few Ethereal cards, several 0-cost cards, and a
+  little energy generation.
+- **Co-op cards** that protect or buff "every other player". In single player they still work for
+  you; only the teammate part is skipped.
+- **A starter relic** (with a Touch of Orobas upgrade), **3 relics** that can drop during a run
+  (Common, Uncommon, Rare), and **2 potions**.
+
+- **[Ricky](docs/ricky.md)**: Hot-headed brawler. Attacks and getting hit build **Heat**; at 10 he **Freaks Out** and his next attack deals double damage. Other paths: hurt yourself to hit harder, or stack **Grudge** to hit back whenever you're hit.
+- **[Julian](docs/julian.md)**: Calm planner. Holds his **Drink** for 50% more Block from Skills and an extra card a turn; unblocked damage spills it, and some cards down it on purpose for a payoff. Other paths: shield and buff the whole team, or **Retain** cards and cash in on a hand full of them.
+- **[Bubbles](docs/bubbles.md)**: Kitty guardian. Adopts up to 7 **Kitties** that scratch random enemies at the end of every turn, gets more whenever anyone on the team is hurt, and builds a junk **Go-Kart** that rams an enemy every turn. Other path: Block for the whole team.
+- **[J-Roc](docs/jroc.md)**: Combo artist. Alternating Attacks and Skills builds **Flow** (the same type twice resets it), which **Mic Drop** finishers spend. Other paths: fast 0-cost tempo turns, or hype that hands out Strength and Block to the team.
 
 ---
 
