@@ -67,15 +67,17 @@ progress live in `docs/roadmap.md` (keep its "Now" counts and batch table curren
 (unreleased): two 0-cost cards each (Jackpot only offers your own pool's 0-cost cards): Bottle Smash/Rough Night,
 Heads Up/Quick Sip, Nuts and Bolts/Look Out Boys, Beatbox/Shout Out. Batch 2 done (unreleased): Path 2 core, 6 cards each, plus 5 powers (ThickSkull, LookoutDuty,
 RunThePark, NeighborhoodWatch, NoPause); co-op helpers in `GreasyBoysCode/Team.cs` (`Team.All`/`Team.Others`).
-Batch 3 done (unreleased): Path 3 core, 6 each (Ricky Grudge, Julian Retain, Bubbles junk via base-game
-`Shiv` tokens: `CombatState.CreateCard<Shiv>(player)` + `CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand,
-player)` + `CardCmd.PreviewCardPileAdd`, J-Roc hype); powers RevengePlot, NeverBackDown (read by GrudgePower),
+Batch 3 done (unreleased): Path 3 core, 6 each (Ricky Grudge, Julian Retain, Bubbles junk, J-Roc hype; Bubbles' junk
+first used base-game Shiv tokens, replaced 2026-12-05 by the user's choice with a **Go-Kart**: `GoKartPower` counts Parts (max 8)
+and rams a random enemy for 2/Part at end of turn; all changes go through `GoKart` in BubblesPowers; JunkyardKing, Recycling and
+ScrapGenius are read in `GoKart.Ram`; Part cards derive `BubblesKartCard` for the tooltip. Adding a token card to hand still works via
+`CombatState.CreateCard<T>(player)` + `CardPileCmd.AddGeneratedCardToCombat(card, PileType.Hand, player)` + `CardCmd.PreviewCardPileAdd`); powers RevengePlot, NeverBackDown (read by GrudgePower),
 LongGame, Workshop, JunkyardKing, StagePresence (read by `Flow.Spend`). Batch 4 done (unreleased): 7 more Commons each (20 Commons per character now). Batch 5 done (unreleased): 7 Uncommons each; powers ScarTissue, Recycling, Echo (read by `Flow.Spend`).
 Batch 6 done (unreleased): 8 Uncommons each incl. one X-cost card each (`protected override bool
 HasEnergyCostX => true;`, base cost 0, `ResolveEnergyXValue()`, text says "X"); powers HardLiving, Organized,
 RhythmSection. Batch 7 done (unreleased): last 7 Uncommons each (34 Uncommons, 63 cards per character), first
 `CardKeyword.Ethereal` cards, no new powers. Batch 8 done (unreleased): 6 Rares each (11 Rares, 69 cards); capstone powers Seething (reads Heat via
-`AfterPowerAmountChanged`), RockBottom, Mastermind, HeadOfSecurity, NightShift, ScrapGenius (`BubblesJunk.AddShivs(Player, n)`),
+`AfterPowerAmountChanged`), RockBottom, Mastermind, HeadOfSecurity, NightShift, ScrapGenius (extra Go-Kart rams),
 LegendStatus and Fireworks (both read by `Flow.Spend`). Next: batch 9, last 6 Rares each.
 
 **Next:** all four characters are built and released in 0.0.3. Get the user's in-game feedback and balance.

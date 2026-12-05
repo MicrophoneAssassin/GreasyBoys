@@ -23,7 +23,7 @@ Each character has their own page with their full kit, card list, card art and t
 
 - **[Ricky](docs/ricky.md)**: Hot-headed brawler. Attacks and getting hit build **Heat**; at 10 he **Freaks Out** and his next attack deals double damage.
 - **[Julian](docs/julian.md)**: Calm planner. Holds his **Drink** for 50% more Block from Skills and an extra card a turn; unblocked damage spills it, and some cards down it on purpose for a payoff.
-- **[Bubbles](docs/bubbles.md)**: Kitty guardian. Adopts up to 7 **Kitties** that scratch random enemies at the end of every turn, and gets more whenever anyone on the team is hurt.
+- **[Bubbles](docs/bubbles.md)**: Kitty guardian. Adopts up to 7 **Kitties** that scratch random enemies at the end of every turn, gets more whenever anyone on the team is hurt, and builds a junk Go-Kart that rams enemies each turn.
 - **[J-Roc](docs/jroc.md)**: Combo artist. Alternating Attacks and Skills builds **Flow** (the same type twice resets it), which **Mic Drop** finishers spend.
 
 ---

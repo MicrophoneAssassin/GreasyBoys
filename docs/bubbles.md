@@ -14,6 +14,11 @@ A slow build that gets scary late in a fight, and gets meaner the more his team 
 scratches a random enemy for **2 damage** (Strength doesn't apply; Sharp Claws does). Kitties stay
 for the rest of the fight. Adopting past 7 does nothing. Some cards make them scratch right away.
 
+**Go-Kart.** Junk cards bolt **Parts** onto Bubbles' Go-Kart, up to **8**. At the end of each of his
+turns it rams a random enemy for **2 damage per Part** (Strength doesn't apply). Parts stay for the
+rest of the fight. Junkyard King lets Kitties ride along for extra damage; Recycling and Scrap Genius
+build on it too.
+
 **The Shed** (starter relic): at the start of each combat, adopt 1 Kitty. Whenever you or another
 player takes unblocked damage from an enemy, adopt 1 Kitty.
 
@@ -40,14 +45,14 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 | Nuts and Bolts | 0 | Attack | Common | Deal 3 damage to ALL enemies. | 5 damage |
 | Shed Walls | 2 | Skill | Common | Gain 13 Block. | 17 Block |
 | Guard Cat | 1 | Skill | Common | Gain 6 Block. With 3+ Kitties, every other player gains 6 Block too. | 9 Block |
-| Scrap Metal | 1 | Skill | Common | Add 2 Shivs to your hand. | 3 Shivs |
-| Junk Toss | 1 | Attack | Common | Deal 6 damage. Add 1 Shiv to your hand. | 9 damage |
+| Scrap Metal | 1 | Skill | Common | Add 2 Parts to your Go-Kart. | 3 Parts |
+| Junk Toss | 1 | Attack | Common | Deal 6 damage. Add 1 Part to your Go-Kart. | 9 damage |
 | Psst Psst | 0 | Skill | Common | Adopt 1 Kitty. Exhaust. | Adopt 2 |
 | Wrench Throw | 1 | Attack | Common | Deal 9 damage. | 12 damage |
 | Fix the Fence | 1 | Skill | Common | Gain 5 Block plus 1 per Kitty. Every other player gains 3 Block. | 8 Block |
 | Pounce | 1 | Attack | Common | Deal 4 damage twice; three times with 5+ Kitties. | 5 damage |
 | Cardboard Box | 1 | Skill | Common | Gain 6 Block. Adopt 1 Kitty. | 9 Block |
-| Pocket Junk | 0 | Skill | Common | Add 1 Shiv to your hand. | 2 Shivs |
+| Pocket Junk | 0 | Skill | Common | Add 1 Part to your Go-Kart. | 2 Parts |
 | Rusty Nail | 1 | Attack | Common | Deal 6 damage. Apply 1 Weak. | 8 damage, 2 Weak |
 | Sharp Claws | 1 | Power | Uncommon | Your Kitties deal 1 extra damage. | 2 extra |
 | Overprotective | 2 | Power | Uncommon | Whenever you or another player takes unblocked damage from an enemy, your Kitties scratch. | Costs 1 |
@@ -58,26 +63,26 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 | Duct Tape | 1 | Skill | Uncommon | Gain 6 Block. Next turn, gain 6 Block. | 8 / 8 |
 | Neighborhood Watch | 1 | Power | Uncommon | At the end of your turn, you and every other player gain 1 Block per Kitty. | Costs 0 |
 | Protective Instincts | 1 | Skill | Uncommon | Gain 7 Block. Your Kitties scratch. | 10 Block |
-| Spare Parts | 1 | Skill | Uncommon | Gain 6 Block. Add 1 Shiv to your hand. | 9 Block |
-| Tinker | 0 | Skill | Uncommon | Draw 1 card. Add 1 Shiv to your hand. Exhaust. | 2 Shivs |
-| Workshop | 1 | Power | Uncommon | At the start of your turn, add 1 Shiv to your hand. | Costs 0 |
+| Spare Parts | 1 | Skill | Uncommon | Gain 6 Block. Add 1 Part to your Go-Kart. | 9 Block |
+| Tinker | 0 | Skill | Uncommon | Draw 1 card. Add 1 Part to your Go-Kart. Exhaust. | 2 Parts |
+| Workshop | 1 | Power | Uncommon | At the start of your turn, add 1 Part to your Go-Kart. | Costs 0 |
 | Hairball | 1 | Attack | Uncommon | Deal 8 damage. Apply 1 Vulnerable. | 11 damage |
 | Catnip | 1 | Skill | Uncommon | Your Kitties scratch twice. Exhaust. | Costs 0 |
 | Hard Hat | 1 | Skill | Uncommon | Gain 11 Block. | 15 Block |
-| Scrap Storm | 2 | Attack | Uncommon | Deal 6 damage to ALL enemies. Add 2 Shivs to your hand. | 9 damage |
+| Scrap Storm | 2 | Attack | Uncommon | Deal 6 damage to ALL enemies. Add 2 Parts to your Go-Kart. | 9 damage |
 | Foster Home | 1 | Skill | Uncommon | Adopt 3 Kitties. Exhaust. | Adopt 4 |
 | Cat Pile | 2 | Skill | Uncommon | You and every other player gain 9 Block. | 12 Block |
-| Recycling | 1 | Power | Uncommon | Whenever you play a Shiv, gain 2 Block. | 3 Block |
+| Recycling | 1 | Power | Uncommon | Whenever your Go-Kart rams, gain 2 Block. | 3 Block |
 | New Litter | X | Skill | Uncommon | Adopt X Kitties. | X + 1 |
-| Toolbox | 1 | Skill | Uncommon | Add 3 Shivs to your hand. | 4 Shivs |
+| Toolbox | 1 | Skill | Uncommon | Add 3 Parts to your Go-Kart. | 4 Parts |
 | Group Patch | 1 | Skill | Uncommon | You and every other player gain 5 Block plus 1 per Kitty. | 7 base Block |
 | Snatch | 1 | Attack | Uncommon | Deal 7 damage. Draw 1 card. | 10 damage |
 | Blowtorch | 2 | Attack | Uncommon | Deal 6 damage to ALL enemies. Apply 1 Vulnerable to ALL enemies. | 9 damage |
 | Cat Door | 0 | Skill | Uncommon | Draw 1 card for every 2 Kitties. Exhaust. | No Exhaust |
-| Screwdriver | 0 | Attack | Uncommon | Deal 3 damage. Add 1 Shiv to your hand. | 5 damage |
-| Supply Run | 1 | Skill | Uncommon | Gain 6 Block. Adopt 1 Kitty. Add 1 Shiv to your hand. | 9 Block |
-| Junk Wall | 1 | Skill | Uncommon | Gain 4 Block, plus 2 for each Shiv in your hand. | 7 base Block |
-| Tool Belt | 0 | Skill | Uncommon | Ethereal. Add 2 Shivs to your hand. | 3 Shivs |
+| Screwdriver | 0 | Attack | Uncommon | Deal 3 damage. Add 1 Part to your Go-Kart. | 5 damage |
+| Supply Run | 1 | Skill | Uncommon | Gain 6 Block. Adopt 1 Kitty. Add 1 Part to your Go-Kart. | 9 Block |
+| Junk Wall | 1 | Skill | Uncommon | Gain 4 Block, plus 2 for each Part on your Go-Kart. | 7 base Block |
+| Tool Belt | 0 | Skill | Uncommon | Ethereal. Add 2 Parts to your Go-Kart. | 3 Parts |
 | Kitty Frenzy | 1 | Skill | Uncommon | Your Kitties scratch 2 times. | 3 times |
 | Alley Cat | 1 | Attack | Uncommon | Deal 5 damage, plus 2 for each Kitty. | 3 per Kitty |
 | Taped Glasses | 1 | Skill | Uncommon | Gain 8 Block. Draw 1 card. | 11 Block |
@@ -87,10 +92,10 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 | Full House | 1 | Skill | Rare | Adopt Kitties until you have 7. Exhaust. | Costs 0 |
 | Stampede | 2 | Attack | Rare | Deal 10 damage to ALL enemies. Your Kitties scratch twice. Exhaust. | 14 damage |
 | Hunker Down | 2 | Skill | Rare | You and every other player gain 14 Block. Adopt 2 Kitties. Exhaust. | 19 Block |
-| Junkyard King | 2 | Power | Rare | Whenever you play a Shiv, a random enemy takes 1 damage for each Kitty. | Costs 1 |
+| Junkyard King | 2 | Power | Rare | When your Go-Kart rams, it deals 1 more damage for each Kitty. | Costs 1 |
 | Night Shift | 2 | Power | Rare | At the start of your turn, your Kitties scratch. | Costs 1 |
-| Scrap Genius | 2 | Power | Rare | At the start of your turn, add 1 Shiv to your hand. | Costs 1 |
-| Scrap Cannon | 2 | Attack | Rare | Deal 20 damage. Add 2 Shivs to your hand. | 26 damage |
+| Scrap Genius | 2 | Power | Rare | Your Go-Kart rams 1 extra time at the end of your turn. | Costs 1 |
+| Scrap Cannon | 2 | Attack | Rare | Deal 20 damage. Add 2 Parts to your Go-Kart. | 26 damage |
 | Safe House | 2 | Skill | Rare | You and every other player gain 3 Block for each Kitty. Exhaust. | 4 per Kitty |
 | Lucky Cat | 1 | Skill | Rare | Draw 3 cards. Adopt 1 Kitty. | Draw 4 |
 | Tomcat | 1 | Attack | Rare | Deal 10 damage. Apply 1 Weak and 1 Vulnerable. | 14 damage |
@@ -106,3 +111,5 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 - Seven Kitties with Sharp Claws is 21+ damage a turn without playing a card.
 - In co-op, The Shed and Overprotective turn your partner's bad turns into Kitties and scratches.
 - Sic 'Em and Stampede give a full litter extra turns of scratching.
+- The Go-Kart pays off like the Kitties: Parts added early hit every turn. A full kart (8 Parts) rams
+  for 16, and Scrap Genius makes it ram twice.
