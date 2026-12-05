@@ -532,3 +532,77 @@ public class RustyNail() : BubblesCard(1, CardType.Attack, CardRarity.Common, Ta
         DynamicVars.Power<WeakPower>().UpgradeValueBy(1);
     }
 }
+
+// ---------------------------------------------------------------- Batch 5: Uncommons (1 of 3)
+
+/// <summary>Deal damage. Apply Vulnerable.</summary>
+public class Hairball() : BubblesCard(1, CardType.Attack, CardRarity.Uncommon, TargetType.AnyEnemy)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(8, ValueProp.Move), new PowerVar<VulnerablePower>(1)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await BubblesCardHelpers.Hit(this, ctx, play, DynamicVars.Damage.BaseValue);
+        if (play.Target != null)
+            await PowerCmd.Apply<VulnerablePower>(ctx, play.Target, DynamicVars.Power<VulnerablePower>().BaseValue, Owner.Creature, this);
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Your Kitties scratch twice. Exhaust.</summary>
+public class Catnip() : BubblesKittyCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play) => Kitties.Scratch(ctx, Owner.Creature, 2);
+    protected override void OnUpgrade() => EnergyCost.UpgradeBy(-1);
+}
+
+/// <summary>A lot of Block.</summary>
+public class HardHat() : BubblesCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(11, ValueProp.Move)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, play);
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(4);
+}
+
+/// <summary>Hit ALL enemies. Add Shivs to your hand.</summary>
+public class ScrapStorm() : BubblesCard(2, CardType.Attack, CardRarity.Uncommon, TargetType.AllEnemies)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new DamageVar(6, ValueProp.Move), new("Shivs", 2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        await BubblesCardHelpers.HitAll(this, ctx, play, DynamicVars.Damage.BaseValue);
+        await BubblesJunk.AddShivs(this, BubblesCardHelpers.Var(this, "Shivs"));
+    }
+    protected override void OnUpgrade() => DynamicVars.Damage.UpgradeValueBy(3);
+}
+
+/// <summary>Adopt Kitties. Exhaust.</summary>
+public class FosterHome() : BubblesKittyCard(1, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    public override IEnumerable<CardKeyword> CanonicalKeywords => [CardKeyword.Exhaust];
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new("Kitties", 3)];
+    protected override Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => Kitties.Adopt(ctx, Owner.Creature, BubblesCardHelpers.Var(this, "Kitties"), this);
+    protected override void OnUpgrade() => DynamicVars["Kitties"].UpgradeValueBy(1);
+}
+
+/// <summary>You and every other player gain Block.</summary>
+public class CatPile() : BubblesCard(2, CardType.Skill, CardRarity.Uncommon, TargetType.Self)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new BlockVar(9, ValueProp.Move)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+    {
+        foreach (var c in Team.All(Owner.Creature)) await CreatureCmd.GainBlock(c, DynamicVars.Block.BaseValue, ValueProp.Move, play);
+    }
+    protected override void OnUpgrade() => DynamicVars.Block.UpgradeValueBy(3);
+}
+
+/// <summary>Power: whenever you play a Shiv, gain Block.</summary>
+public class Recycling() : BubblesCard(1, CardType.Power, CardRarity.Uncommon, TargetType.None)
+{
+    protected override IEnumerable<DynamicVar> CanonicalVars => [new PowerVar<RecyclingPower>(2)];
+    protected override async Task OnPlay(PlayerChoiceContext ctx, CardPlay play)
+        => await PowerCmd.Apply<RecyclingPower>(ctx, Owner.Creature, DynamicVars.Power<RecyclingPower>().BaseValue, Owner.Creature, this);
+    protected override void OnUpgrade() => DynamicVars.Power<RecyclingPower>().UpgradeValueBy(1);
+}

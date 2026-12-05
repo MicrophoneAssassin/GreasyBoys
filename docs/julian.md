@@ -64,6 +64,13 @@ one.
 | The Long Game | 1 | Power | Uncommon | At the start of your turn, gain 1 Block for each card in your hand. | Costs 0 |
 | Contingency Plan | 1 | Skill | Uncommon | Retain. Gain 12 Block. Exhaust. | 16 Block |
 | Cash In | 1 | Attack | Uncommon | Deal 6 damage, plus 4 for each other Retain card in your hand. | 6 per card |
+| On the Rocks | 1 | Skill | Uncommon | Pour a Drink. Gain 1 Dexterity. Exhaust. | 2 Dexterity |
+| Nightcap | 1 | Skill | Uncommon | Gain 5 Block. If you hold your Drink, draw 2 cards. | 8 Block |
+| Training Day | 1 | Skill | Uncommon | You and every other player gain 1 Dexterity. Exhaust. | Costs 0 |
+| Chain Spin | 2 | Attack | Uncommon | Deal 8 damage to ALL enemies twice. | 10 × 2 |
+| Ace in the Hole | 0 | Skill | Uncommon | Retain. Draw 2 cards. Exhaust. | Draw 3 |
+| Measured Response | 1 | Attack | Uncommon | Retain. Deal 7 damage. Gain 7 Block. | 9 / 9 |
+| Round on Me | 1 | Skill | Uncommon | Pour a Drink. Gain 5 Block. Every other player gains 6 Block. | 8 / 9 |
 | Steady Pour | 2 | Power | Rare | At the start of your turn, pour a Drink if you don't have one. | Costs 1 |
 | Last Call | 2 | Attack | Rare | Deal 15 damage. If you hold your Drink, spill it and deal 15 more. Exhaust. | 20 + 20 |
 | Cool Head | 1 | Skill | Rare | Double your Block. Exhaust. | No Exhaust |

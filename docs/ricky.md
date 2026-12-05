@@ -63,6 +63,13 @@ damages you through your Block, gain 2 Heat.
 | Payback | 1 | Attack | Uncommon | Deal 6 damage, plus 2 for each Grudge. | 3 per Grudge |
 | Bring It On | 2 | Skill | Uncommon | Gain 12 Block. Gain 2 Grudge. | 16 Block |
 | Revenge Plot | 1 | Power | Uncommon | At the start of your turn, gain 1 Grudge. | Costs 0 |
+| Losing It | 1 | Attack | Uncommon | Deal 5 damage; 3 times while Freaking Out. | 7 damage |
+| Tantrum | 2 | Attack | Uncommon | Deal 4 damage to ALL enemies 3 times. Gain 2 Heat. | 5 damage |
+| Scar Tissue | 1 | Power | Uncommon | Whenever you lose HP from one of your own cards, gain 3 Block. | 5 Block |
+| Bleeding Knuckles | 1 | Attack | Uncommon | Lose 3 HP. Deal 8 damage twice. | 10 × 2 |
+| Second Wind | 1 | Skill | Uncommon | Gain 4 Block, plus 1 for every 3 HP you are missing. | 7 base Block |
+| Fuming | 0 | Skill | Uncommon | Gain 3 Heat. Exhaust. | 5 Heat |
+| Lash Out | 1 | Attack | Uncommon | Deal 2 damage to ALL enemies for each Grudge. | 3 per Grudge |
 | Total Meltdown | 2 | Attack | Rare | Lose all Heat. Deal 8 damage, plus 5 for each Heat lost. Exhaust. | 6 per Heat |
 | Hot Streak | 2 | Power | Rare | At the start of your turn, gain 2 Heat. | 3 Heat |
 | The Big Score | 3 | Attack | Rare | Deal 24 damage. Freak Out. | 30 damage |

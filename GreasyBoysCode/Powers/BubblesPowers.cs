@@ -156,3 +156,17 @@ public sealed class WorkshopPower : GreasyPower
         }
     }
 }
+
+/// <summary>Recycling: whenever you play a Shiv, gain Block.</summary>
+public sealed class RecyclingPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterCardPlayed(PlayerChoiceContext context, CardPlay cardPlay)
+    {
+        if (cardPlay.Card.Owner?.Creature != Owner || cardPlay.Card is not MegaCrit.Sts2.Core.Models.Cards.Shiv) return;
+        Flash();
+        await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Unpowered, null);
+    }
+}

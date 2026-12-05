@@ -1834,6 +1834,211 @@ def hard_bars(c):
     c.text(10, 15, "BARS", RED, 26, outline=BLACK)
 
 
+# ---------------------------------------------------------------- batch 5: Uncommons (1 of 3)
+
+def losing_it(c):
+    c.bucket(5, 5, MAROON); _g(c); ricky(c, 70, 165)
+    for k in range(3):
+        c.slash(150 + k * 20, 80 + k * 20, 0.7, YELLOW)
+    c.enemy(215, 130, 0.7, scared=True)
+    c.text(10, 15, "LOSING IT", YELLOW, 22, outline=BLACK)
+
+
+def tantrum(c):
+    _g(c); ricky(c, 125, 165)
+    for x, y in ((40, 70), (200, 60), (60, 120), (210, 120)):
+        c.star(x, y, 10)
+    c.text(10, 15, "WAAAH", RED, 26, outline=BLACK)
+
+
+def scar_tissue(c):
+    c.bucket(5, 5, PINK)
+    c.blob(125, 95, 60, 40, fill=PINK, outline=MAROON, w=3)
+    for k in range(4):
+        c.line([(95 + k * 18, 80), (100 + k * 18, 110)], MAROON, 2)
+    c.line([(85, 95), (170, 95)], MAROON, 3)
+    c.shield(205, 45, 0.6)
+
+
+def bleeding_knuckles(c):
+    _g(c); ricky(c, 70, 165); fist(c, 115, 115)
+    c.drops(115, 120, 4, 12, RED)
+    c.enemy(195, 125, 0.9, scared=True); c.star(160, 100, 10); c.star(170, 130, 10)
+
+
+def second_wind(c):
+    _g(c); ricky(c, 110, 165, angry=False)
+    for k in range(3):
+        c.line([(30, 70 + k * 20), (80, 60 + k * 20)], SKY, 3)
+    c.shield(180, 90, 1.0)
+    c.text(10, 15, "still here", BLACK, 18)
+
+
+def fuming(c):
+    c.bucket(5, 5, ORANGE)
+    c.blob(125, 100, 45, fill=RED, outline=MAROON, w=3)
+    c.line([(100, 90), (115, 95)], BLACK, 3); c.line([(150, 90), (135, 95)], BLACK, 3)
+    for x in (85, 165):
+        c.cloud(x, 45, 0.6, WHITE)
+
+
+def lash_out(c):
+    _g(c); ricky(c, 125, 165)
+    c.slash(50, 110, 1.0); c.slash(200, 110, 1.0)
+    c.enemy(30, 140, 0.6, scared=True); c.enemy(220, 140, 0.6, scared=True)
+
+
+def on_the_rocks(c):
+    c.bucket(5, 5, SKY)
+    drink(c, 125, 110, 1.6)
+    for x, y in ((110, 85), (135, 90), (122, 105)):
+        c.poly([(x, y), (x + 12, y), (x + 12, y + 12), (x, y + 12)], fill=WHITE, outline=SKY)
+
+
+def nightcap(c):
+    c.bucket(5, 5, NAVY); c.moon(200, 35)
+    _g(c); julian(c, 110, 165)
+    c.card(40, 60, 0.6); c.card(60, 75, 0.6)
+
+
+def training_day(c):
+    _g(c)
+    for x, col in ((50, BLACK), (125, RED), (200, TEAL)):
+        guy(c, x, 165, col, 0.8)
+        c.line([(x - 20, 110), (x + 20, 110)], GRAY, 4)
+    c.text(10, 15, "TRAINING", NAVY, 22)
+
+
+def chain_spin(c):
+    _g(c); julian(c, 125, 165)
+    c.spiral(125, 105, 60, GRAY, 2.0, 3)
+    c.enemy(30, 140, 0.6, scared=True); c.enemy(220, 140, 0.6, scared=True)
+
+
+def ace_in_the_hole(c):
+    c.bucket(5, 5, GREEN)
+    c.poly([(80, 40), (170, 40), (170, 150), (80, 150)], fill=WHITE, outline=BLACK)
+    c.text(95, 50, "A", RED, 28)
+    c.blob(117, 95, 12, fill=BLACK); c.blob(133, 95, 12, fill=BLACK)
+    c.poly([(105, 92), (145, 92), (125, 65)], fill=BLACK, outline=BLACK)
+    c.poly([(120, 100), (130, 100), (135, 125), (115, 125)], fill=BLACK, outline=BLACK)
+
+
+def measured_response(c):
+    _g(c); julian(c, 70, 165)
+    c.shield(70, 60, 0.6)
+    c.arrow(95, 115, 170, 115, RED)
+    c.enemy(200, 125, 0.9, scared=True)
+
+
+def round_on_me(c):
+    _g(c); julian(c, 60, 165)
+    for x in (130, 175, 220):
+        drink(c, x, 100, 0.8)
+    c.text(10, 15, "on me", BLACK, 18)
+
+
+def hairball(c):
+    _g(c); kitty(c, 70, 155, 1.0, ORANGE)
+    c.blob(150, 100, 14, fill=BROWN, outline=MAROON)
+    c.enemy(205, 125, 0.9, scared=True)
+    c.text(10, 15, "HACK", BROWN, 24, outline=BLACK)
+
+
+def catnip(c):
+    c.bucket(5, 5, LIME)
+    for x, col in ((60, ORANGE), (125, SILVER), (190, BLACK)):
+        kitty(c, x, 150, 0.9, col, mad=True)
+    c.text(10, 15, "catnip!", GREEN, 22, outline=BLACK)
+
+
+def hard_hat(c):
+    c.bucket(5, 5, TAN)
+    c.blob(125, 110, 70, 45, fill=YELLOW, outline=ORANGE, w=3)
+    c.poly([(45, 120), (205, 120), (205, 135), (45, 135)], fill=YELLOW, outline=ORANGE)
+
+
+def scrap_storm(c):
+    _g(c); bubbles(c, 50, 165)
+    for x, y in ((100, 60), (140, 90), (180, 50), (120, 120), (200, 110)):
+        c.poly([(x, y), (x + 20, y - 8), (x + 15, y + 12)], fill=SILVER, outline=GRAY)
+    c.enemy(225, 145, 0.6, scared=True)
+
+
+def foster_home(c):
+    _g(c)
+    c.poly([(60, 165), (190, 165), (190, 90), (60, 90)], fill=PINK, outline=MAROON)
+    c.poly([(50, 90), (125, 40), (200, 90)], fill=RED, outline=MAROON)
+    for x, col in ((90, ORANGE), (125, SILVER), (160, BLACK)):
+        kitty(c, x, 160, 0.5, col)
+
+
+def cat_pile(c):
+    _g(c)
+    for k, col in enumerate((ORANGE, SILVER, BLACK, ORANGE, SILVER)):
+        kitty(c, 70 + (k % 3) * 50, 160 - (k // 3) * 30, 0.8, col)
+    c.shield(200, 60, 0.7)
+
+
+def recycling(c):
+    c.bucket(5, 5, LIME)
+    for k in range(3):
+        c.arrow(125 + 50 * [1, -1, 0][k], 100 + 40 * [0, 0, -1][k], 125 + 50 * [-1, 0, 1][k], 100 + 40 * [0, -1, 0][k], GREEN)
+    c.poly([(110, 120), (140, 110), (135, 135)], fill=SILVER, outline=GRAY)
+
+
+def groove(c):
+    _g(c); jroc(c, 125, 165)
+    notes(c, 40, 50, 5)
+    c.card(200, 70, 0.6)
+
+
+def triplet(c):
+    _g(c); jroc(c, 60, 165)
+    for k in range(3):
+        c.slash(150 + k * 18, 90 + k * 15, 0.7)
+    c.enemy(215, 130, 0.7, scared=True)
+    c.text(10, 15, "1 2 3", PURPLE, 22)
+
+
+def b_side(c):
+    c.bucket(5, 5, TAN)
+    c.blob(125, 95, 60, fill=BLACK, outline=GRAY)
+    c.blob(125, 95, 18, fill=YELLOW, outline=ORANGE)
+    c.text(115, 85, "B", BLACK, 20)
+    c.shield(215, 45, 0.6)
+
+
+def echo(c):
+    c.bucket(5, 5, NAVY)
+    micro(c, 60, 100, 1.2)
+    for r in (30, 50, 70):
+        c.spiral(60, 100, r, SKY, 0.4, 2)
+    c.card(190, 80, 0.7)
+
+
+def last_verse(c):
+    _g(c); jroc(c, 80, 165)
+    for k in range(3):
+        c.card(150 + k * 25, 50 + k * 15, 0.6)
+    c.text(10, 15, "last verse", PURPLE, 18)
+
+
+def encore(c):
+    c.bucket(5, 5, NAVY)
+    c.poly([(0, 140), (250, 140), (250, 170), (0, 170)], fill=BROWN, outline=MAROON)
+    jroc(c, 125, 140)
+    c.text(40, 20, "ONE MORE!", YELLOW, 24, outline=BLACK)
+
+
+def record_scratch(c):
+    _g(c)
+    c.blob(90, 110, 45, fill=BLACK, outline=GRAY)
+    c.blob(90, 110, 10, fill=RED, outline=MAROON)
+    c.line([(140, 60), (95, 105)], SILVER, 4)
+    c.enemy(185, 140, 0.6, scared=True); c.enemy(220, 110, 0.6, scared=True)
+
+
 RECIPES = {f.__name__: f for f in (
     haymaker, big_plan, shove, flip_out, cool_down, fistfight, worked_up, trash_talk, blow_up, bad_idea,
     about_to_snap, seeing_red, grudge, total_meltdown, hot_streak, the_big_score,
@@ -1849,7 +2054,8 @@ RECIPES = {f.__name__: f for f in (
     bottle_smash, rough_night, heads_up, quick_sip, nuts_and_bolts, look_out_boys, beatbox, shout_out,
     reckless_swing, walk_it_off, bar_brawl, thick_skull, last_legs, nothing_to_lose, cover_fire, smooth_talk, team_meeting, lookout_duty, designated_driver, run_the_park, shed_walls, guard_cat, duct_tape, neighborhood_watch, protective_instincts, hunker_down, rapid_fire, warm_up, speed_rap, no_pause, double_up, mixtape,
     come_at_me, shoulder_charge, payback, bring_it_on, revenge_plot, never_back_down, notes_for_later, wait_for_it, the_long_game, contingency_plan, cash_in, ten_steps_ahead, scrap_metal, junk_toss, spare_parts, tinker, workshop, junkyard_king, crowd_work, turn_it_up, bring_the_crowd, stage_presence, pass_the_mic, headliner,
-    sucker_punch, headbutt, wild_swings, blow_off_steam, chip_on_shoulder, punch_the_wall, hold_a_grudge, double_wrap, fresh_pour, crowbar, bide_time, stare_down, quick_jab, calculated, psst_psst, wrench_throw, fix_the_fence, pounce, cardboard_box, pocket_junk, rusty_nail, bass_drop, interlude, cypher, drop_it, chorus, name_drop, hard_bars)}
+    sucker_punch, headbutt, wild_swings, blow_off_steam, chip_on_shoulder, punch_the_wall, hold_a_grudge, double_wrap, fresh_pour, crowbar, bide_time, stare_down, quick_jab, calculated, psst_psst, wrench_throw, fix_the_fence, pounce, cardboard_box, pocket_junk, rusty_nail, bass_drop, interlude, cypher, drop_it, chorus, name_drop, hard_bars,
+    losing_it, tantrum, scar_tissue, bleeding_knuckles, second_wind, fuming, lash_out, on_the_rocks, nightcap, training_day, chain_spin, ace_in_the_hole, measured_response, round_on_me, hairball, catnip, hard_hat, scrap_storm, foster_home, cat_pile, recycling, groove, triplet, b_side, echo, last_verse, encore, record_scratch)}
 
 
 def generic(c, char, card_type):

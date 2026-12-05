@@ -159,3 +159,18 @@ public sealed class NeverBackDownPower : GreasyPower
     public override PowerType Type => PowerType.Buff;
     public override PowerStackType StackType => PowerStackType.Single;
 }
+
+/// <summary>Scar Tissue: whenever you lose HP from one of your own cards, gain Block.</summary>
+public sealed class ScarTissuePower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result,
+        ValueProp props, Creature? dealer, CardModel? cardSource)
+    {
+        if (target != Owner || dealer != Owner || cardSource == null || result.UnblockedDamage <= 0 || Owner.IsDead) return;
+        Flash();
+        await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Unpowered, null);
+    }
+}
