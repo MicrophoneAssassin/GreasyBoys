@@ -91,5 +91,14 @@
   "GREASYBOYS-RECYCLING_POWER.smartDescription": "Whenever you play a [gold]Shiv[/gold], gain [blue]{Amount}[/blue] [gold]Block[/gold].",
   "GREASYBOYS-ECHO_POWER.title": "Echo",
   "GREASYBOYS-ECHO_POWER.description": "Whenever you spend [gold]Flow[/gold], draw cards.",
-  "GREASYBOYS-ECHO_POWER.smartDescription": "Whenever you spend [gold]Flow[/gold], draw [blue]{Amount}[/blue] cards."
+  "GREASYBOYS-ECHO_POWER.smartDescription": "Whenever you spend [gold]Flow[/gold], draw [blue]{Amount}[/blue] cards.",
+  "GREASYBOYS-HARD_LIVING_POWER.title": "Hard Living",
+  "GREASYBOYS-HARD_LIVING_POWER.description": "At the start of your turn, lose 1 HP and gain [gold]Heat[/gold].",
+  "GREASYBOYS-HARD_LIVING_POWER.smartDescription": "At the start of your turn, lose 1 HP and gain [blue]{Amount}[/blue] [gold]Heat[/gold].",
+  "GREASYBOYS-ORGANIZED_POWER.title": "Organized",
+  "GREASYBOYS-ORGANIZED_POWER.description": "At the start of your turn, draw cards.",
+  "GREASYBOYS-ORGANIZED_POWER.smartDescription": "At the start of your turn, draw [blue]{Amount}[/blue] cards.",
+  "GREASYBOYS-RHYTHM_SECTION_POWER.title": "Rhythm Section",
+  "GREASYBOYS-RHYTHM_SECTION_POWER.description": "At the start of your turn, gain [gold]Block[/gold] for each [gold]Flow[/gold].",
+  "GREASYBOYS-RHYTHM_SECTION_POWER.smartDescription": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Block[/gold] for each [gold]Flow[/gold]."
 }

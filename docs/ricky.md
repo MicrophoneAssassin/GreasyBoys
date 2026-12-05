@@ -70,6 +70,14 @@ damages you through your Block, gain 2 Heat.
 | Second Wind | 1 | Skill | Uncommon | Gain 4 Block, plus 1 for every 3 HP you are missing. | 7 base Block |
 | Fuming | 0 | Skill | Uncommon | Gain 3 Heat. Exhaust. | 5 Heat |
 | Lash Out | 1 | Attack | Uncommon | Deal 2 damage to ALL enemies for each Grudge. | 3 per Grudge |
+| Rampage | X | Attack | Uncommon | Deal 5 damage to ALL enemies X times. Gain X Heat. | 7 damage |
+| Boiling Point | 1 | Skill | Uncommon | Double your Heat. Exhaust. | Costs 0 |
+| All In | 2 | Attack | Uncommon | Lose 5 HP. Deal 20 damage. | 26 damage |
+| Hard Living | 1 | Power | Uncommon | At the start of your turn, lose 1 HP and gain 2 Heat. | 3 Heat |
+| Squared Off | 1 | Skill | Uncommon | Gain 5 Block. Gain 1 Grudge. Draw 1 card. | 8 Block |
+| Grudge Match | 2 | Attack | Uncommon | Deal 12 damage. Gain 2 Grudge. | 16 damage |
+| Hot Hands | 1 | Skill | Uncommon | Gain 2 Block for each Heat. | 3 per Heat |
+| Tough Guy Act | 1 | Skill | Uncommon | Gain 7 Block. Apply 1 Weak to ALL enemies. | 10 Block |
 | Total Meltdown | 2 | Attack | Rare | Lose all Heat. Deal 8 damage, plus 5 for each Heat lost. Exhaust. | 6 per Heat |
 | Hot Streak | 2 | Power | Rare | At the start of your turn, gain 2 Heat. | 3 Heat |
 | The Big Score | 3 | Attack | Rare | Deal 24 damage. Freak Out. | 30 damage |

@@ -8,9 +8,9 @@ Stock pools are roughly 20 Common, 35 Uncommon and 17 Rare plus basics; small po
 |---|---|---|---|
 | Basic | 4 | 4 | 0 |
 | Common | 20 | 20 | 0 |
-| Uncommon | 34 | 19 | 15 |
+| Uncommon | 34 | 27 | 7 |
 | Rare | 17 | 5 | 12 |
-| **Total** | **75** | **48** | **27** |
+| **Total** | **75** | **56** | **19** |
 
 Keep "Now" current after each batch.
 
@@ -44,6 +44,7 @@ About 6–8 cards per character per batch: code, text, MS Paint art, docs, then 
 | 3 | Path 3 core: 6 cards each | Done 2026-12-05 |
 | 4 | Remaining Commons | Done 2026-12-05 |
 | 5 | Uncommons (1 of 3): 7 each | Done 2026-12-05 |
-| 6–7 | Uncommons (2–3 of 3), X-cost cards | |
+| 6 | Uncommons (2 of 3): 8 each, one X-cost card each | Done 2026-12-05 |
+| 7 | Uncommons (3 of 3): 7 each | |
 | 8–9 | Rares, path capstone Powers | |
 | 10 | Character relics and potions | |

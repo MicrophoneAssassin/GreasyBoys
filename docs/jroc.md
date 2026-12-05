@@ -72,6 +72,14 @@ cards glow when there's Flow to spend).
 | Last Verse | 1 | Skill | Uncommon | Mic Drop. Draw 1 card for each Flow. Lose all Flow. | Costs 0 |
 | Encore | 1 | Skill | Uncommon | Gain 1 Flow for each Attack in your hand. | Costs 0 |
 | Record Scratch | 1 | Attack | Uncommon | Deal 6 damage to ALL enemies. Gain 1 Flow. | 9 damage |
+| Battle Rap | X | Attack | Uncommon | Deal 6 damage X times. Gain 1 Flow. | 8 damage |
+| Sample | 1 | Skill | Uncommon | Draw 2 cards. Gain 1 Flow. | Draw 3 |
+| Roast | 1 | Attack | Uncommon | Deal 6 damage. Apply 2 Weak. | 8 damage, 3 Weak |
+| Outro | 1 | Attack | Uncommon | Mic Drop. Deal 3 damage and gain 2 Block for each Flow. Lose all Flow. | 4 / 3 per Flow |
+| Rhythm Section | 1 | Power | Uncommon | At the start of your turn, gain 1 Block for each Flow. | 2 per Flow |
+| Off Beat | 0 | Attack | Uncommon | Deal 5 damage. Doesn't count for Flow. | 8 damage |
+| Feature Verse | 1 | Attack | Uncommon | Deal 8 damage. Every other player gains 4 Block. | 11 damage |
+| Spit Bars | 2 | Attack | Uncommon | Deal 2 damage 6 times. | 3 × 6 |
 | Platinum Record | 2 | Power | Rare | At the start of your turn, gain 2 Flow. | 3 Flow |
 | Grand Finale | 2 | Attack | Rare | Mic Drop. Deal 10 damage, plus 5 for each Flow. Lose all Flow. Exhaust. | 7 per Flow |
 | In the Zone | 2 | Power | Rare | Playing the same card type twice in a row no longer resets your Flow. | Costs 1 |

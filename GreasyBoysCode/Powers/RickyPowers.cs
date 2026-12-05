@@ -174,3 +174,18 @@ public sealed class ScarTissuePower : GreasyPower
         await CreatureCmd.GainBlock(Owner, Amount, ValueProp.Unpowered, null);
     }
 }
+
+/// <summary>Hard Living: at the start of your turn, lose HP and gain Heat.</summary>
+public sealed class HardLivingPower : GreasyPower
+{
+    public override PowerType Type => PowerType.Buff;
+    public override PowerStackType StackType => PowerStackType.Counter;
+
+    public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+    {
+        if (player.Creature != Owner) return;
+        Flash();
+        await CreatureCmd.Damage(choiceContext, Owner, 1, ValueProp.Unpowered, Owner, null, null);
+        await Heat.Gain(choiceContext, Owner, (int)Amount, null);
+    }
+}
