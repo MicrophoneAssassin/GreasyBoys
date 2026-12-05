@@ -23,6 +23,13 @@ cards glow when there's Flow to spend).
 
 **Flow meter:** in combat, a row of small music notes above J-Roc lights up one per Flow (a "+" past 10). The notes and the caption under them show which type keeps the chain going: red for "next: attack", blue for "next: skill", purple for "next: either" (or "in the zone"). It swells when Flow goes up and flashes grey when the chain breaks.
 
+**Relics** (can drop in a run):
+- **Gold Chain** (Common): on your first turn of each combat, gain 2 Flow.
+- **Sunglasses** (Uncommon): at the start of your turn, if you have 3 or more Flow, gain 4 Block.
+- **Platinum Plaque** (Rare): at the start of your turn, if you have 5 or more Flow, gain 1 Energy.
+
+**Potions:** **Throat Spray** (Common): gain 4 Flow. **Crowd Pleaser** (Uncommon): you and every other player gain 2 Strength.
+
 **Starting deck (10):** 2× Strike, 2× Freestyle, 2× Defend, 2× Rest Beat, Mic Drop, Hype Up.
 
 | Card | Cost | Type | Rarity | Effect | Upgrade |

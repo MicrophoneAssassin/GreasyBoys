@@ -344,6 +344,10 @@ def scan_code():
                     powers.append((snake(name), file_char))
                 for name in re.findall(r"public sealed class (\w+) : \w+Relic\b", src):
                     relics.append((snake(name), file_char))
+            else:  # shared files such as PoolRelics.cs: the base class names the character
+                for name, base in re.findall(r"public sealed class (\w+) : (\w+)Relic\b", src):
+                    if base.lower() in CHARS:
+                        relics.append((snake(name), base.lower()))
     return cards, powers, relics
 
 

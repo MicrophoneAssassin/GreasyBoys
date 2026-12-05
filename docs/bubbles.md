@@ -24,6 +24,13 @@ player takes unblocked damage from an enemy, adopt 1 Kitty.
 
 **Cat Shelter** (Touch of Orobas upgrade): as The Shed, but start each combat with 3 Kitties.
 
+**Relics** (can drop in a run):
+- **Cat Food Bag** (Common): at the start of each combat, adopt 1 Kitty.
+- **Socket Set** (Uncommon): at the start of each combat, add 2 Parts to your Go-Kart.
+- **Cat Collars** (Rare): at the start of each combat, gain 1 Sharp Claws (Kitties scratch for 1 more).
+
+**Potions:** **Cat Treats** (Common): adopt 3 Kitties. **Motor Oil** (Uncommon): add 3 Parts to your Go-Kart.
+
 **Starting deck (10):** 2× Strike, 2× Wake the Kitties, 2× Defend, 2× Litter Shield, Wrench Whack, Here Kitty.
 
 | Card | Cost | Type | Rarity | Effect | Upgrade |

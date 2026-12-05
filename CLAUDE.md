@@ -79,8 +79,11 @@ RhythmSection. Batch 7 done (unreleased): last 7 Uncommons each (34 Uncommons, 6
 `CardKeyword.Ethereal` cards, no new powers. Batch 8 done (unreleased): 6 Rares each (11 Rares, 69 cards); capstone powers Seething (reads Heat via
 `AfterPowerAmountChanged`), RockBottom, Mastermind, HeadOfSecurity, NightShift, ScrapGenius (extra Go-Kart rams),
 LegendStatus and Fireworks (both read by `Flow.Spend`). Batch 9 done (unreleased): last 6 Rares each; the pools are full at 75 cards (4 Basic, 20 Common,
-34 Uncommon, 17 Rare). Powers Spite, IronLiver, Turbo (read in `GoKart.Ram`), CatCuddles, BackToBack. Next: batch 10,
-character relics and potions.
+34 Uncommon, 17 Rare). Powers Spite, IronLiver, Turbo (read in `GoKart.Ram`), CatCuddles, BackToBack. Batch 10 done (unreleased): 3 pool relics per
+character in `Relics/PoolRelics.cs` (placeholder icons; Gemini icons can replace them via `tools/import_icon.py`) and 2 potions
+each in `Potions/GreasyPotions.cs` (`CustomPotionModel`: override `Rarity`/`Usage`/`TargetType`, `OnUse(PlayerChoiceContext,
+Creature?)`, `Owner` is the Player; text in `localization/eng/potions.json` `.title/.description`; art from
+`tools/make_potions.py`). The roadmap is complete; next is playtesting and balance.
 
 **Next:** all four characters are built and released in 0.0.3. Get the user's in-game feedback and balance.
 

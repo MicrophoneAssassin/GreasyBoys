@@ -21,6 +21,13 @@ damages you through your Block, gain 2 Heat.
 
 **Zippo** (Touch of Orobas upgrade): as Cheap Lighter, but getting hit gives 3 Heat and every combat starts with 3 Heat.
 
+**Relics** (can drop in a run):
+- **Grudge List** (Common): at the start of each combat, gain 2 Grudge.
+- **Hot Sauce** (Uncommon): whenever you Freak Out, gain 1 Energy.
+- **Red Mist** (Rare): at the start of your turn, if you are below half HP, gain 1 Energy.
+
+**Potions:** **Rage Juice** (Common): gain 5 Heat. **Pain Pills** (Uncommon): gain 3 Grudge.
+
 **Starting deck (10):** 2× Strike, 2× Hothead Strike, 2× Defend, 2× Square Up, Haymaker, Big Plan.
 
 | Card | Cost | Type | Rarity | Effect | Upgrade |

@@ -30,8 +30,7 @@ Each character gets 2–3 paths, so card rewards can steer a run.
 - At least 6 cards that cost 0 (for Jackpot and similar effects).
 - 2–3 X-cost cards, several Powers per path, Ethereal and Exhaust synergies.
 - Cards that target or help a co-op partner (`TargetType.AnyAlly` / `AllAllies`).
-- Later: 3–5 character relics and 2–3 potions each (pools currently hold only the starter relic and
-  its upgrade).
+- Character relics and potions: 3 relics (Common, Uncommon, Rare) and 2 potions each (batch 10).
 
 ## Batches
 
@@ -48,4 +47,4 @@ About 6–8 cards per character per batch: code, text, MS Paint art, docs, then 
 | 7 | Uncommons (3 of 3): 7 each, first Ethereal cards | Done 2026-12-05 |
 | 8 | Rares (1 of 2): 6 each, 2 capstone Powers each | Done 2026-12-05 |
 | 9 | Rares (2 of 2): 6 each | Done 2026-12-05 |
-| 10 | Character relics and potions | |
+| 10 | Character relics and potions: 3 relics and 2 potions each | Done 2026-12-05 |

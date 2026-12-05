@@ -22,6 +22,13 @@ one.
 
 **Bottomless Cup** (Touch of Orobas upgrade): as Plastic Cup, and at the start of your turn, if you have no Drink, pour one.
 
+**Relics** (can drop in a run):
+- **Clipboard** (Common): on your first turn of each combat, draw 2 extra cards.
+- **Ice Bucket** (Uncommon): at the end of your turn, if you hold your Drink, gain 4 Block.
+- **Walkie-Talkie** (Rare): at the start of each combat, you and every other player gain 1 Strength.
+
+**Potions:** **Rum and Coke** (Common): pour a Drink and gain 10 Block. **Black Coffee** (Uncommon): draw 3 cards.
+
 **Starting deck (10):** 2× Strike, 2× Steady Strike, 2× Defend, 2× Keep It Level, Chain Whip, Pour One.
 
 | Card | Cost | Type | Rarity | Effect | Upgrade |
