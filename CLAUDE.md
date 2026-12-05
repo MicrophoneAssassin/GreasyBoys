@@ -21,7 +21,8 @@ swapped: Hothead Strike/Square Up, Steady Strike/Keep It Level, Wake the Kitties
 Freestyle/Rest Beat); Cyrus switch still ON.
 0.0.6, codename Ted Johnson (2026-12-04): 2 new commons per character (cheese event fix), shop/rest-site
 visuals, starter relic upgrades, J-Roc Flow meter + Replay fix; Cyrus switch still ON.
-Each new release needs a new version and a codename from the user.
+0.0.7, codename WTF (2026-12-05): full pools (75 cards each), Go-Kart, 3 relics + 2 potions each, review pass;
+Cyrus switch still ON. Each new release needs a new version and a codename from the user.
 **Shipped in 0.0.6 (details):** Replay counts once for the Flow chain (`IsFirstInSeries`);
 J-Roc Flow meter (`FlowMeter.cs`); Touch of Orobas upgrades for all four starters via
 `GetUpgradeReplacement()` on shared abstract bases (CheapLighter→Zippo, PlasticCup→BottomlessCup,
