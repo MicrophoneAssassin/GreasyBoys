@@ -5,7 +5,7 @@ A **Slay the Spire 2** character mod that adds four trailer-park misfits built f
 card, relic and potion pools, and hand-drawn MS Paint–style card art. It also adds a new enemy,
 **Cyrus**, to Act 1.
 
-> Unofficial fan project for private play. Not affiliated with or endorsed by Mega Crit or the
+> Unofficial, free fan project. Not affiliated with or endorsed by Mega Crit or the
 > owners of the characters it's inspired by.
 
 | Character | Status | Mechanic | HP |
