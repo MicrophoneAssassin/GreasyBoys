@@ -59,6 +59,10 @@ Now `CustomRestSiteAnimPath`/`CustomMerchantAnimPath` in `GreasyCharacterBase` p
 combat PNG; BaseLib's node factories convert them). Not yet checked in-game: size and position are
 guesses (`REST_SCALE`/`SHOP_SCALE` in that script; rerun it and rebuild to tune).
 
+**Playtest (2026-12-05):** the user and friend did a full playthrough of 0.0.6 with no major issues.
+**Unreleased on `main` since 0.0.6:** map drawing uses each character's theme color
+(`MapDrawingColor` in `GreasyCharacterBase`; it was black).
+
 **Next:** all four characters are built and released in 0.0.3. Get the user's in-game feedback and balance.
 
 ### Pattern for a character
