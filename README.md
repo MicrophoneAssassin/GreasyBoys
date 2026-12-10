@@ -175,3 +175,9 @@ The tools are Python scripts that need [Pillow](https://pypi.org/project/pillow/
 - Built with [BaseLib](https://github.com/Alchyr/BaseLib-StS2) and the
   [StS2 mod template](https://github.com/Alchyr/ModTemplate-StS2) by Alchyr.
 - Slay the Spire 2 is by Mega Crit.
+
+### AI disclosure
+
+Most of this mod's code, game text and tools were written with help from Anthropic's Claude (via
+Claude Code). The character, relic and energy orb art was made with Google Gemini. The MS Paint-style
+card art is drawn by the Python scripts in `tools/`.

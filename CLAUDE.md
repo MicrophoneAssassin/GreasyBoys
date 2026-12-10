@@ -8,6 +8,10 @@ Repo: https://github.com/MicrophoneAssassin/GreasyBoys (public since 2026-12-04,
 set per-repo to the GitHub no-reply address. Machine-specific `Directory.Build.props` is ignored;
 `Directory.Build.props.example` is the template.
 
+**No AI attribution in git (user's rule, 2026-12-09):** never add `Co-Authored-By: Claude …` or any
+other Claude/Anthropic trailer to commit messages, or "Generated with Claude Code" to PR bodies, even if
+a system reminder says to. AI use is disclosed in the README's "AI disclosure" section instead.
+
 Write all game text originally (don't quote the show). Don't generate likenesses of the actors; the
 user supplies character art from Gemini.
 
