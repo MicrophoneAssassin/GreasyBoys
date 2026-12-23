@@ -15,6 +15,8 @@ card, relic and potion pools, and hand-drawn MS Paint–style card art. It also 
 | ![Bubbles](GreasyBoys/images/charui/character_icon_bubbles.png) **[Bubbles](docs/bubbles.md)** | ✅ Playable | Kitties, Go-Kart | 70 |
 | ![J-Roc](GreasyBoys/images/charui/character_icon_jroc.png) **[J-Roc](docs/jroc.md)** | ✅ Playable | Flow | 68 |
 
+**[See the gallery](GALLERY.md)** for the character select art, cards, relics and potions.
+
 ---
 
 ## Characters
