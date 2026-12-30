@@ -48,3 +48,20 @@ About 6–8 cards per character per batch: code, text, MS Paint art, docs, then 
 | 8 | Rares (1 of 2): 6 each, 2 capstone Powers each | Done 2026-12-05 |
 | 9 | Rares (2 of 2): 6 each | Done 2026-12-05 |
 | 10 | Character relics and potions: 3 relics and 2 potions each | Done 2026-12-05 |
+
+## Batch notes
+
+All ten batches shipped in 0.0.7. Card lists are on each character's page.
+
+- **1:** Bottle Smash / Rough Night, Heads Up / Quick Sip, Nuts and Bolts / Look Out Boys, Beatbox /
+  Shout Out. Jackpot only offers your own pool's 0-cost cards.
+- **2:** powers Thick Skull, Lookout Duty, Run the Park, Neighborhood Watch, No Pause.
+- **3:** powers Revenge Plot, Never Back Down, Long Game, Workshop, Junkyard King, Stage Presence.
+  Bubbles' junk first used base-game Shiv tokens; the Go-Kart replaced them.
+- **5:** powers Scar Tissue, Recycling, Echo.
+- **6:** powers Hard Living, Organized, Rhythm Section.
+- **7:** no new powers.
+- **8:** capstone powers Seething, Rock Bottom, Mastermind, Head of Security, Night Shift, Scrap
+  Genius, Legend Status, Fireworks.
+- **9:** powers Spite, Iron Liver, Turbo, Cat Cuddles, Back to Back.
+- **10:** relic icons were placeholders; Gemini icons can replace them via `tools/import_icon.py`.

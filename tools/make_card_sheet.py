@@ -1,11 +1,11 @@
-"""Build a README contact sheet of one character's card art.
+"""Build a contact sheet of one character's card art.
 
 Usage: python tools/make_card_sheet.py ricky
 
 Writes docs/cards_<key>.png: every card in that character's pool (found in the C# source, same
 scan as gen_placeholder_art.py) with its in-game title underneath, in a grid. Strike/Defend are
 included once they have their own art (otherwise they borrow base-game art that isn't in this repo). Re-run whenever a character's
-cards or card art change, and keep the README pointing at the file.
+cards or card art change, and keep the docs pointing at the file.
 """
 import json
 import os
@@ -34,7 +34,7 @@ def main():
     if not ids:
         sys.exit(f"no cards found for {key}")
 
-    # order cards as they appear in the source (Basic, Common, Uncommon, Rare), like the README
+    # order cards as they appear in the source (Basic, Common, Uncommon, Rare), like the character pages
     code_dir = os.path.join(ROOT, "GreasyBoysCode")
     src = ""
     for dirpath, _, files in os.walk(code_dir):
